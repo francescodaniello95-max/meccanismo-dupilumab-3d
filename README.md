@@ -7,7 +7,10 @@ A cura del **Dott. Francesco D'Aniello** · [studiotecnicodaniello.com](https://
 ## Come funziona
 
 - Pagina unica (`index.html`), nessun passaggio di build.
-- All'apertura scarica le strutture cristallografiche dal Protein Data Bank (6WGL, 3BPL, 3BPO), le sovrappone nel browser e calcola contatti e ingombri sterici.
+- Alla prima apertura scarica le strutture cristallografiche dal Protein Data Bank (6WGL, 3BPL, 3BPO) e le conserva nel browser; a ogni visita le sovrappone nel browser e calcola contatti e ingombri sterici.
+- Secondo braccio e Fc dell'anticorpo, chinasi JAK, STAT6 e DNA sono modelli basati su strutture reali (5DK3, 7T6F con AlphaFold, 4Y5W), già inclusi nella pagina.
+  Si rigenerano con `strumenti/prepara_contesto.py`.
+- `strumenti/controlli.py` ricalcola in modo indipendente i numeri mostrati (contatti, urti, area di interfaccia).
 - Librerie da CDN: Three.js r128 (animazione) e 3Dmol.js 2.5.3 (visualizzatore atomico).
 - Lingue: italiano e inglese (pulsante IT/EN, oppure `?lang=en` nell'indirizzo).
 

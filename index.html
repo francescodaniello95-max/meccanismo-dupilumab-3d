@@ -210,6 +210,110 @@ footer p{margin-bottom:6px}
   .alinks a{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){ #helpBtn{animation:none} }
+
+/* ===== Liquid glass: vetro sui comandi, la scena 3D resta nitida ===== */
+:root{
+  --muted:#aab6cb;
+  --g-fill:linear-gradient(140deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 42%,rgba(255,255,255,.10) 100%);
+  --g-edge:rgba(255,255,255,.20);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.05),0 10px 30px rgba(2,6,18,.38);
+  --g-blur:blur(12px) saturate(170%);
+}
+.nb{white-space:nowrap}
+/* parola spiegata: puntini sotto, la nuvoletta si apre al clic */
+.tip{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:2px dotted var(--accent);line-height:inherit}
+.tip:hover,.tip[aria-expanded="true"]{color:#fff;border-bottom-color:#fff}
+#tipBox{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 20px));background:linear-gradient(140deg,rgba(48,68,114,.96),rgba(20,30,56,.97));border:1px solid var(--g-edge);border-radius:14px;padding:11px 14px;font-size:.88rem;line-height:1.45;color:#eaf1fb;box-shadow:0 14px 40px rgba(2,6,18,.55);opacity:0;transform:translateY(-4px);transition:opacity .16s,transform .16s;pointer-events:none}
+#tipBox.on{opacity:1;transform:none;pointer-events:auto}
+#tipBox b{display:block;color:var(--accent);margin-bottom:3px}
+.basi .grid2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.basi .card h3{color:var(--accent);display:flex;align-items:center;gap:9px}
+.basi .card h3 span{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:none}
+.basi .card p{font-size:.92rem;color:#d5ddea;margin-bottom:8px}
+.basi .card p:last-child{margin-bottom:0}
+body{position:relative;background:
+  radial-gradient(900px 620px at 88% 1100px,rgba(46,196,182,.20),transparent 70%),
+  radial-gradient(1000px 760px at 4% 1900px,rgba(58,134,255,.22),transparent 70%),
+  radial-gradient(900px 700px at 96% 2700px,rgba(192,132,252,.17),transparent 70%),
+  radial-gradient(1000px 760px at 8% 3600px,rgba(46,196,182,.16),transparent 70%),
+  radial-gradient(900px 700px at 92% 4500px,rgba(58,134,255,.18),transparent 70%),var(--bg)}
+.top{background:radial-gradient(620px 300px at 82% 0,rgba(58,134,255,.30),transparent 72%),radial-gradient(520px 280px at 18% 100%,rgba(46,196,182,.18),transparent 72%),linear-gradient(180deg,#121b33,var(--bg))}
+#v3d{background:radial-gradient(ellipse at 24% 22%,rgba(46,196,182,.16),transparent 46%),radial-gradient(ellipse at 78% 66%,rgba(99,102,241,.24),transparent 52%),radial-gradient(ellipse at 50% 30%,#15213f 0%,#0b1020 72%)}
+
+.chip,.lang,#badge,#lblBtn,#dragHint,#ctrl,.card,dl.gloss div,.explain,.gbox,.alinks a,.molbar .btn{background:var(--g-fill);border:1px solid var(--g-edge);box-shadow:var(--g-shadow)}
+#badge,#lblBtn,#dragHint,#ctrl,#panel,.gbox{-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.chip,.molbar .btn{padding:8px 15px;border-radius:999px}
+.chip,.btn,.dot,#lblBtn,#helpBtn,.alinks a{transition:transform .22s cubic-bezier(.3,1.5,.6,1),background-color .2s,border-color .2s}
+.chip:active,.btn:not(:disabled):active,.dot:active,#lblBtn:active,#helpBtn:active{transform:scale(.95)}
+.chip:hover,#lblBtn:hover,.molbar .btn:hover,.alinks a:hover{border-color:rgba(255,255,255,.45)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* pulsante principale: vetro colorato */
+.btn.pri,.dot.on,.lang button.on,#helpBtn{background:linear-gradient(180deg,#8be0fa,#3fbfe8);color:#06121f;border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(76,201,240,.28)}
+.lang{padding:3px;gap:2px}.lang button{border-radius:999px}
+.lang button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.molbar .btn.on{background:linear-gradient(140deg,rgba(76,201,240,.46),rgba(76,201,240,.18));border-color:rgba(139,224,250,.75);color:#fff}
+
+/* barra dei comandi sospesa sulla scena */
+.viewcol{position:relative}
+#ctrl{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:calc(100% - 28px);flex-wrap:nowrap;gap:5px;padding:7px;border-radius:999px;border-top:1px solid var(--g-edge)}
+#ctrl .btn{background:rgba(255,255,255,.07);border:1px solid transparent;border-radius:999px;padding:8px 14px;white-space:nowrap}
+#ctrl .btn:not(:disabled):hover{background-color:rgba(255,255,255,.18)}
+#ctrl .btn.pri{background:linear-gradient(180deg,#8be0fa,#3fbfe8);border-color:rgba(255,255,255,.5)}
+#ctrl .btn.pri:disabled{opacity:.4}
+#ctrl .dot{border-color:transparent;background:rgba(255,255,255,.07);color:#dbe4f2}
+#ctrl .dot.on{background:linear-gradient(180deg,#8be0fa,#3fbfe8);color:#06121f}
+#badge,#lblBtn,#helpBtn{min-height:36px;display:inline-flex;align-items:center;padding:5px 14px}
+#badge{display:block;line-height:26px;padding:4px 14px}
+#dragHint{border-radius:20px;padding:13px 20px}
+.lbl{background:rgba(9,14,28,.74);border-color:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.20)}
+
+/* schede */
+.card,dl.gloss div,.explain{border-radius:20px;padding:18px 20px}
+.simple{background:linear-gradient(140deg,rgba(76,201,240,.20),rgba(76,201,240,.07));border-color:rgba(139,224,250,.32);border-radius:16px;padding:12px 15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.gbox{background:linear-gradient(140deg,rgba(43,61,104,.80),rgba(19,28,51,.84));border-radius:26px}
+#guide{background:rgba(5,8,16,.5)}
+.gico{background:rgba(255,255,255,.12);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#mol{border-radius:22px;border-color:var(--g-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.alinks a{border-radius:999px;padding:10px 17px}.alinks a.li-in{background:linear-gradient(180deg,#2a80d8,#0a66c2)}
+.bar .tr{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.bar{grid-template-columns:150px 1fr 52px}
+.bar.ref{border-top:1px dashed rgba(255,255,255,.18);padding-top:8px;color:var(--muted)}
+section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
+
+/* computer: pannello di vetro sopra la scena */
+@media (min-width:1024px){
+  .stage{display:block;position:relative}
+  #v3d{height:clamp(560px,80vh,780px)}
+  #panel{position:absolute;top:14px;right:14px;bottom:14px;width:380px;height:auto;min-height:0;z-index:4;border:1px solid var(--g-edge);border-radius:26px;background:linear-gradient(140deg,rgba(48,68,114,.62),rgba(17,26,50,.70) 45%,rgba(26,40,74,.66));box-shadow:var(--g-shadow);--g-blur:blur(20px) saturate(170%);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+  #caption{background:rgba(24,36,66,.94);border-bottom-color:rgba(255,255,255,.12)}
+  #ctrl{left:calc((100% - 394px)/2);max-width:calc(100% - 422px)}
+  #topBtns{top:14px;right:408px}#badge{top:14px;left:14px;max-width:calc(100% - 640px)}
+  #dragHint{left:calc((100% - 394px)/2)}
+}
+@media (min-width:1024px) and (max-width:1179px){
+  #ctrl .btn{padding:8px 10px;font-size:.8rem}#ctrl .dot{width:32px;height:32px}.dots{gap:2px}
+}
+@media (max-width:1023px){
+  #panel{background:linear-gradient(160deg,#1a2747,#111a31)}
+  #caption{background:rgba(255,255,255,.05);border-bottom-color:rgba(255,255,255,.12)}
+}
+/* telefono: comandi sotto la scena, come prima */
+@media (max-width:700px){
+  #ctrl{position:static;transform:none;width:auto;max-width:none;flex-wrap:wrap;border-radius:0;border-width:1px 0 0;padding:10px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #ctrl .wide{flex:1 1 40%}
+  .dots{order:-1;width:100%;justify-content:center;margin-bottom:4px}
+  .dot{width:40px;height:40px}
+  .bar{grid-template-columns:104px 1fr 46px}
+}
+/* chi preferisce meno trasparenza, o browser senza sfocatura: superfici piene */
+@media (prefers-reduced-transparency:reduce){
+  #badge,#lblBtn,#dragHint,#ctrl,#panel,.gbox,#caption{background:#17223f;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #badge,#lblBtn,#dragHint,#ctrl,#panel,.gbox{background:#17223f}
+}
+@media (prefers-reduced-motion:reduce){ .chip,.btn,.dot,#lblBtn,#helpBtn,.alinks a{transition:none} }
 </style>
 </head>
 <body>
@@ -228,6 +332,7 @@ footer p{margin-bottom:6px}
     <p class="byline"><span data-i18n="by"></span> <a href="#autore">Dott. Francesco D'Aniello</a></p>
     <div class="toplinks">
       <button type="button" class="chip" id="guideChip" data-i18n="guideChip"></button>
+      <a class="chip" href="#basi" data-i18n="basiChip"></a>
       <a class="chip" href="#glossario" data-i18n="glossChip"></a>
       <a class="chip" href="https://www.linkedin.com/in/francesco-d-aniello-010b12154/" target="_blank" rel="noopener" data-i18n="liChip"></a>
     </div>
@@ -278,6 +383,15 @@ footer p{margin-bottom:6px}
   </aside>
 </section>
 
+<section class="blk basi" id="basi">
+  <div class="wrap">
+    <h2 data-i18n="baTitle"></h2>
+    <p class="sub" data-i18n="baSub"></p>
+    <div class="grid2" data-i18n="baItems"></div>
+    <p class="sub" style="margin-top:16px;font-size:.88rem" data-i18n="baHint"></p>
+  </div>
+</section>
+
 <section class="blk" id="dati">
   <div class="wrap">
     <h2 data-i18n="numTitle"></h2>
@@ -285,6 +399,8 @@ footer p{margin-bottom:6px}
     <table class="res">
       <tr><th data-i18n="rEpi"></th><td id="d-epi" class="mono">…</td></tr>
       <tr><th data-i18n="rPara"></th><td id="d-para" class="mono">…</td></tr>
+      <tr><th data-i18n="rPol"></th><td id="d-pol" class="mono">…</td></tr>
+      <tr><th data-i18n="rBsa"></th><td id="d-bsa" class="mono">…</td></tr>
       <tr><th data-i18n="rS4"></th><td id="d-s4" class="mono">…</td></tr>
       <tr><th data-i18n="rS13"></th><td id="d-s13" class="mono">…</td></tr>
       <tr><th data-i18n="rClash"></th><td>
@@ -293,9 +409,11 @@ footer p{margin-bottom:6px}
           <div class="bar"><span>IL-13</span><div class="tr"><div class="fl" id="bar13"></div></div><span id="p13">…</span></div>
           <div class="bar"><span>IL-13Rα1</span><div class="tr"><div class="fl" id="barr13"></div></div><span id="pr13">…</span></div>
           <div class="bar"><span>γc</span><div class="tr"><div class="fl ok" id="bargc"></div></div><span id="pgc">…</span></div>
+          <div class="bar ref"><span data-i18n="barRef"></span><div class="tr"><div class="fl ok" id="barref"></div></div><span id="pref">…</span></div>
         </div>
       </td></tr>
       <tr><th data-i18n="rFit"></th><td id="d-fit" class="mono">…</td></tr>
+      <tr><th data-i18n="rD1"></th><td id="d-d1" class="mono">…</td></tr>
     </table>
     <details class="tech">
       <summary data-i18n="techTitle"></summary>
@@ -360,6 +478,13 @@ footer p{margin-bottom:6px}
       <li id="r14">Kabsch W. A solution for the best rotation to relate two sets of vectors. <i>Acta Crystallogr A</i>. 1976;32(5):922-923. <a href="https://doi.org/10.1107/S0567739476001873" target="_blank" rel="noopener">doi:10.1107/S0567739476001873</a>.</li>
       <li id="r15">Horn BKP. Closed-form solution of absolute orientation using unit quaternions. <i>J Opt Soc Am A</i>. 1987;4(4):629-642. <a href="https://doi.org/10.1364/JOSAA.4.000629" target="_blank" rel="noopener">doi:10.1364/JOSAA.4.000629</a>.</li>
       <li id="r16">Rego N, Koes D. 3Dmol.js: molecular visualization with WebGL. <i>Bioinformatics</i>. 2015;31(8):1322-1324. <a href="https://doi.org/10.1093/bioinformatics/btu829" target="_blank" rel="noopener">doi:10.1093/bioinformatics/btu829</a>.</li>
+      <li id="r17">Zhang JL, Simeonowa I, Wang Y, Sebald W. The high-affinity interaction of human IL-4 and the receptor alpha chain is constituted by two independent binding clusters. <i>J Mol Biol</i>. 2002;315(3):399-407. <a href="https://doi.org/10.1006/jmbi.2001.5243" target="_blank" rel="noopener">doi:10.1006/jmbi.2001.5243</a>.</li>
+      <li id="r18">Scapin G, Yang X, Prosise WW, et al. Structure of full-length human anti-PD1 therapeutic IgG4 antibody pembrolizumab. <i>Nat Struct Mol Biol</i>. 2015;22(12):953-958. <a href="https://doi.org/10.1038/nsmb.3129" target="_blank" rel="noopener">doi:10.1038/nsmb.3129</a>. PDB: <a href="https://www.rcsb.org/structure/5DK3" target="_blank" rel="noopener">5DK3</a>.</li>
+      <li id="r19">Glassman CR, Tsutsumi N, Saxton RA, et al. Structure of a Janus kinase cytokine receptor complex reveals the basis for dimeric activation. <i>Science</i>. 2022;376(6589):163-169. <a href="https://doi.org/10.1126/science.abn8933" target="_blank" rel="noopener">doi:10.1126/science.abn8933</a>. PDB: <a href="https://www.rcsb.org/structure/7T6F" target="_blank" rel="noopener">7T6F</a>.</li>
+      <li id="r20">Li J, Rodriguez JP, Niu F, et al. Structural basis for DNA recognition by STAT6. <i>Proc Natl Acad Sci U S A</i>. 2016;113(46):13015-13020. <a href="https://doi.org/10.1073/pnas.1611228113" target="_blank" rel="noopener">doi:10.1073/pnas.1611228113</a>. PDB: <a href="https://www.rcsb.org/structure/4Y5W" target="_blank" rel="noopener">4Y5W</a>.</li>
+      <li id="r21">Jumper J, Evans R, Pritzel A, et al. Highly accurate protein structure prediction with AlphaFold. <i>Nature</i>. 2021;596(7873):583-589. <a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener">doi:10.1038/s41586-021-03819-2</a>. AlphaFold DB (CC BY 4.0): <a href="https://alphafold.ebi.ac.uk/entry/P23458" target="_blank" rel="noopener">JAK1</a>, <a href="https://alphafold.ebi.ac.uk/entry/P52333" target="_blank" rel="noopener">JAK3</a>, <a href="https://alphafold.ebi.ac.uk/entry/P29597" target="_blank" rel="noopener">TYK2</a>.</li>
+      <li id="r22">Shi Y, Nolden K, Ho M, et al. Crystal structure and molecular dynamics simulations of rademikibart Fab-IL-4Rα complex. <i>bioRxiv</i> (preprint). 2026. <a href="https://doi.org/10.64898/2026.04.12.718052" target="_blank" rel="noopener">doi:10.64898/2026.04.12.718052</a>.</li>
+      <li id="r23">Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. <i>J Mol Biol</i>. 1973;79(2):351-371. <a href="https://doi.org/10.1016/0022-2836(73)90011-9" target="_blank" rel="noopener">doi:10.1016/0022-2836(73)90011-9</a>.</li>
     </ol>
   </div>
 </section>
@@ -376,7 +501,7 @@ footer p{margin-bottom:6px}
         <div class="alinks">
           <a href="https://studiotecnicodaniello.com/" target="_blank" rel="noopener"><span aria-hidden="true">&#127760;</span> studiotecnicodaniello.com</a>
           <a class="li-in" href="https://www.linkedin.com/in/francesco-d-aniello-010b12154/" target="_blank" rel="noopener"><b aria-hidden="true">in</b> <span data-i18n="auLi"></span></a>
-          <a href="mailto:francesco.daniello.95@gmail.com"><span aria-hidden="true">&#9993;</span> francesco.daniello.95@gmail.com</a>
+          <a href="mailto:info@studiotecnicodaniello.com"><span aria-hidden="true">&#9993;</span> info@studiotecnicodaniello.com</a>
         </div>
       </div>
     </div>
@@ -431,7 +556,7 @@ it: {
   title: "Meccanismo d'azione del Dupilumab",
   kicker: "Divulgazione scientifica · Biotecnologie del farmaco",
   h1: "Dupilumab: come un anticorpo spegne il segnale di IL-4 e IL-13",
-  lead: "Un modello 3D interattivo per capire come agisce il farmaco. Le forme delle molecole non sono disegnate a mano: provengono dagli esperimenti di cristallografia depositati nel Protein Data Bank, la banca dati mondiale delle strutture delle proteine.",
+  lead: "Un modello 3D interattivo per capire come agisce il farmaco. Le proteine fuori dalla cellula non sono disegnate a mano: provengono dagli esperimenti di cristallografia depositati nel Protein Data Bank, la banca dati mondiale delle strutture delle proteine. Le parti schematiche sono sempre dichiarate.",
   by: "A cura del",
   guideChip: "&#10067; Come si usa",
   glossChip: "&#128214; Glossario",
@@ -451,29 +576,29 @@ it: {
   names: ["", "I protagonisti", "IL-4 e recettore di tipo I", "IL-13 e recettore di tipo II", "Legame di dupilumab", "Il blocco"],
   capTitle: "Cosa succede ora",
   ph1: '<h2>1 · I protagonisti</h2>' +
-    '<div class="simple"><span class="tag">In parole semplici</span><p>Le cellule ricevono messaggi chimici attraverso i <b>recettori</b>, delle «antenne» sulla loro superficie. Qui vedi l\'antenna su cui agisce il farmaco, <b>IL-4Rα</b>, e due messaggeri dell\'infiammazione allergica, <b>IL-4</b> e <b>IL-13</b>.</p><p>Ogni pallina è un aminoacido, il mattoncino delle proteine, nella posizione misurata in laboratorio. Membrana, parti interne alla cellula e chinasi sono invece disegni schematici.</p></div>' +
-    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-4Rα ha due domini extracellulari: D1, N-terminale e lontano dalla membrana, e D2, vicino alla membrana' + S('11') + '. La coda intracellulare (circa 570 aminoacidi) è associata alla chinasi JAK1 e contiene le tirosine Y575, Y603 e Y631, punti di aggancio per STAT6' + S('6,11') + '. IL-4Rα si accoppia con γc (recettore di tipo I) o con IL-13Rα1 (recettore di tipo II)' + S('3,4') + ': è la catena comune ai due recettori ed è il bersaglio di dupilumab' + S('7,9') + '.</p></div>',
+    '<div class="simple"><span class="tag">In parole semplici</span><p>Le cellule ricevono messaggi chimici attraverso i <b>recettori</b>, delle «antenne» sulla loro superficie. Qui vedi l\'antenna su cui agisce il farmaco, <b>IL-4Rα</b>, e due messaggeri dell\'infiammazione allergica, <b>IL-4</b> e <b>IL-13</b>.</p><p>Ogni pallina è un aminoacido, il mattoncino delle proteine. Per IL-4, IL-13, i recettori e il braccio del farmaco che li tocca, la posizione è quella misurata in laboratorio. Anche l\'anticorpo intero, le chinasi e STAT6 hanno la forma di strutture reali, adattate con metodi dichiarati più in basso. Membrana, nucleo e code flessibili sono disegni.</p></div>' +
+    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-4Rα ha due domini extracellulari: D1, N-terminale e lontano dalla membrana, e D2, vicino alla membrana' + S('11') + '. La coda intracellulare (circa 570 aminoacidi) è associata alla chinasi JAK1 e contiene le tirosine Y575, Y603 e Y631, punti di aggancio per STAT6 (numerazione UniProt completa)' + S('6,11') + '. IL-4Rα si accoppia con γc (recettore di tipo I) o con IL-13Rα1 (recettore di tipo II)' + S('3,4') + ': è la catena comune ai due recettori ed è il bersaglio di dupilumab' + S('7,9') + '.</p></div>',
   ph2: '<h2>2 · IL-4 accende il recettore di tipo I</h2>' +
     '<div class="simple"><span class="tag">In parole semplici</span><p>IL-4 si aggancia all\'antenna IL-4Rα, che chiama una seconda antenna, <b>γc</b>. Insieme formano un interruttore acceso.</p><p>Dentro la cellula partono le <b>chinasi JAK</b>, enzimi che attaccano gruppi fosfato come «bandierine». Il messaggio arriva al nucleo attraverso la proteina <b>STAT6</b> e la cellula inizia a produrre le molecole tipiche dell\'allergia, come le IgE.</p></div>' +
-    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-4 si lega a IL-4Rα con affinità molto elevata, alla giunzione tra D1 e D2' + S('2,3') + '; il complesso recluta poi γc (PDB 3BPL)' + S('3') + '. JAK1 e JAK3 fosforilano le tirosine di IL-4Rα; STAT6 si aggancia, viene fosforilato, dimerizza e trasloca nel nucleo, dove promuove il differenziamento dei linfociti Th2 e lo switch verso le IgE nei linfociti B' + S('4') + '. Il recettore di tipo I è presente soprattutto su linfociti e cellule mieloidi' + S('4') + '.</p></div>',
+    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-4 si lega a IL-4Rα con affinità molto elevata (K<sub>D</sub> circa 150 pM), alla giunzione tra D1 e D2' + S('2,3,17') + '. Il contatto più importante è tra D72 del recettore e l\'arginina R88 di IL-4' + S('17') + '; il complesso recluta poi γc (PDB 3BPL)' + S('3') + '. JAK1 e JAK3 fosforilano le tirosine di IL-4Rα; STAT6 si aggancia, viene fosforilato, dimerizza e trasloca nel nucleo, dove si lega al DNA (PDB 4Y5W)' + S('20') + ' e promuove il differenziamento dei linfociti Th2 e lo switch verso le IgE nei linfociti B' + S('4') + '. Il recettore di tipo I è presente soprattutto su linfociti e cellule mieloidi' + S('4') + '.</p><p>IL-4 può attivare anche il recettore di tipo II: si lega prima a IL-4Rα e poi recluta IL-13Rα1 al posto di γc' + S('3,12') + '.</p></div>',
   ph3: '<h2>3 · IL-13 accende il recettore di tipo II</h2>' +
-    '<div class="simple"><span class="tag">In parole semplici</span><p>IL-13 fa un lavoro simile con un\'altra combinazione: prima si aggancia a <b>IL-13Rα1</b>, poi la coppia chiama IL-4Rα.</p><p>Questo recettore si trova anche sulle cellule dei tessuti, come quelle della pelle e delle vie respiratorie: per questo IL-13 agisce soprattutto lì, dove l\'infiammazione si vede e si sente.</p></div>' +
-    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-13 si lega prima a IL-13Rα1, tramite il dominio D1 posto in cima al recettore, e il complesso recluta poi IL-4Rα (PDB 3BPO)' + S('3,4') + '. Le chinasi sono JAK1 (su IL-4Rα) e TYK2 (su IL-13Rα1, che può usare anche JAK2)' + S('4') + '. Il recettore di tipo II è espresso anche dalle cellule non ematopoietiche, come epiteli e fibroblasti' + S('4,5') + '.</p></div>',
+    '<div class="simple"><span class="tag">In parole semplici</span><p>IL-13 fa un lavoro simile con un\'altra combinazione: prima si aggancia a <b>IL-13Rα1</b>, poi la coppia chiama IL-4Rα.</p><p>Questo recettore si trova anche sulle cellule dei tessuti, come quelle della pelle e delle vie respiratorie: per questo IL-13 agisce soprattutto lì, dove l\'infiammazione si vede e si sente. Anche IL-4 può usare questo recettore.</p></div>' +
+    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>IL-13 si lega prima a IL-13Rα1, toccando sia il dominio D1, posto in cima al recettore, sia il dominio D3, più vicino alla membrana; il complesso recluta poi IL-4Rα (PDB 3BPO)' + S('3,4') + '. Le chinasi sono JAK1 (su IL-4Rα) e TYK2 (su IL-13Rα1, che può usare anche JAK2)' + S('4') + '. Il recettore di tipo II è espresso anche dalle cellule non ematopoietiche, come epiteli e fibroblasti' + S('4,5') + '.</p><p>IL-13 si lega inoltre, con affinità più alta, a IL-13Rα2, considerato soprattutto un recettore esca' + S('4,5') + '. Non contiene IL-4Rα, quindi non è un bersaglio diretto di dupilumab.</p></div>',
   ph4: '<h2>4 · Dupilumab si aggancia all\'antenna</h2>' +
     '<div class="simple"><span class="tag">In parole semplici</span><p>Dupilumab è un <b>anticorpo</b>: una proteina a forma di Y, prodotta in laboratorio, che riconosce un solo bersaglio, IL-4Rα.</p><p>Si aggancia con la punta di un braccio, dove si trovano le zone chiamate <b>CDR</b>, alla parte più esterna del recettore, il dominio <b>D1</b>. Le palline dorate sono i punti di contatto.</p></div>' +
-    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>Dupilumab è un anticorpo monoclonale umano IgG4 (circa 147 kDa)' + S('10,12') + '. Nel cristallo del suo frammento Fab legato al recettore (PDB 6WGL, risoluzione 2,82 Å)' + S('1') + ' i residui di IL-4Rα a meno di 4 Å dall\'anticorpo (epitopo) sono: <span class="mono" id="t-epi">Q38, F41, L42, L43, S44, E45, H47, D66, D67, V69, A71, D72</span>.</p><p id="t-cdr">Dal lato dell\'anticorpo partecipano cinque dei sei loop CDR. Il CDR-L2 non tocca il recettore.</p></div>',
+    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>Dupilumab è un anticorpo monoclonale umano IgG4 (circa 147 kDa)' + S('10,12') + '. Nel cristallo del suo frammento Fab legato al recettore (PDB 6WGL, risoluzione 2,82 Å)' + S('1') + ' i residui di IL-4Rα a meno di 4 Å dall\'anticorpo (epitopo) sono: <span class="mono" id="t-epi">Q38, F41, L42, L43, S44, E45, H47, D66, D67, V69, A71, D72</span>.</p><p>L\'arginina R106 del loop CDR-H3 si trova a circa 3 Å da D72, lo stesso residuo che nel complesso naturale è agganciato da R88 di IL-4: il farmaco occupa il punto energeticamente più importante del sito' + S('1,2,17') + '. L\'affinità misurata per IL-4Rα monomerico è di 33 pM' + S('8') + '.</p><p id="t-cdr">Dal lato dell\'anticorpo partecipano cinque dei sei loop CDR. Il CDR-L2 non tocca il recettore.</p></div>',
   ph5: '<h2>5 · Il blocco: non c\'è più posto per IL-4 e IL-13</h2>' +
-    '<div class="simple"><span class="tag">In parole semplici</span><p>Il farmaco occupa proprio il punto in cui IL-4 e IL-13 dovrebbero agganciarsi. È come una chiave lasciata nella serratura: nessun\'altra chiave può più entrare.</p><p>Le molecole in <span style="color:#ff6b6b;font-weight:700">rosso</span> mostrano dove dovrebbero stare: finirebbero sovrapposte all\'anticorpo, cosa fisicamente impossibile. L\'interruttore resta spento e il segnale dell\'infiammazione non parte.</p></div>' +
-    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>Epitopo e sito di legame delle citochine si sovrappongono. In comune con il sito di IL-4: <span class="mono" id="t-ov4">F41, L42, D66, D67, V69, A71, D72</span>; con quello di IL-13: <span class="mono" id="t-ov13">F41, D67, V69, A71, D72</span>' + S('1,3') + '. D72 è tra i residui la cui mutazione riduce di più il legame di IL-4' + S('2,11') + '.</p><p>Sovrapponendo i complessi naturali alla struttura con dupilumab, il <span class="hl" id="t-c4">51%</span> degli atomi di IL-4 e il <span class="hl" id="t-c13">54%</span> di quelli di IL-13 cadrebbe a meno di 3 Å dal Fab. Anche il dominio D1 di IL-13Rα1 urterebbe il Fab (<span id="t-cr13">13%</span> degli atomi), mentre γc no (<span id="t-cgc">0%</span>).</p><p>Il blocco è sterico e competitivo: non si forma né il recettore di tipo I né quello di tipo II' + S('8,9,12') + '. Nei pazienti con asma trattati diminuiscono FeNO, eotassina-3, IgE totali, TARC e periostina; in uno studio sulla dermatite atopica la risposta ai vaccini contro tetano e meningococco C è risultata simile a quella del gruppo placebo' + S('12') + '.</p></div>',
+    '<div class="simple"><span class="tag">In parole semplici</span><p>Il farmaco copre una parte essenziale del punto in cui IL-4 e IL-13 dovrebbero agganciarsi, e riempie lo spazio che occuperebbero. È come una chiave lasciata nella serratura: nessun\'altra chiave può entrare finché resta lì.</p><p>Le molecole in <span style="color:#ff6b6b;font-weight:700">rosso</span> mostrano dove dovrebbero stare: finirebbero sovrapposte all\'anticorpo, cosa fisicamente impossibile. L\'interruttore resta spento e il segnale dell\'infiammazione non parte.</p></div>' +
+    '<div class="detail"><span class="tag">Dettaglio scientifico</span><p>Epitopo e sito di legame delle citochine si sovrappongono in parte. In comune con il sito di IL-4: <span class="mono" id="t-ov4">F41, L42, D66, D67, V69, A71, D72</span>; con quello di IL-13: <span class="mono" id="t-ov13">F41, D67, V69, A71, D72</span>' + S('1,3') + '. D72 è il residuo del recettore che contribuisce di più all\'energia di legame di IL-4' + S('17') + '.</p><p>Sovrapponendo i complessi naturali alla struttura con dupilumab, il <span class="hl" id="t-c4">51%</span> degli atomi di IL-4 e il <span class="hl" id="t-c13">54%</span> di quelli di IL-13 cadrebbe a meno di 3 Å dal Fab (<span id="t-c4d">45%</span> e <span id="t-c13d">49%</span> sovrapponendo il solo dominio D1). Anche il dominio D1 di IL-13Rα1 urterebbe il Fab (<span id="t-cr13">13%</span> degli atomi), mentre γc no (<span id="t-cgc">0%</span>).</p><p>Il blocco è sterico e competitivo: IL-4 non può più attivare né il recettore di tipo I né quello di tipo II, e IL-13 non può più attivare quello di tipo II' + S('8,9,12') + '. Non è solo una previsione geometrica: in laboratorio, sul recettore già legato a dupilumab, non si attaccano né IL-4 né il complesso IL-13/IL-13Rα1' + S('8') + '. Il blocco riguarda i recettori occupati dal farmaco, quindi l\'effetto complessivo dipende da quanti lo sono' + S('10') + '. Nei pazienti con asma trattati diminuiscono FeNO, eotassina-3, IgE totali, TARC e periostina; in uno studio sulla dermatite atopica la risposta ai vaccini contro tetano e meningococco C è risultata simile a quella del gruppo placebo' + S('12') + '. Secondo la scheda tecnica, il meccanismo completo dell\'efficacia clinica non è ancora definito del tutto' + S('12') + '.</p></div>',
   legTitle: "Legenda dei colori",
-  legItems: '<div class="li"><span class="sw" style="background:#3a86ff"></span>Dupilumab, catena pesante del Fab</div><div class="li"><span class="sw" style="background:#7fc8f8"></span>Dupilumab, catena leggera del Fab</div><div class="li"><span class="sw" style="background:#3a86ff;opacity:.35"></span>Resto dell\'anticorpo (schematico)</div><div class="li"><span class="sw" style="background:#2ec4b6"></span>IL-4Rα, dominio D1</div><div class="li"><span class="sw" style="background:#15867b"></span>IL-4Rα, dominio D2</div><div class="li"><span class="sw" style="background:#ffd166"></span>Punti di contatto farmaco/recettore</div><div class="li"><span class="sw" style="background:#ff7f50"></span>IL-4</div><div class="li"><span class="sw" style="background:#a3e635"></span>γc</div><div class="li"><span class="sw" style="background:#ff4d8d"></span>IL-13</div><div class="li"><span class="sw" style="background:#c084fc"></span>IL-13Rα1</div><div class="li"><span class="sw" style="background:#fb923c"></span>Chinasi JAK accese</div><div class="li"><span class="sw" style="background:#e2e8f0"></span>STAT6</div><div class="li"><span class="sw" style="background:#ef4444"></span>Tirosine fosforilate</div><div class="li"><span class="sw" style="background:#ff3b3b;opacity:.5"></span>Posizione impossibile (urto con il farmaco)</div><div class="li"><span class="sw sq" style="background:#64748b"></span>Membrana cellulare</div>',
-  m1: "Ogni pallina è un aminoacido nella posizione misurata nei cristalli. Trascina per ruotare la scena, poi premi «Avanti».",
+  legItems: '<div class="li"><span class="sw" style="background:#3a86ff"></span>Dupilumab, catena pesante del Fab</div><div class="li"><span class="sw" style="background:#7fc8f8"></span>Dupilumab, catena leggera del Fab</div><div class="li"><span class="sw" style="background:#3a86ff;opacity:.35"></span>Secondo braccio ed Fc (geometria di una IgG4 intera)</div><div class="li"><span class="sw" style="background:#2ec4b6"></span>IL-4Rα, dominio D1</div><div class="li"><span class="sw" style="background:#15867b"></span>IL-4Rα, dominio D2</div><div class="li"><span class="sw" style="background:#ffd166"></span>Punti di contatto farmaco/recettore</div><div class="li"><span class="sw" style="background:#ff7f50"></span>IL-4</div><div class="li"><span class="sw" style="background:#a3e635"></span>γc</div><div class="li"><span class="sw" style="background:#ff4d8d"></span>IL-13</div><div class="li"><span class="sw" style="background:#c084fc"></span>IL-13Rα1</div><div class="li"><span class="sw" style="background:#fb923c"></span>Chinasi JAK accese (tre domini, tre toni)</div><div class="li"><span class="sw" style="background:#e2e8f0"></span>STAT6</div><div class="li"><span class="sw" style="background:#e9d5ff"></span>DNA</div><div class="li"><span class="sw" style="background:#ef4444"></span>Tirosine fosforilate</div><div class="li"><span class="sw" style="background:#ff3b3b;opacity:.5"></span>Posizione impossibile (urto con il farmaco)</div><div class="li"><span class="sw sq" style="background:#64748b"></span>Membrana cellulare</div>',
+  m1: "Ogni pallina è un aminoacido. Le proteine fuori dalla cellula sono nella posizione misurata nei cristalli. Trascina per ruotare la scena, poi premi «Avanti».",
   m2a: "IL-4 si aggancia all'antenna IL-4Rα, tra i domini D1 e D2.",
   m2b: "IL-4Rα chiama la seconda antenna, γc: nasce il recettore di tipo I.",
   m2c: "Dentro la cellula si accendono le chinasi JAK1 e JAK3, che marcano IL-4Rα con gruppi fosfato.",
   m2d: "STAT6 si aggancia ai punti marcati e viene attivato a sua volta.",
-  m2e: "Due STAT6 si uniscono e raggiungono il nucleo: partono i geni dell'infiammazione allergica.",
-  m3a: "IL-13 si aggancia prima a IL-13Rα1, sulla sua parte più alta.",
+  m2e: "Due STAT6 si uniscono e nel nucleo si legano al DNA: partono i geni dell'infiammazione allergica.",
+  m3a: "IL-13 si aggancia prima a IL-13Rα1, tra la cima del recettore (D1) e il dominio D3.",
   m3b: "La coppia IL-13/IL-13Rα1 chiama IL-4Rα: nasce il recettore di tipo II.",
   m3c: "Si accendono le chinasi JAK1 e TYK2.",
   m3d: "Anche qui STAT6 viene attivato.",
@@ -485,18 +610,24 @@ it: {
   m5c: "Ci prova anche la coppia IL-13/IL-13Rα1…",
   m5d: "Anche IL-13 si sovrapporrebbe al farmaco ({p} degli atomi), e in parte IL-13Rα1 ({q}).",
   m5e: "Nessun recettore si forma: JAK1 resta spenta e il segnale dell'infiammazione non parte.",
-  lMem: "Membrana", lNuc: "Nucleo", lSch: "Resto dell'anticorpo (schematico)",
+  lMem: "Membrana", lNuc: "Nucleo", lSch: "Fc (geometria IgG4, 5DK3)", lDna: "DNA",
   numTitle: "I numeri del modello",
-  numExplain: "<b>Da dove vengono questi numeri?</b> Non sono scritti a mano: ogni volta che apri la pagina, il sito scarica le strutture originali dal Protein Data Bank e il tuo dispositivo misura le distanze tra gli atomi. Così chiunque può verificare che i risultati vengono davvero dai dati sperimentali.",
+  numExplain: "<b>Da dove vengono questi numeri?</b> Non sono scritti a mano: alla prima apertura il sito scarica le strutture originali dal Protein Data Bank e le conserva nel browser; a ogni visita il tuo dispositivo misura di nuovo le distanze tra gli atomi. Così chiunque può verificare che i risultati vengono davvero dai dati sperimentali.",
   rEpi: "Punti di contatto sul recettore<small>Epitopo: gli aminoacidi di IL-4Rα toccati dal farmaco (entro 4 Å)</small>",
   rPara: "Parti dell'anticorpo che toccano il recettore<small>Paratopo, diviso per loop CDR</small>",
-  rS4: "Dove si aggancia IL-4 sul recettore<small>Dal cristallo naturale 3BPL</small>",
-  rS13: "Dove si aggancia IL-13 sul recettore<small>Dal cristallo naturale 3BPO</small>",
-  rClash: "Quanto si sovrapporrebbero al farmaco<small>Percentuale di atomi a meno di 3 Å dall'anticorpo: sopra lo zero, il legame è impossibile</small>",
-  rFit: "Qualità della sovrapposizione<small>RMSD: scarto medio tra le strutture allineate; sotto 2 Å è un buon accordo</small>",
+  rS4: "Dove si aggancia IL-4 sul recettore<small>Dal cristallo 3BPL, senza farmaco</small>",
+  rS13: "Dove si aggancia IL-13 sul recettore<small>Dal cristallo 3BPO, senza farmaco</small>",
+  rClash: "Quanto si sovrapporrebbero al farmaco<small>Percentuale di atomi a meno di 3 Å dall'anticorpo. Pochi atomi così vicini sono normali anche in un legame reale (ultima riga, per confronto); percentuali alte indicano che le due molecole occuperebbero lo stesso spazio</small>",
+  rPol: "Contatti polari<small>Coppie di atomi N/O entro 3,5 Å, distanza in Å: possibili legami a idrogeno o ponti salini. H = catena pesante, L = catena leggera</small>",
+  rBsa: "Area di interfaccia<small>Superficie sepolta su ciascun lato quando farmaco e recettore si legano</small>",
+  bsaTxt: "circa {a} Å² per lato",
+  rD1: "Controllo: solo dominio D1<small>Stessa analisi sovrapponendo solo il dominio a cui si lega il farmaco: verifica che la conclusione non dipenda dall'allineamento</small>",
+  d1Txt: "3BPL: {n1} Cα su {t1}, RMSD {r1} Å, urto IL-4 {c1} · 3BPO: {n2} su {t2}, RMSD {r2} Å, urto IL-13 {c2}",
+  barRef: "Confronto: IL-4 legata al suo recettore",
+  rFit: "Qualità della sovrapposizione<small>RMSD: scarto quadratico medio tra gli atomi allineati; più è basso, migliore è l'accordo, e sotto 2 Å è buono</small>",
   techTitle: "Come è fatto il calcolo (dettagli tecnici)",
-  techBody: "<p>Le strutture 3BPL e 3BPO sono sovrapposte a 6WGL allineando gli atomi Cα di IL-4Rα con il metodo dei quaternioni di Horn, equivalente all'algoritmo di Kabsch, escludendo in modo iterativo le coppie con scarto superiore a 2,5 Å" + S('13,14,15') + ". Contatto: atomi non idrogeno a distanza ≤ 4 Å. Urto sterico: atomi a meno di 3 Å dopo la sovrapposizione.</p><p>Numerazione: IL-4Rα come proteina matura, cioè senza peptide segnale (UniProt meno 25); catene del Fab con numerazione sequenziale del file PDB; regioni CDR secondo una definizione combinata Kabat/Chothia.</p>",
-  fitTxt: "3BPL: {n1} atomi Cα allineati su {t1}, RMSD {r1} Å · 3BPO: {n2} su {t2}, RMSD {r2} Å",
+  techBody: "<p>Le strutture 3BPL e 3BPO sono sovrapposte a 6WGL allineando gli atomi Cα di IL-4Rα con il metodo dei quaternioni di Horn, equivalente all'algoritmo di Kabsch, escludendo in modo iterativo le coppie con scarto superiore a 2,5 Å" + S('13,14,15') + ". Contatto: atomi non idrogeno a distanza ≤ 4 Å. Urto sterico: atomi a meno di 3 Å dopo la sovrapposizione. Riga di confronto: atomi di IL-4 a meno di 3 Å dal proprio recettore nel cristallo 3BPL.</p><p>Numerazione: i residui di contatto di IL-4Rα sono numerati sulla proteina matura, cioè senza peptide segnale (UniProt meno 25). Le tirosine Y575, Y603 e Y631 seguono invece la numerazione UniProt completa, quella usata in letteratura. Catene del Fab con numerazione sequenziale del file PDB; regioni CDR secondo una definizione combinata Kabat/Chothia. Alcuni articoli numerano Y631 come Y633.</p><p>Area sepolta: metodo di Shrake e Rupley, sonda di 1,4 Å, zuccheri esclusi" + S('23') + "; uno studio indipendente riporta 780 Å² con un altro programma" + S('22') + " (preprint).</p><p>Controlli eseguiti a parte, con un programma scritto separatamente: IL-4 nel cristallo 1IAR, più risolto (2,3 Å)" + S('2') + ", tocca 14 residui, 13 nelle stesse posizioni di 3BPL, e si sovrapporrebbe al Fab per il 50%; nel complesso di tipo II con IL-4 (3BPN, 3,02 Å)" + S('3') + " gli urti sono 51% per IL-4 e 17% per IL-13Rα1. A 2,8-3 Å di risoluzione le distanze tra singoli atomi hanno un'incertezza di alcuni decimi di Å.</p>",
+  fitTxt: "3BPL: {n1} atomi Cα allineati su {t1}, RMSD {r1} Å ({a1} Å su tutti) · 3BPO: {n2} su {t2}, RMSD {r2} Å ({a2} Å su tutti)",
   epiAllD1: "{n} residui, tutti nel dominio D1",
   epiN: "{n} residui",
   common: "in comune con il punto di aggancio del farmaco",
@@ -515,6 +646,55 @@ it: {
   molWait: "Il visualizzatore si attiva quando arrivi qui.",
   molErr: "Libreria 3Dmol.js non disponibile: controlla la connessione e ricarica la pagina.",
   atColors: "Colori: anticorpo in blu (catena pesante) e azzurro (catena leggera), IL-4Rα verde acqua (D1 chiaro, D2 scuro), punti di contatto in oro, IL-4 corallo, IL-13 rosa, IL-13Rα1 viola. Struttura PDB 6WGL" + S('1') + ", visualizzatore 3Dmol.js" + S('16') + ".",
+  basiChip: "&#127793; Le basi",
+  baTitle: "Le basi, per chi parte da zero",
+  baSub: "Non serve avere studiato biologia. In cinque minuti qui sotto c'è tutto quello che serve per capire il modello.",
+  baItems: [
+    ["&#128161;", "Perché esiste questo farmaco", "<p>In chi soffre di allergie, asma o dermatite atopica il sistema immunitario reagisce a cose innocue, come il polline o la polvere. Parte un tipo di infiammazione che gli studiosi chiamano <b>di tipo 2</b>: la pelle si irrita, le vie respiratorie si chiudono.</p><p>A dare l'ordine sono due messaggeri, <b>IL-4</b> e <b>IL-13</b>. Il farmaco non li spegne uno per uno: impedisce alle cellule di sentirli.</p>"],
+    ["&#129504;", "Come le cellule si parlano", "<p>Il corpo è fatto di cellule. Per darsi ordini si scambiano messaggeri chimici, le <b>citochine</b>, che viaggiano fuori dalle cellule.</p><p>Ogni cellula ha sulla superficie delle antenne, i <b>recettori</b>. Quando l'antenna riconosce il suo messaggero, dentro la cellula parte un segnale che arriva fino al DNA, e la cellula inizia a produrre qualcosa di nuovo. È il passaggio che vedi nelle fasi 2 e 3 del modello.</p>"],
+    ["&#129513;", "Le proteine e la loro forma", "<p>Messaggeri, antenne e farmaco sono tutte <b>proteine</b>: collane di mattoncini chiamati <b>aminoacidi</b>, ripiegate in una forma precisa.</p><p>La forma è tutto. Due proteine si legano solo se le superfici combaciano, come una chiave nella serratura. E dove c'è già una cosa, un'altra non ci può stare: è il cuore di questo modello.</p>"],
+    ["&#128737;", "Che cos'è un anticorpo", "<p>Gli <b>anticorpi</b> sono le proteine che il corpo usa per riconoscere ciò che non gli piace. Hanno la forma di una Y e afferrano il bersaglio con la punta dei due bracci.</p><p>Da decenni si producono anticorpi in laboratorio, tutti uguali tra loro (<b>monoclonali</b>) e diretti a un bersaglio scelto: diventano farmaci. Dupilumab è uno di questi, in commercio dal 2017.</p>"],
+    ["&#128248;", "Come si vedono le molecole", "<p>Una proteina è centomila volte più sottile di un capello: nessun microscopio normale la mostra. Si usano i raggi X su cristalli di proteina (<b>cristallografia</b>) e si ricava la posizione di ogni atomo.</p><p>I risultati finiscono in un archivio pubblico e gratuito, il <b>Protein Data Bank</b>. Da lì arrivano le forme che vedi: non sono disegnate a mano.</p>"],
+    ["&#128270;", "Come leggere il modello", "<p>Ogni pallina è un aminoacido. I colori distinguono le molecole: la legenda è sotto il riquadro 3D.</p><p>Le palline <b style=\'color:#ffd166\'>dorate</b> sono i punti dove farmaco e antenna si toccano. Le molecole <b style=\'color:#ff6b6b\'>rosse</b> della fase 5 mostrano dove dovrebbero stare i messaggeri: finiscono dentro il farmaco, cosa impossibile nella realtà. Ecco perché il segnale non parte.</p>"]
+  ],
+  baHint: "Nel resto della pagina le parole con i puntini sotto si possono toccare: si apre una nuvoletta con la spiegazione. Il glossario in fondo le raccoglie tutte.",
+  tips: [
+    ["recettore|recettori", "Proteina sulla superficie della cellula che funziona da antenna: riconosce un messaggero e trasmette il segnale all'interno."],
+    ["aminoacido|aminoacidi", "I mattoncini di cui sono fatte le proteine. Ogni pallina del modello è un aminoacido."],
+    ["citochina|citochine", "Piccola proteina messaggera del sistema immunitario. IL-4 e IL-13 sono citochine."],
+    ["interleuchina|interleuchine", "Citochina che fa parlare tra loro le cellule del sistema immunitario; il nome diventa la sigla IL."],
+    ["anticorpo monoclonale", "Anticorpo prodotto in laboratorio, tutte copie identiche, progettato per riconoscere un solo bersaglio."],
+    ["anticorpo|anticorpi", "Proteina a forma di Y che riconosce e afferra un bersaglio preciso."],
+    ["IgG4", "Una delle quattro sottoclassi degli anticorpi IgG umani. Attiva poco le difese: utile per un farmaco che deve solo bloccare, non distruggere."],
+    ["Fab", "La punta di un braccio dell'anticorpo, la parte che afferra il bersaglio."],
+    ["Fc", "Il tronco della Y dell'anticorpo: non afferra il bersaglio, ma lo fa durare a lungo nel sangue."],
+    ["CDR", "Le sei piccole anse sulla punta di ogni braccio dell'anticorpo: sono le dita che toccano il bersaglio."],
+    ["epitopo", "Il punto del bersaglio che l'anticorpo riconosce."],
+    ["paratopo", "La parte dell'anticorpo che tocca il bersaglio."],
+    ["domini extracellulari|dominio|domini", "Porzione di proteina ripiegata in modo autonomo, come un modulo. IL-4Rα ne ha due fuori dalla cellula."],
+    ["chinasi", "Enzima che attacca gruppi fosfato ad altre proteine, accendendo o spegnendo il loro segnale."],
+    ["fosforilano|fosforilato|fosforila|fosfato", "Aggiunta di un gruppo fosfato a una proteina: funziona come un interruttore che dice «segnale attivo»."],
+    ["STAT6", "Proteina che, una volta accesa dalle chinasi, porta il messaggio fino al DNA nel nucleo."],
+    ["linfociti", "Globuli bianchi del sangue, tra le cellule che guidano la risposta immunitaria."],
+    ["Th2", "Tipo di linfocita che dirige l'infiammazione allergica, detta appunto «di tipo 2»."],
+    ["IgE", "Gli anticorpi dell'allergia: una volta prodotti, scatenano la reazione al contatto con l'allergene."],
+    ["cristallo|cristalli|cristallografia|cristallografiche", "Tecnica che ricava la posizione degli atomi di una proteina facendo passare raggi X attraverso un suo cristallo."],
+    ["Protein Data Bank", "Archivio pubblico mondiale delle strutture delle proteine, da cui questa pagina scarica i dati."],
+    ["risoluzione", "Il livello di dettaglio di una struttura: più il numero in Å è basso, più l'immagine è nitida."],
+    ["Å", "Ångström: un decimilionesimo di millimetro, all'incirca la dimensione di un atomo."],
+    ["Cα", "L'atomo di carbonio centrale di ogni aminoacido: nel modello ogni pallina ne rappresenta uno."],
+    ["RMSD", "Misura quanto due strutture combaciano dopo essere state sovrapposte: più è basso, meglio è."],
+    ["affinità", "Quanto saldamente due molecole si legano. Più il numero è piccolo (pM, nM), più il legame è forte."],
+    ["pM|pm", "Picomolare: una concentrazione piccolissima. Se bastano poche pM, il legame è fortissimo."],
+    ["sterico", "Riguarda l'ingombro: due atomi non possono stare nello stesso punto dello spazio."],
+    ["competitivo", "Due molecole si contendono lo stesso posto: chi arriva prima esclude l'altra."],
+    ["glicosilazione|zuccheri", "Catene di zuccheri attaccate alle proteine; nel modello non sono mostrate."],
+    ["omologia", "Metodo che ricostruisce una proteina usando come stampo la struttura nota di una sua parente."],
+    ["AlphaFold", "Programma che prevede la forma di una proteina dalla sua sequenza, senza esperimenti."],
+    ["crio-EM", "Microscopia elettronica a bassissima temperatura: un altro modo di vedere le molecole, utile per quelle grandi."],
+    ["placebo", "Trattamento senza principio attivo, usato negli studi come termine di paragone."],
+    ["FeNO", "Ossido nitrico nell'aria espirata: si misura col respiro e indica infiammazione nei bronchi."]
+  ],
   glTitle: "Glossario in parole semplici",
   glSub: "I termini tecnici usati nella pagina, spiegati senza dare nulla per scontato.",
   glItems: [
@@ -525,19 +705,19 @@ it: {
     ["Fab ed Fc", "Le parti della Y dell'anticorpo: i due bracci (Fab) riconoscono il bersaglio, il tronco (Fc) interagisce con il sistema immunitario e prolunga la permanenza del farmaco nel sangue."],
     ["Loop CDR", "Le sei piccole anse sulla punta di ogni braccio dell'anticorpo: sono le «dita» che toccano il bersaglio."],
     ["Epitopo e paratopo", "L'epitopo è il punto del bersaglio riconosciuto dall'anticorpo; il paratopo è la parte dell'anticorpo che lo tocca."],
-    ["Dominio (D1, D2)", "Una porzione di proteina ripiegata in modo autonomo, come un modulo. IL-4Rα ha due domini fuori dalla cellula."],
+    ["Dominio (D1, D2)", "Una porzione di proteina ripiegata in modo autonomo, come un modulo. IL-4Rα ha due domini fuori dalla cellula, IL-13Rα1 ne ha tre."],
     ["Chinasi JAK, STAT6", "Le JAK sono enzimi agganciati ai recettori dentro la cellula; quando si accendono attivano STAT6, che porta il messaggio al DNA nel nucleo."],
     ["Fosforilazione", "L'aggiunta di un gruppo fosfato a una proteina: funziona come un interruttore o una bandierina che dice «segnale attivo»."],
     ["Struttura cristallografica, PDB", "Una fotografia tridimensionale di una proteina ottenuta con i raggi X. Il Protein Data Bank (PDB) è l'archivio pubblico mondiale di queste strutture."],
     ["Risoluzione, Ångström (Å)", "L'Ångström è un decimilionesimo di millimetro, all'incirca la dimensione di un atomo. La risoluzione indica il livello di dettaglio: più è bassa, più l'immagine è nitida."],
     ["Atomo Cα", "L'atomo di carbonio centrale di ogni aminoacido: nel modello 3D ogni pallina ne rappresenta uno."],
-    ["Sovrapposizione e RMSD", "Per confrontare cristalli diversi si sovrappone la parte che hanno in comune, qui IL-4Rα. L'RMSD misura quanto bene combaciano: pochi Å significano un ottimo accordo."],
+    ["Sovrapposizione e RMSD", "Per confrontare cristalli diversi si sovrappone la parte che hanno in comune, qui IL-4Rα. L'RMSD misura quanto bene combaciano: più è basso, migliore è l'accordo; qui sotto 2 Å è buono."],
     ["Ingombro sterico", "Due atomi non possono occupare lo stesso spazio. Se una molecola dovrebbe stare dove c'è già il farmaco, non può legarsi: è il cuore del meccanismo di dupilumab."]
   ],
   mdTitle: "Cosa è reale e cosa è schematico",
   mdSub: "Un modello divulgativo deve dichiarare i propri limiti. Ecco come è costruito.",
-  mdReal: "<h3>Dati sperimentali</h3><ul><li>Fab di dupilumab e parte esterna di IL-4Rα: cristallo 6WGL, 2,82 Å" + S('1') + ".</li><li>IL-4 e γc nel recettore di tipo I: cristallo 3BPL" + S('3') + ".</li><li>IL-13 e IL-13Rα1 nel recettore di tipo II: cristallo 3BPO" + S('3') + ".</li><li>Ogni pallina è un aminoacido (atomo Cα). Le posizioni reciproche derivano dalla sovrapposizione su IL-4Rα, calcolata nel browser.</li><li>Punti di contatto e sovrapposizioni impossibili sono calcolati sulle coordinate, non disegnati a mano.</li></ul>",
-  mdSch: "<h3>Parti schematiche</h3><ul><li>Secondo braccio Fab, cerniera e regione Fc dell'anticorpo: non presenti nel cristallo, aggiunti per mostrare la forma a Y.</li><li>Tratti nella membrana, code interne alla cellula, JAK, STAT6, membrana e nucleo.</li><li>L'orientamento rispetto alla membrana è stimato dalla direzione delle estremità finali dei recettori.</li><li>Movimenti e tempi sono illustrativi. Nei tessuti i recettori sono flessibili e rivestiti di zuccheri.</li><li>Nel cristallo 6WGL la catena leggera porta la modifica «Crystal Kappa» nel dominio costante, lontano dal sito di legame, introdotta per favorire la cristallizzazione" + S('1') + ".</li></ul>",
+  mdReal: "<h3>Dati sperimentali</h3><ul><li>Fab di dupilumab e parte esterna di IL-4Rα: cristallo 6WGL, 2,82 Å" + S('1') + ".</li><li>IL-4 e γc nel recettore di tipo I: cristallo 3BPL, 2,93 Å" + S('3') + ".</li><li>IL-13 e IL-13Rα1 nel recettore di tipo II: cristallo 3BPO, 3,00 Å" + S('3') + ".</li><li>Ogni pallina è un aminoacido (atomo Cα). Le posizioni reciproche derivano dalla sovrapposizione su IL-4Rα, calcolata nel browser.</li><li>Punti di contatto e sovrapposizioni impossibili sono calcolati sulle coordinate, non disegnati a mano.</li><li>Nei cristalli 3BPL e 3BPO IL-4Rα porta quattro mutazioni (N→Q) in siti di glicosilazione. In 6WGL alcuni tratti flessibili non sono visibili e quindi mancano anche nel modello.</li><li>Nel cristallo 6WGL la catena leggera porta la modifica «Crystal Kappa» nel dominio costante, lontano dal sito di legame" + S('1') + ".</li></ul><h3>Parti schematiche</h3><ul><li>Membrana, nucleo, tratti di collegamento e code flessibili. Le tirosine sono in posizione proporzionale alla sequenza; Y497, grigia, non aggancia STAT6.</li><li>L'orientamento rispetto alla membrana è stimato dalle estremità dei recettori; quello tra membrana e chinasi non è noto.</li><li>Distanza dal nucleo, movimenti e tempi non sono in scala. Nei tessuti i recettori sono flessibili e rivestiti di zuccheri.</li></ul>",
+  mdSch: "<h3>Modelli basati su strutture reali</h3><ul><li><b>Secondo braccio ed Fc:</b> nel PDB non c'è una struttura di dupilumab intero (dicembre 2026). La geometria è quella di pembrolizumab, un'altra IgG4 (cristallo 5DK3, 2,28 Å)" + S('18') + ", sovrapposta con RMSD 0,64 Å. In soluzione i bracci sono flessibili.</li><li><b>JAK1, JAK3, TYK2:</b> sequenze umane da AlphaFold" + S('21') + ", montate dominio per dominio sul dimero attivo di JAK1 di topo (7T6F, crio-EM, 3,6 Å)" + S('19') + ", RMSD 1,4-1,6 Å. Sono modelli per omologia: i dimeri JAK1/JAK3 e JAK1/TYK2 su questi recettori non risultano nel PDB (dicembre 2026). La forma è quella attiva anche quando sono spente.</li><li><b>STAT6 e DNA:</b> dimero fosforilato sul DNA (cristallo 4Y5W, 3,1 Å)" + S('20') + "; solo la parte centrale della proteina, e con la stessa forma anche prima del legame.</li><li><b>Eliche di membrana:</b> alfa-eliche ideali con il numero di residui di UniProt" + S('11') + ".</li></ul>",
   refTitle: "Bibliografia e banche dati",
   auTitle: "L'autore",
   auCred: "<div>Laureato in Biotecnologie, Università degli Studi della Campania «Luigi Vanvitelli»</div><div>Perito Industriale, specializzazione Chimica, Materiali e Biotecnologie</div><div>Iscritto all'Ordine dei Periti Industriali della provincia di Caserta, n. 1065</div>",
@@ -563,7 +743,7 @@ en: {
   title: "Dupilumab mechanism of action",
   kicker: "Science communication · Drug biotechnology",
   h1: "Dupilumab: how an antibody switches off IL-4 and IL-13 signalling",
-  lead: "An interactive 3D model to understand how the drug works. The shapes of the molecules are not hand-drawn: they come from crystallography experiments deposited in the Protein Data Bank, the worldwide archive of protein structures.",
+  lead: "An interactive 3D model to understand how the drug works. The proteins outside the cell are not hand-drawn: they come from crystallography experiments deposited in the Protein Data Bank, the worldwide archive of protein structures. Schematic parts are always declared.",
   by: "By",
   guideChip: "&#10067; How to use it",
   glossChip: "&#128214; Glossary",
@@ -583,29 +763,29 @@ en: {
   names: ["", "The players", "IL-4 and the type I receptor", "IL-13 and the type II receptor", "Dupilumab binds", "The block"],
   capTitle: "What's happening now",
   ph1: '<h2>1 · The players</h2>' +
-    '<div class="simple"><span class="tag">In plain words</span><p>Cells receive chemical messages through <b>receptors</b>, «antennas» on their surface. Here you see the antenna the drug acts on, <b>IL-4Rα</b>, and two messengers of allergic inflammation, <b>IL-4</b> and <b>IL-13</b>.</p><p>Each bead is an amino acid, the building block of proteins, in the position measured in the lab. The membrane, the parts inside the cell and the kinases are schematic drawings.</p></div>' +
-    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-4Rα has two extracellular domains: D1, N-terminal and far from the membrane, and D2, close to the membrane' + S('11') + '. The intracellular tail (about 570 amino acids) is associated with the kinase JAK1 and contains tyrosines Y575, Y603 and Y631, docking sites for STAT6' + S('6,11') + '. IL-4Rα pairs with γc (type I receptor) or with IL-13Rα1 (type II receptor)' + S('3,4') + ': it is the chain shared by both receptors and the target of dupilumab' + S('7,9') + '.</p></div>',
+    '<div class="simple"><span class="tag">In plain words</span><p>Cells receive chemical messages through <b>receptors</b>, «antennas» on their surface. Here you see the antenna the drug acts on, <b>IL-4Rα</b>, and two messengers of allergic inflammation, <b>IL-4</b> and <b>IL-13</b>.</p><p>Each bead is an amino acid, the building block of proteins. For IL-4, IL-13, the receptors and the drug arm that touches them, the position is the one measured in the lab. The full antibody, the kinases and STAT6 also have the shape of real structures, adapted with methods declared further down. Membrane, nucleus and flexible tails are drawings.</p></div>' +
+    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-4Rα has two extracellular domains: D1, N-terminal and far from the membrane, and D2, close to the membrane' + S('11') + '. The intracellular tail (about 570 amino acids) is associated with the kinase JAK1 and contains tyrosines Y575, Y603 and Y631, docking sites for STAT6 (full UniProt numbering)' + S('6,11') + '. IL-4Rα pairs with γc (type I receptor) or with IL-13Rα1 (type II receptor)' + S('3,4') + ': it is the chain shared by both receptors and the target of dupilumab' + S('7,9') + '.</p></div>',
   ph2: '<h2>2 · IL-4 switches on the type I receptor</h2>' +
     '<div class="simple"><span class="tag">In plain words</span><p>IL-4 docks onto the IL-4Rα antenna, which calls a second antenna, <b>γc</b>. Together they form a switch that is turned on.</p><p>Inside the cell the <b>JAK kinases</b> start working: enzymes that attach phosphate groups like little «flags». The message reaches the nucleus through the protein <b>STAT6</b>, and the cell starts producing the typical molecules of allergy, such as IgE.</p></div>' +
-    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-4 binds IL-4Rα with very high affinity at the junction between D1 and D2' + S('2,3') + '; the complex then recruits γc (PDB 3BPL)' + S('3') + '. JAK1 and JAK3 phosphorylate the tyrosines of IL-4Rα; STAT6 docks, is phosphorylated, dimerises and moves to the nucleus, where it drives Th2 differentiation and IgE class switching in B cells' + S('4') + '. The type I receptor is found mainly on lymphocytes and myeloid cells' + S('4') + '.</p></div>',
+    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-4 binds IL-4Rα with very high affinity (K<sub>D</sub> about 150 pM) at the junction between D1 and D2' + S('2,3,17') + '. The most important contact is between D72 of the receptor and arginine R88 of IL-4' + S('17') + '; the complex then recruits γc (PDB 3BPL)' + S('3') + '. JAK1 and JAK3 phosphorylate the tyrosines of IL-4Rα; STAT6 docks, is phosphorylated, dimerises and moves to the nucleus, where it binds DNA (PDB 4Y5W)' + S('20') + ' and drives Th2 differentiation and IgE class switching in B cells' + S('4') + '. The type I receptor is found mainly on lymphocytes and myeloid cells' + S('4') + '.</p><p>IL-4 can also activate the type II receptor: it binds IL-4Rα first and then recruits IL-13Rα1 instead of γc' + S('3,12') + '.</p></div>',
   ph3: '<h2>3 · IL-13 switches on the type II receptor</h2>' +
-    '<div class="simple"><span class="tag">In plain words</span><p>IL-13 does a similar job with a different pair: it first docks onto <b>IL-13Rα1</b>, then the pair calls IL-4Rα.</p><p>This receptor is also present on tissue cells, such as those of the skin and airways: that is why IL-13 acts mainly there, where inflammation is seen and felt.</p></div>' +
-    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-13 first binds IL-13Rα1 through the D1 domain on top of the receptor, and the complex then recruits IL-4Rα (PDB 3BPO)' + S('3,4') + '. The kinases are JAK1 (on IL-4Rα) and TYK2 (on IL-13Rα1, which can also use JAK2)' + S('4') + '. The type II receptor is also expressed by non-haematopoietic cells, such as epithelia and fibroblasts' + S('4,5') + '.</p></div>',
+    '<div class="simple"><span class="tag">In plain words</span><p>IL-13 does a similar job with a different pair: it first docks onto <b>IL-13Rα1</b>, then the pair calls IL-4Rα.</p><p>This receptor is also present on tissue cells, such as those of the skin and airways: that is why IL-13 acts mainly there, where inflammation is seen and felt. IL-4 can use this receptor too.</p></div>' +
+    '<div class="detail"><span class="tag">Scientific detail</span><p>IL-13 first binds IL-13Rα1, touching both the D1 domain, on top of the receptor, and the D3 domain, closer to the membrane; the complex then recruits IL-4Rα (PDB 3BPO)' + S('3,4') + '. The kinases are JAK1 (on IL-4Rα) and TYK2 (on IL-13Rα1, which can also use JAK2)' + S('4') + '. The type II receptor is also expressed by non-haematopoietic cells, such as epithelia and fibroblasts' + S('4,5') + '.</p><p>IL-13 also binds, with higher affinity, IL-13Rα2, mostly regarded as a decoy receptor' + S('4,5') + '. It does not contain IL-4Rα, so it is not a direct target of dupilumab.</p></div>',
   ph4: '<h2>4 · Dupilumab latches onto the antenna</h2>' +
     '<div class="simple"><span class="tag">In plain words</span><p>Dupilumab is an <b>antibody</b>: a Y-shaped protein, made in the lab, that recognises a single target, IL-4Rα.</p><p>It grabs the outermost part of the receptor, the <b>D1</b> domain, with the tip of one arm, where the regions called <b>CDRs</b> are. The golden beads are the contact points.</p></div>' +
-    '<div class="detail"><span class="tag">Scientific detail</span><p>Dupilumab is a human IgG4 monoclonal antibody (about 147 kDa)' + S('10,12') + '. In the crystal of its Fab fragment bound to the receptor (PDB 6WGL, 2.82 Å resolution)' + S('1') + ' the IL-4Rα residues within 4 Å of the antibody (epitope) are: <span class="mono" id="t-epi">Q38, F41, L42, L43, S44, E45, H47, D66, D67, V69, A71, D72</span>.</p><p id="t-cdr">On the antibody side, five of the six CDR loops take part. CDR-L2 does not touch the receptor.</p></div>',
+    '<div class="detail"><span class="tag">Scientific detail</span><p>Dupilumab is a human IgG4 monoclonal antibody (about 147 kDa)' + S('10,12') + '. In the crystal of its Fab fragment bound to the receptor (PDB 6WGL, 2.82 Å resolution)' + S('1') + ' the IL-4Rα residues within 4 Å of the antibody (epitope) are: <span class="mono" id="t-epi">Q38, F41, L42, L43, S44, E45, H47, D66, D67, V69, A71, D72</span>.</p><p>Arginine R106 of the CDR-H3 loop lies about 3 Å from D72, the same residue that R88 of IL-4 grips in the natural complex: the drug takes the energetically most important point of the site' + S('1,2,17') + '. The measured affinity for monomeric IL-4Rα is 33 pM' + S('8') + '.</p><p id="t-cdr">On the antibody side, five of the six CDR loops take part. CDR-L2 does not touch the receptor.</p></div>',
   ph5: '<h2>5 · The block: no room left for IL-4 and IL-13</h2>' +
-    '<div class="simple"><span class="tag">In plain words</span><p>The drug sits exactly where IL-4 and IL-13 should dock. It is like a key left in the lock: no other key can get in.</p><p>The molecules in <span style="color:#ff6b6b;font-weight:700">red</span> show where they should be: they would overlap the antibody, which is physically impossible. The switch stays off and the inflammatory signal never starts.</p></div>' +
-    '<div class="detail"><span class="tag">Scientific detail</span><p>The epitope overlaps the cytokine binding site. Shared with the IL-4 site: <span class="mono" id="t-ov4">F41, L42, D66, D67, V69, A71, D72</span>; with the IL-13 site: <span class="mono" id="t-ov13">F41, D67, V69, A71, D72</span>' + S('1,3') + '. D72 is among the residues whose mutation most reduces IL-4 binding' + S('2,11') + '.</p><p>When the natural complexes are superimposed on the dupilumab structure, <span class="hl" id="t-c4">51%</span> of IL-4 atoms and <span class="hl" id="t-c13">54%</span> of IL-13 atoms fall within 3 Å of the Fab. The D1 domain of IL-13Rα1 would also clash with the Fab (<span id="t-cr13">13%</span> of atoms), while γc does not (<span id="t-cgc">0%</span>).</p><p>The block is steric and competitive: neither the type I nor the type II receptor can form' + S('8,9,12') + '. In treated asthma patients FeNO, eotaxin-3, total IgE, TARC and periostin decrease; in an atopic dermatitis study, responses to tetanus and meningococcal C vaccines were similar to placebo' + S('12') + '.</p></div>',
+    '<div class="simple"><span class="tag">In plain words</span><p>The drug covers an essential part of the spot where IL-4 and IL-13 should dock, and fills the space they would occupy. It is like a key left in the lock: no other key can get in while it is there.</p><p>The molecules in <span style="color:#ff6b6b;font-weight:700">red</span> show where they should be: they would overlap the antibody, which is physically impossible. The switch stays off and the inflammatory signal never starts.</p></div>' +
+    '<div class="detail"><span class="tag">Scientific detail</span><p>The epitope partly overlaps the cytokine binding site. Shared with the IL-4 site: <span class="mono" id="t-ov4">F41, L42, D66, D67, V69, A71, D72</span>; with the IL-13 site: <span class="mono" id="t-ov13">F41, D67, V69, A71, D72</span>' + S('1,3') + '. D72 is the receptor residue that contributes most to the binding energy of IL-4' + S('17') + '.</p><p>When the natural complexes are superimposed on the dupilumab structure, <span class="hl" id="t-c4">51%</span> of IL-4 atoms and <span class="hl" id="t-c13">54%</span> of IL-13 atoms fall within 3 Å of the Fab (<span id="t-c4d">45%</span> and <span id="t-c13d">49%</span> when only domain D1 is superimposed). The D1 domain of IL-13Rα1 would also clash with the Fab (<span id="t-cr13">13%</span> of atoms), while γc does not (<span id="t-cgc">0%</span>).</p><p>The block is steric and competitive: IL-4 can no longer activate either the type I or the type II receptor, and IL-13 can no longer activate the type II receptor' + S('8,9,12') + '. This is not just a geometric prediction: in the lab, neither IL-4 nor the IL-13/IL-13Rα1 complex attaches to receptor already bound by dupilumab' + S('8') + '. The block concerns receptors occupied by the drug, so the overall effect depends on how many are' + S('10') + '. In treated asthma patients FeNO, eotaxin-3, total IgE, TARC and periostin decrease; in an atopic dermatitis study, responses to tetanus and meningococcal C vaccines were similar to placebo' + S('12') + '. According to the label, the full mechanism behind the clinical effect has not been definitively established' + S('12') + '.</p></div>',
   legTitle: "Colour key",
-  legItems: '<div class="li"><span class="sw" style="background:#3a86ff"></span>Dupilumab, Fab heavy chain</div><div class="li"><span class="sw" style="background:#7fc8f8"></span>Dupilumab, Fab light chain</div><div class="li"><span class="sw" style="background:#3a86ff;opacity:.35"></span>Rest of the antibody (schematic)</div><div class="li"><span class="sw" style="background:#2ec4b6"></span>IL-4Rα, D1 domain</div><div class="li"><span class="sw" style="background:#15867b"></span>IL-4Rα, D2 domain</div><div class="li"><span class="sw" style="background:#ffd166"></span>Drug/receptor contact points</div><div class="li"><span class="sw" style="background:#ff7f50"></span>IL-4</div><div class="li"><span class="sw" style="background:#a3e635"></span>γc</div><div class="li"><span class="sw" style="background:#ff4d8d"></span>IL-13</div><div class="li"><span class="sw" style="background:#c084fc"></span>IL-13Rα1</div><div class="li"><span class="sw" style="background:#fb923c"></span>Active JAK kinases</div><div class="li"><span class="sw" style="background:#e2e8f0"></span>STAT6</div><div class="li"><span class="sw" style="background:#ef4444"></span>Phosphorylated tyrosines</div><div class="li"><span class="sw" style="background:#ff3b3b;opacity:.5"></span>Impossible position (clash with the drug)</div><div class="li"><span class="sw sq" style="background:#64748b"></span>Cell membrane</div>',
-  m1: "Each bead is an amino acid in the position measured in the crystals. Drag to rotate the scene, then press «Next».",
+  legItems: '<div class="li"><span class="sw" style="background:#3a86ff"></span>Dupilumab, Fab heavy chain</div><div class="li"><span class="sw" style="background:#7fc8f8"></span>Dupilumab, Fab light chain</div><div class="li"><span class="sw" style="background:#3a86ff;opacity:.35"></span>Second arm and Fc (geometry of a full IgG4)</div><div class="li"><span class="sw" style="background:#2ec4b6"></span>IL-4Rα, D1 domain</div><div class="li"><span class="sw" style="background:#15867b"></span>IL-4Rα, D2 domain</div><div class="li"><span class="sw" style="background:#ffd166"></span>Drug/receptor contact points</div><div class="li"><span class="sw" style="background:#ff7f50"></span>IL-4</div><div class="li"><span class="sw" style="background:#a3e635"></span>γc</div><div class="li"><span class="sw" style="background:#ff4d8d"></span>IL-13</div><div class="li"><span class="sw" style="background:#c084fc"></span>IL-13Rα1</div><div class="li"><span class="sw" style="background:#fb923c"></span>Active JAK kinases (three domains, three shades)</div><div class="li"><span class="sw" style="background:#e2e8f0"></span>STAT6</div><div class="li"><span class="sw" style="background:#e9d5ff"></span>DNA</div><div class="li"><span class="sw" style="background:#ef4444"></span>Phosphorylated tyrosines</div><div class="li"><span class="sw" style="background:#ff3b3b;opacity:.5"></span>Impossible position (clash with the drug)</div><div class="li"><span class="sw sq" style="background:#64748b"></span>Cell membrane</div>',
+  m1: "Each bead is an amino acid. Proteins outside the cell are in the position measured in the crystals. Drag to rotate the scene, then press «Next».",
   m2a: "IL-4 docks onto the IL-4Rα antenna, between domains D1 and D2.",
   m2b: "IL-4Rα calls the second antenna, γc: the type I receptor is formed.",
   m2c: "Inside the cell the kinases JAK1 and JAK3 switch on and tag IL-4Rα with phosphate groups.",
   m2d: "STAT6 docks onto the tagged sites and is activated in turn.",
-  m2e: "Two STAT6 molecules pair up and reach the nucleus: the genes of allergic inflammation switch on.",
-  m3a: "IL-13 first docks onto IL-13Rα1, at its top.",
+  m2e: "Two STAT6 molecules pair up and bind DNA in the nucleus: the genes of allergic inflammation switch on.",
+  m3a: "IL-13 first docks onto IL-13Rα1, between the top of the receptor (D1) and the D3 domain.",
   m3b: "The IL-13/IL-13Rα1 pair calls IL-4Rα: the type II receptor is formed.",
   m3c: "The kinases JAK1 and TYK2 switch on.",
   m3d: "Here too STAT6 is activated.",
@@ -617,18 +797,24 @@ en: {
   m5c: "The IL-13/IL-13Rα1 pair tries too…",
   m5d: "IL-13 would also overlap the drug ({p} of its atoms), and partly IL-13Rα1 ({q}).",
   m5e: "No receptor can form: JAK1 stays off and the inflammatory signal never starts.",
-  lMem: "Membrane", lNuc: "Nucleus", lSch: "Rest of the antibody (schematic)",
+  lMem: "Membrane", lNuc: "Nucleus", lSch: "Fc (IgG4 geometry, 5DK3)", lDna: "DNA",
   numTitle: "The model in numbers",
-  numExplain: "<b>Where do these numbers come from?</b> They are not typed in by hand: every time you open the page, the site downloads the original structures from the Protein Data Bank and your device measures the distances between atoms. This way anyone can check that the results really come from the experimental data.",
+  numExplain: "<b>Where do these numbers come from?</b> They are not typed in by hand: the first time you open the page, the site downloads the original structures from the Protein Data Bank and keeps them in your browser; at every visit your device measures the distances between atoms again. This way anyone can check that the results really come from the experimental data.",
   rEpi: "Contact points on the receptor<small>Epitope: the IL-4Rα amino acids touched by the drug (within 4 Å)</small>",
   rPara: "Parts of the antibody touching the receptor<small>Paratope, grouped by CDR loop</small>",
-  rS4: "Where IL-4 docks on the receptor<small>From the natural crystal 3BPL</small>",
-  rS13: "Where IL-13 docks on the receptor<small>From the natural crystal 3BPO</small>",
-  rClash: "How much they would overlap the drug<small>Share of atoms within 3 Å of the antibody: anything above zero makes binding impossible</small>",
-  rFit: "Quality of the superposition<small>RMSD: average deviation between aligned structures; below 2 Å is a good match</small>",
+  rS4: "Where IL-4 docks on the receptor<small>From crystal 3BPL, without the drug</small>",
+  rS13: "Where IL-13 docks on the receptor<small>From crystal 3BPO, without the drug</small>",
+  rClash: "How much they would overlap the drug<small>Share of atoms within 3 Å of the antibody. A few atoms this close are normal even in a real complex (last row, for comparison); high percentages mean the two molecules would occupy the same space</small>",
+  rPol: "Polar contacts<small>N/O atom pairs within 3.5 Å, distance in Å: possible hydrogen bonds or salt bridges. H = heavy chain, L = light chain</small>",
+  rBsa: "Interface area<small>Surface buried on each side when drug and receptor bind</small>",
+  bsaTxt: "about {a} Å² per side",
+  rD1: "Check: D1 domain only<small>Same analysis superimposing only the domain the drug binds: it verifies that the conclusion does not depend on the alignment</small>",
+  d1Txt: "3BPL: {n1} Cα of {t1}, RMSD {r1} Å, IL-4 clash {c1} · 3BPO: {n2} of {t2}, RMSD {r2} Å, IL-13 clash {c2}",
+  barRef: "Comparison: IL-4 bound to its receptor",
+  rFit: "Quality of the superposition<small>RMSD: root mean square deviation between aligned atoms; the lower, the better, and below 2 Å is good</small>",
   techTitle: "How the calculation works (technical details)",
-  techBody: "<p>Structures 3BPL and 3BPO are superimposed on 6WGL by aligning the IL-4Rα Cα atoms with Horn's quaternion method, equivalent to the Kabsch algorithm, iteratively excluding pairs deviating by more than 2.5 Å" + S('13,14,15') + ". Contact: non-hydrogen atoms within 4 Å. Steric clash: atoms closer than 3 Å after superposition.</p><p>Numbering: IL-4Rα as the mature protein, without signal peptide (UniProt minus 25); Fab chains with the sequential numbering of the PDB file; CDR regions according to a combined Kabat/Chothia definition.</p>",
-  fitTxt: "3BPL: {n1} Cα atoms aligned out of {t1}, RMSD {r1} Å · 3BPO: {n2} of {t2}, RMSD {r2} Å",
+  techBody: "<p>Structures 3BPL and 3BPO are superimposed on 6WGL by aligning the IL-4Rα Cα atoms with Horn's quaternion method, equivalent to the Kabsch algorithm, iteratively excluding pairs deviating by more than 2.5 Å" + S('13,14,15') + ". Contact: non-hydrogen atoms within 4 Å. Steric clash: atoms closer than 3 Å after superposition. Comparison row: IL-4 atoms within 3 Å of their own receptor in crystal 3BPL.</p><p>Numbering: IL-4Rα contact residues are numbered on the mature protein, without signal peptide (UniProt minus 25). Tyrosines Y575, Y603 and Y631 instead follow the full UniProt numbering, the one used in the literature. Fab chains with the sequential numbering of the PDB file; CDR regions according to a combined Kabat/Chothia definition. Some papers number Y631 as Y633.</p><p>Buried area: Shrake and Rupley method, 1.4 Å probe, sugars excluded" + S('23') + "; an independent study reports 780 Å² with another program" + S('22') + " (preprint).</p><p>Checks run separately, with an independently written program: IL-4 in the better resolved crystal 1IAR (2.3 Å)" + S('2') + " touches 14 residues, 13 at the same positions as in 3BPL, and would overlap the Fab by 50%; in the type II complex with IL-4 (3BPN, 3.02 Å)" + S('3') + " the clashes are 51% for IL-4 and 17% for IL-13Rα1. At 2.8-3 Å resolution, distances between single atoms carry an uncertainty of a few tenths of an Å.</p>",
+  fitTxt: "3BPL: {n1} Cα atoms aligned out of {t1}, RMSD {r1} Å ({a1} Å over all) · 3BPO: {n2} of {t2}, RMSD {r2} Å ({a2} Å over all)",
   epiAllD1: "{n} residues, all in the D1 domain",
   epiN: "{n} residues",
   common: "shared with the drug's binding site",
@@ -647,6 +833,55 @@ en: {
   molWait: "The viewer starts when you scroll here.",
   molErr: "3Dmol.js library not available: check your connection and reload the page.",
   atColors: "Colours: antibody in blue (heavy chain) and light blue (light chain), IL-4Rα teal (D1 light, D2 dark), contact points gold, IL-4 coral, IL-13 pink, IL-13Rα1 purple. Structure PDB 6WGL" + S('1') + ", 3Dmol.js viewer" + S('16') + ".",
+  basiChip: "&#127793; The basics",
+  baTitle: "The basics, if you start from zero",
+  baSub: "No biology needed. The five minutes below are all it takes to follow the model.",
+  baItems: [
+    ["&#128161;", "Why this drug exists", "<p>In people with allergies, asthma or atopic dermatitis the immune system reacts to harmless things, such as pollen or dust. It starts the kind of inflammation researchers call <b>type 2</b>: skin flares, airways tighten.</p><p>The orders come from two messengers, <b>IL-4</b> and <b>IL-13</b>. The drug does not switch them off one by one: it stops cells from hearing them.</p>"],
+    ["&#129504;", "How cells talk to each other", "<p>The body is made of cells. To give each other orders they exchange chemical messengers, the <b>cytokines</b>, which travel outside the cells.</p><p>Every cell carries antennas on its surface, the <b>receptors</b>. When an antenna recognises its messenger, a signal starts inside the cell and reaches the DNA, and the cell begins making something new. That is what you see in steps 2 and 3.</p>"],
+    ["&#129513;", "Proteins and their shape", "<p>Messengers, antennas and the drug are all <b>proteins</b>: necklaces of building blocks called <b>amino acids</b>, folded into a precise shape.</p><p>Shape is everything. Two proteins bind only if their surfaces match, like a key in a lock. And where something already sits, nothing else fits: that is the heart of this model.</p>"],
+    ["&#128737;", "What an antibody is", "<p><b>Antibodies</b> are the proteins the body uses to recognise what it does not like. They are Y-shaped and grab the target with the tips of their two arms.</p><p>For decades antibodies have been made in the lab, all identical to each other (<b>monoclonal</b>) and aimed at a chosen target: they become drugs. Dupilumab is one of them, on the market since 2017.</p>"],
+    ["&#128248;", "How molecules are seen", "<p>A protein is a hundred thousand times thinner than a hair: no ordinary microscope shows it. X-rays are shone through protein crystals (<b>crystallography</b>) and the position of every atom is worked out.</p><p>The results go into a public, free archive, the <b>Protein Data Bank</b>. That is where the shapes you see come from: they are not hand-drawn.</p>"],
+    ["&#128270;", "How to read the model", "<p>Each bead is an amino acid. Colours tell the molecules apart: the key sits under the 3D panel.</p><p>The <b style=\'color:#ffd166\'>golden</b> beads are the points where drug and antenna touch. The <b style=\'color:#ff6b6b\'>red</b> molecules in step 5 show where the messengers should be: they end up inside the drug, which is impossible in reality. That is why the signal never starts.</p>"]
+  ],
+  baHint: "In the rest of the page, words with dots underneath can be tapped: a small bubble explains them. The glossary at the end collects them all.",
+  tips: [
+    ["receptor|receptors", "A protein on the cell surface that works like an antenna: it recognises a messenger and passes the signal inside."],
+    ["amino acid|amino acids", "The building blocks proteins are made of. Every bead in the model is one amino acid."],
+    ["cytokine|cytokines", "A small messenger protein of the immune system. IL-4 and IL-13 are cytokines."],
+    ["interleukin|interleukins", "A cytokine that lets immune cells talk to each other; the name becomes the prefix IL."],
+    ["monoclonal antibody", "An antibody made in the lab, all copies identical, designed to recognise a single target."],
+    ["antibody|antibodies", "A Y-shaped protein that recognises and grabs one precise target."],
+    ["IgG4", "One of the four subclasses of human IgG antibodies. It barely rouses the immune defences: useful for a drug meant only to block, not to destroy."],
+    ["Fab", "The tip of an antibody arm, the part that grabs the target."],
+    ["Fc", "The stem of the antibody Y: it does not grab the target, but keeps the drug in the blood for a long time."],
+    ["CDR", "The six small loops at the tip of each antibody arm: the fingers that touch the target."],
+    ["epitope", "The spot on the target that the antibody recognises."],
+    ["paratope", "The part of the antibody that touches the target."],
+    ["extracellular domains|domain|domains", "A portion of a protein that folds on its own, like a module. IL-4Rα has two outside the cell."],
+    ["kinases|kinase", "An enzyme that attaches phosphate groups to other proteins, switching their signal on or off."],
+    ["phosphorylate|phosphorylated|phosphate", "Adding a phosphate group to a protein: it works like a switch saying «signal on»."],
+    ["STAT6", "The protein that, once switched on by the kinases, carries the message to the DNA in the nucleus."],
+    ["lymphocytes", "White blood cells, among those that steer the immune response."],
+    ["Th2", "The type of lymphocyte that drives allergic inflammation, hence «type 2»."],
+    ["IgE", "The antibodies of allergy: once made, they set off the reaction on contact with the allergen."],
+    ["crystal|crystals|crystallography", "A technique that works out the position of every atom in a protein by shining X-rays through a crystal of it."],
+    ["Protein Data Bank", "The worldwide public archive of protein structures, which this page downloads its data from."],
+    ["resolution", "How detailed a structure is: the lower the number in Å, the sharper the picture."],
+    ["Å", "Ångström: a ten-millionth of a millimetre, roughly the size of an atom."],
+    ["Cα", "The central carbon atom of each amino acid: in the model every bead stands for one."],
+    ["RMSD", "A measure of how well two structures match once superimposed: the lower, the better."],
+    ["affinity", "How tightly two molecules bind. The smaller the number (pM, nM), the stronger the bond."],
+    ["pM", "Picomolar: a tiny concentration. If a few pM are enough, the binding is very strong."],
+    ["steric", "About bulk: two atoms cannot sit in the same point in space."],
+    ["competitive", "Two molecules compete for the same spot: whoever gets there first shuts the other out."],
+    ["glycosylation|sugars", "Sugar chains attached to proteins; they are not shown in the model."],
+    ["homology", "A method that builds a protein using the known structure of a relative as a template."],
+    ["AlphaFold", "A program that predicts the shape of a protein from its sequence, with no experiment."],
+    ["cryo-EM", "Electron microscopy at very low temperature: another way to see molecules, useful for large ones."],
+    ["placebo", "A treatment with no active ingredient, used in studies as a yardstick."],
+    ["FeNO", "Nitric oxide in exhaled air: measured by breathing out, it signals inflammation in the airways."]
+  ],
   glTitle: "Glossary in plain words",
   glSub: "The technical terms used on this page, explained without taking anything for granted.",
   glItems: [
@@ -657,19 +892,19 @@ en: {
     ["Fab and Fc", "The parts of the antibody's Y: the two arms (Fab) recognise the target, the stem (Fc) interacts with the immune system and keeps the drug in the blood longer."],
     ["CDR loops", "The six small loops at the tip of each antibody arm: the «fingers» that touch the target."],
     ["Epitope and paratope", "The epitope is the spot on the target recognised by the antibody; the paratope is the part of the antibody that touches it."],
-    ["Domain (D1, D2)", "A portion of a protein that folds on its own, like a module. IL-4Rα has two domains outside the cell."],
+    ["Domain (D1, D2)", "A portion of a protein that folds on its own, like a module. IL-4Rα has two domains outside the cell, IL-13Rα1 has three."],
     ["JAK kinases, STAT6", "JAKs are enzymes attached to receptors inside the cell; when switched on they activate STAT6, which carries the message to the DNA in the nucleus."],
     ["Phosphorylation", "Adding a phosphate group to a protein: it works like a switch or a flag saying «signal on»."],
     ["Crystal structure, PDB", "A three-dimensional snapshot of a protein obtained with X-rays. The Protein Data Bank (PDB) is the worldwide public archive of these structures."],
     ["Resolution, Ångström (Å)", "An Ångström is a ten-millionth of a millimetre, roughly the size of an atom. Resolution indicates the level of detail: the lower the number, the sharper the picture."],
     ["Cα atom", "The central carbon atom of each amino acid: in the 3D model each bead represents one."],
-    ["Superposition and RMSD", "To compare different crystals, the part they share is overlaid, here IL-4Rα. RMSD measures how well they match: a few Å means excellent agreement."],
+    ["Superposition and RMSD", "To compare different crystals, the part they share is overlaid, here IL-4Rα. RMSD measures how well they match: the lower, the better; here, below 2 Å is good."],
     ["Steric hindrance", "Two atoms cannot occupy the same space. If a molecule would have to sit where the drug already is, it cannot bind: this is the heart of dupilumab's mechanism."]
   ],
   mdTitle: "What is real and what is schematic",
   mdSub: "A popular-science model should state its limits. Here is how it is built.",
-  mdReal: "<h3>Experimental data</h3><ul><li>Dupilumab Fab and outer part of IL-4Rα: crystal 6WGL, 2.82 Å" + S('1') + ".</li><li>IL-4 and γc in the type I receptor: crystal 3BPL" + S('3') + ".</li><li>IL-13 and IL-13Rα1 in the type II receptor: crystal 3BPO" + S('3') + ".</li><li>Each bead is an amino acid (Cα atom). Relative positions come from superposition on IL-4Rα, computed in the browser.</li><li>Contact points and impossible overlaps are computed from the coordinates, not drawn by hand.</li></ul>",
-  mdSch: "<h3>Schematic parts</h3><ul><li>Second Fab arm, hinge and Fc region of the antibody: not present in the crystal, added to show the Y shape.</li><li>Membrane-spanning segments, intracellular tails, JAKs, STAT6, membrane and nucleus.</li><li>The orientation relative to the membrane is estimated from the direction of the receptors' C-terminal ends.</li><li>Movements and timing are illustrative. In tissues the receptors are flexible and coated with sugars.</li><li>In crystal 6WGL the light chain carries the «Crystal Kappa» change in its constant domain, far from the binding site, introduced to help crystallisation" + S('1') + ".</li></ul>",
+  mdReal: "<h3>Experimental data</h3><ul><li>Dupilumab Fab and outer part of IL-4Rα: crystal 6WGL, 2.82 Å" + S('1') + ".</li><li>IL-4 and γc in the type I receptor: crystal 3BPL, 2.93 Å" + S('3') + ".</li><li>IL-13 and IL-13Rα1 in the type II receptor: crystal 3BPO, 3.00 Å" + S('3') + ".</li><li>Each bead is an amino acid (Cα atom). Relative positions come from superposition on IL-4Rα, computed in the browser.</li><li>Contact points and impossible overlaps are computed from the coordinates, not drawn by hand.</li><li>In crystals 3BPL and 3BPO, IL-4Rα carries four mutations (N→Q) at glycosylation sites. In 6WGL some flexible stretches are not visible, so they are missing from the model too.</li><li>In crystal 6WGL the light chain carries the «Crystal Kappa» change in its constant domain, far from the binding site" + S('1') + ".</li></ul><h3>Schematic parts</h3><ul><li>Membrane, nucleus, connecting stretches and flexible tails. Tyrosines are placed in proportion to the sequence; Y497, grey, does not dock STAT6.</li><li>The orientation relative to the membrane is estimated from the receptor ends; the one between membrane and kinases is not known.</li><li>Distance from the nucleus, movements and timing are not to scale. In tissues the receptors are flexible and coated with sugars.</li></ul>",
+  mdSch: "<h3>Models based on real structures</h3><ul><li><b>Second arm and Fc:</b> the PDB holds no structure of intact dupilumab (December 2026). The geometry is that of pembrolizumab, another IgG4 (crystal 5DK3, 2.28 Å)" + S('18') + ", superimposed with an RMSD of 0.64 Å. In solution the arms are flexible.</li><li><b>JAK1, JAK3, TYK2:</b> human sequences from AlphaFold" + S('21') + ", fitted domain by domain onto the active dimer of mouse JAK1 (7T6F, cryo-EM, 3.6 Å)" + S('19') + ", RMSD 1.4-1.6 Å. They are homology models: the JAK1/JAK3 and JAK1/TYK2 dimers on these receptors are not in the PDB (December 2026). The active shape is shown even when they are off.</li><li><b>STAT6 and DNA:</b> phosphorylated dimer on DNA (crystal 4Y5W, 3.1 Å)" + S('20') + "; only the protein core, with the same shape even before binding.</li><li><b>Membrane helices:</b> ideal alpha helices with the number of residues given by UniProt" + S('11') + ".</li></ul>",
   refTitle: "References and databases",
   auTitle: "About the author",
   auCred: "<div>Degree in Biotechnology, University of Campania «Luigi Vanvitelli», Italy</div><div>Perito Industriale (licensed industrial technician), specialisation in Chemistry, Materials and Biotechnology</div><div>Registered with the Ordine dei Periti Industriali of the Province of Caserta, no. 1065</div>",
@@ -707,13 +942,16 @@ function applyI18n(){
   document.title = t('title');
   $$('[data-i18n]').forEach(function(el){
     var k = el.getAttribute('data-i18n'), v = t(k);
-    if(k === 'glItems') v = v.map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+    if(k === 'baItems') v = v.map(function(c){ return '<div class="card"><h3><span aria-hidden="true">' + c[0] + '</span>' + c[1] + '</h3>' + c[2] + '</div>'; }).join('');
+    else if(k === 'glItems') v = v.map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
     else if(k === 'gSteps') v = v.map(function(r){ return '<li><span class="gico" aria-hidden="true">' + r[0] + '</span><span>' + r[1] + '</span></li>'; }).join('');
-    el.innerHTML = v;
+    /* i nomi delle molecole non si spezzano a fine riga */
+    el.innerHTML = v.replace(/IL-\d+(Rα1?)?/g, '<span class="nb">$&</span>');
   });
   $('#lgIt').classList.toggle('on', LANG === 'it'); $('#lgEn').classList.toggle('on', LANG === 'en');
   setLabelsShown(labelsShown);
-  if(state.ready){ fillText(); setBadge(); LBL.forEach(function(L){ if(L.key) L.el.textContent = t(L.key); }); lastMsg = null; }
+  closeTip(); if(tipBox){ tipBox.remove(); tipBox = null; }
+  if(state.ready){ fillText(); tipify(); setBadge(); LBL.forEach(function(L){ if(L.key) L.el.textContent = t(L.key); }); lastMsg = null; }
   else { var lt = $('#loadTxt'); if(lt) lt.textContent = t('load1'); }
   $('#yr').textContent = String(new Date().getFullYear());
 }
@@ -725,6 +963,10 @@ function setLang(l){ LANG = l; store('dup_lang', l); applyI18n(); try{ var u = n
 var IDS = ['6WGL','3BPL','3BPO'];
 var ONE = {ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLN:'Q',GLU:'E',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V'};
 var RAW = {}, P = {}, TF = {}, R = {};
+/* strutture di contesto (solo C-alfa, decimi di angstrom, differenze successive): IgG4 da 5DK3, JAK da 7T6F + AlphaFold,
+   STAT6 e DNA da 4Y5W. Generate da strumenti/prepara_contesto.py */
+var CTX = {"ig":{"fc":[[616,-515,-504,30,21,-10,-13,34,-11,33,18,-4,35,-16,-3,35,15,0,16,15,-33,17,-24,-24,-6,-27,-26,-25,-15,-12,-16,34,5,2,22,-31,24,30,4,-24,29,-11,106,97,71,-5,28,25,6,38,-4,30,13,-21,14,36,0,13,22,-29,18,33,6,3,24,-30,24,29,-2,-8,35,-12,2,9,-37,34,14,-10,-14,33,-14,-19,6,33,33,-3,21,19,23,-24,-26,28,-6,-10,22,30,-34,7,-15,-10,-37,-1,-6,-21,32,18,-34,6,-17,-28,18,9,-35,13,-30,-24,-5,-5,-31,22,-26,-26,-13,-11,-32,17,-16,-28,-20,-14,-35,7,-18,12,32,-27,-25,13,-37,9,0,-3,-12,37,31,21,9,-4,35,-18,25,20,22,14,34,-10,30,4,24,29,21,-15,32,12,17,25,22,-18,37,8,8,24,26,-15,36,-11,9,-12,-22,28,-21,27,16,-38,-6,-1,-21,27,-18,-38,5,-1,-7,23,-31,-9,-29,-24,-35,4,-17,-14,-36,1,-29,-9,-24,-31,-23,8,2,-37,-8,-15,-15,-33,-10,-35,-12,20,-7,-32,-21,-26,-19,19,-28,19,-10,-14,34,25,27,13,2,36,12,25,27,-11,9,32,19,24,28,-7,20,24,22,18,31,-16,29,18,18,10,34,-15,38,7,1,21,32,-2,21,3,-31,33,3,20,-8,-30,23,-4,-24,-30,31,15,-17,22,-2,31,-9,-38,3,-24,-5,29,-16,-35,6,-39,0,-3,-12,-31,19,-37,-12,-2,-11,-24,28,-33,-18,-6,-20,-18,27,-30,-24,-5,-14,-30,21,6,-24,-29,38,3,5,22,-19,26,21,32,5,0,32,-22,12,9,-36,25,29,-3,14,13,-34,26,28,-4,9,22,-29,24,28,-8,19,17,-28,27,-22,-16,32,3,20,33,11,-15,20,30,-12,-20,21,-25,15,5,-34,-11,25,-26,-17,-8,-32,15,11,-33,-27,8,-27,5,-2,-38,-24,3,-28,4,-20,-33,-18,7,-33,-17,-26,-21,22,-26,-19,5,8,-37,-17,-33,-8,-31,8,20,-7,32,-21,-17,-22,-28,-28,-6,25,-31,22,7,9,2,37,35,5,15,16,-6,35,15,27,22,24,-15,25,11,11,34,29,-18,18,2,5,38,31,-15,15,22,-1,31,-28,5,26,-4,-15,35,-25,-9,16,-23,-12,-28,-30,22,10,-5,23,-29,-27,17,-21,4,7,-37,-23,21,-22,-2,17,-34,-11,35,-11,-4,15,-35,8,38,-6,-18,12,32,-25,-28,10,0,-37,12,1,-31,-24,-18,-33,3,12,-27,-26,31,-11,21,11,-31,18,29,-3,25,19,-31,7,6,-12,36,34,10,15,28,-25,-7,30,-6,22,33,7,-18,34,-16,8,11,31,19,-27,-3,27,-22,28,-15,-33,-2,-21,-9,10,-35,-33,2,-19,-14,11,-33,-32,20,-7,-14,-1,-35,-24,27,-15,-19,-11,-31,-8,29,-24,-13,5,-36,31,5,-22,-15,34,-13,1,14,36,37,-9,3,7,11,-36,-17,34,5,25,9,27,-21,-4,32,21,1,32,-4,-30,24,10,-2,36,9,-30,22,-5,9,37,15,-20,30,-8,2,37,25,-17,23,12,7,36,36,6,-11,-8,27,-25,0,37,9,-36,9,10,-7,-37,-7,-5,9,-37,17,3,-33,-11,4,-37,18,-7,-33,-12,11,-34,-1,-18,-35,-6,17,-34,6,-9,-37,36,11,-8],[736,-588,-654,-15,35,2,24,25,-16,-23,31,-2,-33,9,19,-28,27,-6,1,36,16,-20,-14,21,-3,-7,38,20,-15,17,25,20,-21,3,35,15,-16,28,-22,35,19,-3,-49,44,-47,-18,-29,-18,-5,-14,-36,37,-11,-4,9,35,-11,-8,24,-30,13,-11,-34,19,24,-24,1,-3,-38,24,22,-20,-8,3,-37,23,11,-29,-9,27,-26,-26,-12,-27,-32,-5,5,-21,-12,-31,-26,13,-25,11,33,-17,22,32,-9,12,30,0,19,26,22,-24,-9,29,20,-25,4,27,13,24,14,-33,11,-4,-8,37,11,-25,26,-31,-11,21,1,-12,36,-33,-16,12,-7,-13,35,-28,-23,11,-10,-19,32,2,33,20,-25,-3,29,-29,24,10,14,4,36,34,10,-15,-8,19,-32,27,28,-1,27,-10,-25,33,19,-9,19,-5,-33,38,5,-3,16,0,-35,37,-6,-8,18,2,-34,33,-18,4,-4,3,38,-4,38,-1,-33,11,14,-22,19,-26,-31,22,8,-19,5,-33,-24,-31,4,-38,2,-3,-16,-17,30,-37,-6,-10,-26,3,28,-7,-33,18,-30,-21,-10,-22,-26,19,-11,-20,-31,-10,-26,10,4,-35,17,9,16,34,36,14,-4,14,32,-14,18,7,-34,25,29,-2,18,9,-33,32,21,-5,12,9,-35,36,12,-6,8,16,-34,32,-12,-17,25,29,-8,28,4,-25,9,-35,-15,0,-17,35,-21,-31,-7,20,-8,-31,33,6,18,-9,-27,24,-6,22,31,-17,-17,31,-34,12,11,-6,-8,36,-34,4,17,-1,-2,38,-34,-3,17,-5,8,37,-35,-7,15,-8,22,31,-3,-27,28,24,-27,-13,37,-5,12,19,-2,-34,-1,15,-36,-7,-21,-31,26,7,-28,-3,-11,-37,25,7,-28,-2,-1,-38,21,9,-30,5,-8,-37,18,-33,-3,28,11,-24,7,37,4,15,23,-27,31,17,15,10,37,-8,35,6,-13,25,23,19,11,32,-17,36,8,10,15,36,0,35,11,12,5,35,14,35,16,5,10,18,32,-17,33,8,22,30,-10,0,10,38,13,-34,11,30,4,-25,17,23,27,3,-32,22,27,-27,1,-26,-27,-6,-30,2,-25,-32,-20,-4,-10,-18,-32,-38,-6,0,-21,-27,-17,-37,6,-2,-19,-33,-7,-38,4,-5,-31,-14,-15,5,-36,13,-22,-27,14,5,-23,20,20,20,26,26,-29,1,31,15,-16,37,4,4,24,27,-9,39,-3,-3,27,24,-12,31,-4,-20,31,21,-9,14,-8,-35,-19,-33,2,13,-9,35,-25,-6,28,1,30,25,4,0,38,-18,30,17,-36,6,-12,-34,0,15,-35,-4,-14,-32,12,15,-30,-23,5,-26,0,-28,-26,28,4,-36,-4,-13,-7,26,-27,-33,16,-10,-5,-22,-30,3,-33,19,36,-7,-9,31,4,22,31,22,-2,33,1,19,34,17,0,35,-15,3,29,22,9,37,-7,-6,26,21,18,33,5,-18,31,22,3,-5,31,-21,35,-7,-16,-15,-33,-14,-30,16,-14,21,29,-15,24,-24,-17,-28,-14,-22,-6,-35,14,-32,-16,-11,-24,-9,28,-30,-23,-6,-32,-5,19,-12,-37,-5,-35,-12,7,-14,-36,5,-38,-5,-3,-26,-24,-14,-12,24,-28,34,5,-17,16,-18,-30,23,-26,15,-12,15,35,28,25,-5,7,35,-12,26,27,6,3,37,-5,34,19,-1,11,34,12,33,17,-8,13,36,3,-12,16,-33]],"fab2":{"R":[[-0.883327,0.315528,-0.346664],[0.45054,0.77564,-0.442036],[0.129412,-0.546648,-0.827302]],"t":[126.41,-69.173,-143.354]}},"jak":{"pepA":[-90,0,0,16,-20,-28,25,28,-9,20,-10,31,6,-35,-13,21,-11,-30,8,-36,-6,9,-20,-31,-24,-27,-11,9,-34,15,-6,-18,-33,25,20,-21,30,-21,11,10,-32,-18,19,-31,11,8,-35,-11,-16,4,-34,-22,-24,-19,-2,-18,-33,-26,-17,-23,6,-29,-24,13,13,-34,-16,-23,-26,3,-35,-16,24,-5,-29,-18,-11,-31,14,-31,-18,-15,-27,-21,13,-23,-28,-19,-19,-27,11,-29,-22,-34,-17,-7,-4,-22,-31,-25,-28,-1,-2,-33,-18,-27,-27,-3,5,-37,1],"pepB":[90,0,0,-16,-21,29,-25,28,8,-20,-10,-31,-6,-35,13,-21,-11,30,-8,-36,6,-9,-20,31,24,-27,11,-9,-34,-15,7,-17,33,-25,20,21,-30,-22,-11,-10,-32,18,-19,-31,-11,-8,-36,11,15,5,35,23,-24,19,2,-18,33,26,-17,22,-6,-28,25,-13,12,33,15,-23,27,-2,-34,15,-24,-5,29,18,-11,32,-14,-31,17,15,-27,22,-13,-23,28,19,-19,27,-11,-29,22,34,-17,7,4,-21,31,25,-29,1,2,-33,18,27,-26,4,-4,-38,-2],"jak1":{"ca":[-316,-249,-446,22,-29,12,22,-12,28,27,25,12,28,-13,22,18,28,18,37,0,10,18,21,27,31,4,-23,-2,35,-15,18,-12,-32,-25,-28,-7,-33,5,-18,-31,-19,13,-8,-33,-17,-32,5,-20,-20,-29,-13,-31,0,-23,-29,-25,-2,8,-36,9,2,-25,29,30,2,23,10,-17,33,13,22,28,32,-21,-1,5,6,-37,-4,38,5,25,-3,29,25,-18,-23,-3,27,-27,4,27,27,32,-17,13,13,-2,-36,-7,38,-5,17,7,34,30,-24,-8,-8,-20,32,13,-36,-3,-22,-31,-1,16,-9,34,-10,33,17,-34,5,-18,-17,-24,26,4,28,26,-24,22,-20,-38,1,-7,-28,23,-14,-16,24,24,-33,20,-5,4,33,19,-38,7,-3,-11,-33,17,33,-3,20,0,-37,-10,27,-22,-16,-9,-22,-30,5,-38,4,24,-12,-28,-27,-22,-17,-25,29,-1,-12,3,-36,-6,36,-13,-23,2,-30,6,34,-17,-28,13,-22,1,33,-20,-19,17,30,20,-12,30,27,23,15,20,-18,27,31,16,17,23,-23,19,33,6,18,30,-24,-4,13,-2,36,24,-21,22,-24,-18,23,21,-28,16,24,20,23,26,-13,25,14,24,26,37,4,3,6,-16,-34,29,25,-3,16,-12,33,7,34,15,-19,-8,33,24,-22,21,-29,-9,24,-18,-18,-28,13,-29,-22,5,12,-36,-23,-15,-27,14,-17,-31,-8,-26,-27,12,-36,5,34,-6,-17,17,-33,-9,23,-12,28,-22,91,4,-20,11,-30,-14,36,4,-39,1,3,-2,29,-26,16,7,-34,12,35,-9,-33,8,-19,-22,-13,29,19,22,25,-4,30,-23,-38,-7,-3,-4,-6,38,19,33,7,-24,19,-23,-30,-18,16,13,7,35,3,37,-9,-36,0,-13,-12,-19,31,17,25,25,-12,31,-19,-36,-12,-6,-2,-14,36,-6,-36,-11,28,-9,25,-14,17,32,26,17,22,6,-15,36,-19,17,29,22,24,21,4,-13,36,14,35,11,2,35,-14,37,-7,-6,-8,-32,-20,-24,22,-20,29,23,-9,23,-30,-8,-27,-14,-24,-2,35,-17,38,0,-3,0,-36,-14,-26,10,-26,22,30,-10,30,-25,-1,-20,-22,-24,-5,31,-23,39,6,2,6,-37,-11,-26,3,-28,13,34,-14,37,-12,3,-9,-32,-20,-18,22,-26,30,24,-3,24,-30,-4,-22,-16,-27,-1,34,-19,38,6,7,-9,34,16,22,18,25,-17,14,31,-25,31,-29,-33,-17,5,-28,9,-25,-23,26,18,-28,-26,-1,20,-25,22,-12,6,36,1,-23,30,-38,6,0,-4,-25,-29,20,-28,19,-16,1,34,-35,-14,11,-29,22,-12,-12,2,37,33,14,12,2,24,-30,-36,13,10,12,3,37,32,19,-10,-22,24,-22,-22,8,30,31,10,21,11,37,3,22,16,-27,32,0,23,-3,-38,8,-5,-8,-38,31,22,-8,20,-18,27,-10,-35,-12,9,10,-36,34,14,10,9,-30,22,-11,-23,-29,22,18,-25,31,0,24,-5,-37,7,-5,-9,-37,32,20,-9,19,-16,29,-12,-36,-8,10,4,-37,34,16,7,11,-22,30,-18,-33,-5,-5,-4,-38,31,17,-14,25,-12,28,-13,-35,7,-7,-14,-36,-38,-6,9,-17,-17,-30,-36,5,-12,-6,-36,12,10,9,36,-24,30,-1,-29,-23,-11,8,-26,27,4,28,27,-34,16,-11,-19,-34,2,17,-10,33,-10,34,15,-35,-5,-15,-4,-34,19,9,18,33,-20,33,-7,-33,-17,-9,-25,-23,18,1,-36,-12,18,7,-33,-6,-30,-23,-29,-13,21,-36,-3,-11,-27,3,27,-36,-13,-6,-29,9,22,-27,-25,9,-32,-1,21,4,-38,3,32,-19,9,-2,-36,12,31,-20,10,-10,-36,6,15,-34,3,-21,-32,-5,-47,239,21,25,3,-29,31,-21,-6,31,9,-19,19,-28,-20,35,10,-10,21,-18,-27,38,5,-3,28,-19,-18,22,-2,31,-26,-9,27,-28,-17,-19,-37,5,11,-8,19,32,-33,12,15,-12,22,28,-31,18,14,-3,34,-17,10,26,27,-30,23,10,47,-104,26,12,34,-14,35,-16,-6,9,-17,-33,-5,-38,3,18,-23,-23,-23,-24,-19,23,-16,-27,31,2,-20,-5,-9,-37,16,-35,-1,-25,-11,27,-31,7,-22,-13,-31,-18,-28,16,-21,-23,30,-2,-37,0,-8,-22,29,-12,-38,1,4,-13,33,-13,15,26,25,11,-27,25,37,-12,0,11,-32,18,38,-5,6,8,-35,11,33,-11,17,20,-33,3,-9,0,38,-37,0,-12,-6,35,14,-23,21,-22,-3,38,-3,-34,10,-15,-6,37,-8,-28,20,-18,13,27,-23,-21,29,-15,-3,-17,-35,10,-30,-20,25,22,-19,17,9,34,1,-37,7,18,-7,-33,24,30,8,7,-14,35,5,-36,-11,23,10,-29,22,17,26,3,-31,23,4,-23,-30,27,22,-16,20,2,33,-4,-38,3,16,-4,-35,28,23,9,8,-17,34,-13,-36,0,-7,-15,-35,6,19,-33,-18,-28,-20,-32,-2,20,-32,21,7,-22,-1,31,-33,10,-17,-13,-6,-35,-19,33,-1,33,21,-1,22,-27,-16,26,17,-24,-6,-12,-36,38,-5,-6,4,-21,32,-30,-22,-11,16,-4,-35,34,-8,16,-14,-27,24,-19,-16,-30,32,-1,-21,25,-8,28,17,34,-8,19,20,27,-3,37,5,31,22,-8,27,-22,18,36,7,-8,23,-24,-19,18,-11,33,-33,-12,15,-10,-18,-32,34,-18,0,-3,-8,37,-35,-15,-5,13,-22,-29,29,-11,24,-25,-9,28,-21,-20,-25,31,-21,-11,10,20,-32,-5,-28,-26,2,9,-37,-32,17,-12,-12,11,34,-12,36,-2,-15,29,19,-25,24,-16,2,36,15,-9,35,-9,29,24,-8,13,22,28,5,29,-26,-27,-4,-26,-38,-5,4,-5,-16,-35,27,-28,5,-1,-34,16,33,-18,6,4,-37,-3,31,-9,21,11,-36,-11,26,-25,13,21,-11,-30,33,-19,-7,26,15,-22,20,-25,-21,37,10,2,23,-17,-26,30,5,25,-61,-37,54,-29,22,-9,2,32,21,-33,9,18,-12,34,-12,-31,22,8,-14,20,-30,-28,26,-2,-23,-1,-30,-23,30,-5,-38,-4,-7,-16,32,-13,-36,9,10,-16,23,-26,-38,7,-2,-9,-33,18,24,-21,-22,31,-19,11,31,-6,-21,35,-13,7,24,29,-8,13,-5,-36,-29,-24,-10,-25,10,-27,-27,-20,19,-24,15,26,-25,-19,22,-33,12,16,11,-12,35,32,-8,19,-13,-35,5,-3,-5,-38,36,14,-6,14,-23,28,-20,-31,-14,16,8,-34,36,5,14,-1,-32,21,-4,-20,-33,31,17,-17,38,-4,3,12,35,9,34,11,-13,23,30,8,37,0,-10,16,-32,14,-31,-9,22,-28,-23,-10,-28,-13,24,-37,-7,4,-23,16,27,-9,-26,27,-13,16,32,-12,34,12,12,8,35,-31,18,14,-3,26,29,-68,-265,421,-9,-20,-31,-37,-7,-5,-21,-19,-26,11,-8,-36,-18,23,-24,14,-15,-33,30,-2,-23,19,24,-23,27,-9,-25,26,-18,21,-16,16,32,-23,-9,28,-24,26,13,-11,0,37,-19,23,23,20,12,30,5,24,29,29,24,3,8,10,36,9,37,1,20,11,31,-52,-15,23,-16,9,-34,-11,-31,-20,0,8,-37,-17,-24,-25,23,-8,-29,6,-22,-30,30,-23,0,13,-9,-35,25,-28,6,25,-10,-28,-1,-37,-6,31,-16,17,7,-20,-33,6,33,-19,28,17,21,20,7,-32,-25,28,-8,0,16,36,17,31,-14,-28,7,-26,-25,-5,28,18,27,20,2,23,-31,-39,-1,0,0,9,38,26,28,-6,-23,14,-28,-31,-2,23,19,19,28,7,30,-24,-36,5,-9,-26,19,20,-33,1,-17,-35,-5,15,-9,-26,-27,32,-21,6,2,-25,28,23,11,29,32,-20,6,10,-2,38,32,-18,-8,16,-34,-5,8,-29,24,31,-21,-9,7,-30,23,20,-31,-10,-19,-12,-30,-32,22,3,-2,32,-21,-32,18,8,-15,33,-13,-23,16,26,-28,20,-16,-32,19,9,-30,-23,4,-28,11,-24,-33,-15,11,-20,-4,-32,28,-20,-16,6,-5,-38,-23,21,-23,-7,-29,-25,-15,-22,26,-22,29,13,-11,9,-35,-10,-37,-8,-21,-2,33,-17,34,-6,-3,-1,-38,-38,9,0,4,32,22,32,16,-15,-9,32,-19,19,17,-28,9,31,22,14,-25,26,23,-15,-27,13,34,-11,8,9,36,22,-31,4,17,6,-34,8,36,10,15,-10,34,22,-25,-19,10,25,-27,9,25,29,22,-26,17,18,-9,-33,4,37,-9,18,2,34,23,-29,-9,7,15,-35,9,34,17,25,-20,21,14,-20,-29,-12,-32,19,-14,-31,-18,-26,-22,17,1,-27,-28,-29,-21,15,-31,23,-3,-32,-21,1,-33,-2,20,15,-28,21,26,26,13,-27,27,5,-12,-2,36,-34,14,11,2,21,32,-36,13,-4,-27,-17,-21,-20,32,-6,-32,-17,-13,-29,24,8,24,24,18,4,37,-11,38,-4,6,3,-29,-26,28,-27,-1,35,3,13,28,-22,-15,37,-6,8,25,-15,-24,21,-27,18,37,-8,-5,11,-14,-34,12,-33,16,28,-18,-19,14,24,-27,-4,-10,-37,39,0,-3,3,-33,20,-32,-17,-12,3,-31,-22,-12,3,-36,-30,-22,10,-11,23,29,3,29,-24,-23,-17,-27,-26,-7,27,-3,37,7,-12,6,-36,-18,23,-6,10,21,31,38,-2,-7,12,23,-28,11,-19,-32,35,16,1,6,-15,35,-9,-35,-12,25,3,-28,28,14,23,-6,7,37,27,28,-2,-25,21,-20,-20,6,33,-9,37,1,-30,23,11,-15,-8,-35,-7,-36,14,-23,15,27,-19,19,-27,-7,-33,-18,-9,-18,33,-23,30,8,-18,-5,-34,-5,-37,9,-11,9,36,-26,23,-15,-13,-30,-19,-4,-20,33,-18,30,16,-24,2,-30,-7,-37,2,-5,-2,38,34,-17,8,-2,-26,-28,33,-17,-10,11,11,-35,9,-31,-22,-11,-24,29,-7,-29,-24,34,4,-19,29,-24,4,36,15,3,7,-8,-37,-33,19,-10,11,30,23,34,1,-19,-18,-2,-34,-23,28,12,31,23,3,17,-14,-31,-32,9,-20,1,35,18,-36,-6,12,-19,19,27,-29,-10,23,-36,8,-11,-6,37,5,-30,13,21,-32,15,-17,11,35,11,21,12,-30,19,27,18,10,-23,29,9,-27,-26,23,27,-17,16,9,33,7,-38,7,13,-3,-36,24,29,5,12,-15,33,4,-35,-17,22,13,-29,26,-27,-10,25,29,-5,7,10,37,10,36,-13,-36,5,-14,-17,-6,34,-15,32,17,15,15,31,-20,-6,33,-8,37,1,-16,-3,-34,-18,-32,12,-11,20,31,-13,29,-21,-17,-22,-26,-17,-24,26,-14,30,20,-14,14,-33,-16,-34,-7,-17,-1,35,-16,34,-8,-15,-13,-33,-17,-27,22,3,-30,-24,-20,-31,8,25,-29,5,-23,-29,-9,229,-175,-318,15,-35,-8,38,0,-6,10,-37,-1,-5,-34,16,20,-7,32,-11,-37,4,-27,-26,-1,-10,-19,32,-25,-28,8,-31,22,3,8,30,-23,23,24,-18,22,27,15,4,31,-22,22,31,5,-24,30,-2,4,37,4,-29,15,21,-4,34,-16,-32,20,13,16,33,-12,5,-16,-35,34,19,-3,21,-33,1,14,9,35,-22,-26,18,14,-28,23,13,-34,-13,-20,-29,16,-2,-38,-3,-36,-10,-10,-11,-36,7,-32,-12,-18,-17,-33,-8,3,-16,-35,-31,6,-22,-10,-38,39,-29,-18,71,31,20,-10,-16,34,9,-5,-13,36,37,-10,1,12,34,-12,-23,17,25,16,-22,28,35,9,-13,-9,38,1,-14,-4,36,32,-18,11,25,24,-16,-20,31,11,7,-12,37,38,-6,-6,23,29,11,38,-10,-1,32,13,-16,6,-34,-17,-36,-4,-14,-13,16,-32,-22,31,9,-37,-1,-7,-9,32,-18,-37,-5,-8,-26,-16,-22,-14,8,-34,-36,-12,-2,-12,-7,-35,-33,15,-11,-3,-67,18,38,5,1,24,11,27,37,9,-4,26,0,28,24,31,-2,35,-4,15,33,18,1,21,-5,-31,36,-12,7,22,8,-31,28,-25,8,-25,-29,-4,2,-34,17,32,-16,16,-4,-27,-27,6,27,-27,23,23,20,26,-25,14,12,-15,-33,6,36,-14,17,13,31,24,-30,9,30,24,0,-17,24,25,-18,-24,23,24,-19,23,-8,-26,27,-3,27,27,-28,17,-21,-18,-33,-7,-1,-6,38,-14,35,6,-28,-8,-25,-5,-34,19,-4,20,33,-25,24,-16,-21,-29,-15,0,-17,35,-11,33,16,-29,4,-25,-10,-37,5,3,2,38,-23,30,-1,-24,-19,-23,0,-31,23,-7,24,31,-31,11,-20,-11,-37,-2,5,-2,-38,18,-26,-22,14,13,-33,1,-35,-17,20,14,-30,33,14,14,26,-1,-28,27,23,-15,-25,9,-28,-24,15,27,27,21,18,3,34,-16,31,24,2,-8,36,12,37,9,2,34,-17,1,-5,-1,38,-38,-7,2,-23,-29,-11,-38,-6,3,-22,-31,0,-28,1,-26,-28,-22,-16,-24,-8,28,-25,-18,-24,6,-34,18,1,15,35,-24,-12,26,-9,8,36,5,-27,26,-32,-4,21,5,12,36,-6,-36,14,24,-17,-25,37,-2,-6,-4,-5,-38,-20,8,-31,-14,-29,-21,-3,5,-38,-34,-10,-14,7,8,-37,18,-20,-28,21,29,-13,34,1,-17,25,1,29,38,10,1,7,-36,12,38,4,-1,-2,27,27,-25,-20,22,7,-18,33,-7,-38,2,-33,5,21,-13,25,-26,6,-26,-28,-14,-30,21,-29,16,20,-6,34,-16,8,16,34,18,34,2,18,12,32,22,30,6,27,-27,2,-10,-10,-36,9,36,-12,33,-5,19,6,-31,-24,-9,22,-30,25,27,13,27,-27,1,-7,-6,-37,0,38,-6,33,3,18,15,-27,-24,-14,21,-30,17,31,16,34,-17,5,0,-15,-35,-8,35,-14,-33,-15,-15,21,-20,-25,-23,-20,-23,21,-32,1,0,1,38,-37,9,3,-19,-20,27,-21,-16,-27,31,-10,-21,18,-15,30,-31,-19,13,-7,-14,-35,37,-12,-1,-6,-18,33,-35,-15,-8,6,-6,-38,-24,9,-29,-35,3,13,-34,16,-8,-32,10,19,-9,-17,33,30,-24,-3,23,30,6,-15,6,35,1,-37,10,37,-3,-11,9,34,16,-17,-12,33,20,-33,-1,33,19,-7,-7,24,29,-9,-30,23,34,-16,-8,16,32,15,12,14,-34,0,38,-3,13,27,-24,39,-1,0,22,26,16,3,30,-25,34,6,-15,21,22,24,-26,-1,28,17,-1,34,-9,-31,22,-16,22,27,-24,15,-26,-8,-35,-14,-6,-13,36,-26,28,5,-16,-9,-34,-1,-38,10,-19,10,32,-27,14,-23,-4,-35,-16,-5,-21,32,-26,-27,-10,-23,6,31,-14,36,1,5,2,38,38,-6,-5,4,28,-26,17,33,11,-22,31,4,4,32,-21,11,17,33,29,-26,5,9,5,-37,2,38,4,23,-4,31,21,-27,-19,6,22,-31,5,32,20,27,-19,21,17,-10,-33,-1,37,-12,18,14,31],"seg":[454,265,274]},"jak3":{"ca":[162,-204,352,-2,-23,30,34,-12,12,7,-32,19,34,2,18,21,-30,10,30,1,25,33,-20,1,-1,-37,-11,-8,-23,-29,-34,6,-17,-16,-24,-25,-15,17,-31,-32,-22,2,-5,10,38,5,37,-10,-26,-5,-28,-24,-17,26,3,30,24,-5,24,-30,-30,-21,-11,-15,1,36,5,38,2,-16,2,-34,-30,-22,9,10,-24,-28,-12,-36,6,23,-31,-3,-17,-10,-33,13,32,-17,34,2,17,17,-20,-28,-7,30,-24,25,22,20,38,2,4,27,24,12,20,22,-23,29,24,1,-10,37,1,10,5,-37,-18,-33,-10,32,-13,-16,-2,-32,19,-27,-21,19,8,-23,29,-9,-37,1,-23,-10,30,29,-20,14,24,30,2,14,9,34,7,37,8,28,3,25,-3,34,19,36,2,14,14,35,-11,-9,37,5,-14,-1,-35,-38,4,-3,-16,-23,-26,-33,9,-17,-23,-26,-17,-32,5,-20,-29,-24,7,-19,-3,-34,-22,-22,-22,25,-18,-22,-22,-27,-16,-24,19,-21,-26,-13,-25,-13,24,-27,-38,3,-3,-7,-13,36,-33,20,1,-23,-29,-11,-6,-38,4,0,-4,-38,38,5,-5,21,-6,31,-14,-15,33,9,-22,30,-11,-36,-7,-34,-10,15,-14,-36,3,-30,15,-19,-4,33,-21,-20,16,28,29,-9,24,26,18,-22,14,30,17,17,32,-11,38,1,0,0,31,23,-21,8,31,-8,36,12,32,4,22,21,-13,-30,-18,24,-24,7,29,25,37,-10,1,3,-3,-38,-16,34,-4,23,16,26,30,-16,-17,-9,11,-35,-10,35,12,34,3,18,19,-11,-32,-19,26,-22,2,29,25,37,-6,9,9,-2,-38,12,-36,4,-25,-10,-28,14,17,-32,-29,18,-17,4,17,-34,-10,36,-6,-23,-5,-31,-34,18,0,-17,-35,3,21,-10,31,-6,35,15,-38,-6,-3,3,-35,15,21,13,30,-26,28,5,-27,-27,0,20,-21,26,2,32,22,-38,5,-3,-6,-37,12,25,6,29,-17,33,10,-35,-17,-3,13,-28,23,15,25,26,-34,20,0,-18,-34,8,25,-10,28,-2,34,17,-38,2,-5,6,34,-17,-16,17,-30,25,0,-30,-2,39,1,12,1,37,28,-25,-6,14,21,-29,5,29,26,26,-22,19,13,-24,-26,15,10,-34,-6,-24,-29,37,5,-7,8,-22,31,-16,-30,-19,23,6,-31,35,-12,-8,29,25,5,7,4,-38,-37,9,-7,-2,23,31,31,20,-13,-14,1,-36,-33,13,13,18,25,23,19,14,-31,-33,5,-20,-17,34,-5,-24,12,27,-29,-4,-25,9,-36,-8,5,-8,38,-35,15,7,-15,-21,-29,15,-32,14,-13,8,35,-35,6,-14,1,-33,-20,11,-20,32,-28,17,20,-26,-9,-26,13,-36,-3,1,-4,38,-37,11,4,-10,-26,-27,20,-29,17,-13,11,35,-36,-1,-14,3,-37,-11,-2,-11,38,28,-25,-5,14,-13,34,37,5,9,11,-36,-11,-17,4,-34,20,33,-4,32,-18,10,-6,-29,-24,-8,26,-28,32,19,8,21,-32,-2,-17,-11,-33,6,34,-15,37,0,11,5,-35,-15,-10,15,-33,25,28,4,28,-25,9,-5,-35,-14,37,-8,7,-4,4,38,-17,-34,3,34,-18,-8,35,-1,16,30,3,-24,35,-13,7,32,9,-19,20,-32,-5,26,-18,-22,-17,-23,-25,18,-27,-22,15,74,-3,-22,19,24,-35,-15,-3,-33,7,19,-21,-24,19,-36,10,6,-23,-18,25,-38,7,1,-29,-17,19,-20,-3,-34,30,-7,-23,25,-22,19,37,5,-9,9,19,-32,35,10,-14,17,22,-26,36,2,-13,16,35,-6,-82,24,-14,-19,-33,-5,-1,-22,31,0,-38,-7,-21,-21,24,21,-28,16,-27,-17,22,-29,3,24,4,-10,37,-17,-35,-3,26,-10,-26,29,5,24,16,-33,12,29,15,20,22,30,7,37,-3,10,24,28,12,38,-6,-5,32,21,1,6,14,-35,36,-3,-15,1,39,-1,12,22,28,-14,36,-3,8,32,19,-31,-7,23,14,-35,9,-8,-36,-13,-27,-1,-27,-28,-26,3,-12,-23,-28,-38,-7,3,-13,-29,-21,-38,-4,-4,-11,-34,-14,-33,-6,-19,-22,-31,-3,15,-5,-35,36,2,13,6,34,-16,22,21,23,3,37,6,34,9,13,5,35,14,31,16,16,-9,24,28,25,26,13,-2,-14,35,-18,-23,25,-25,26,12,-14,6,-36,0,-38,-7,-19,-7,33,-24,29,-8,-8,-15,-34,-3,-35,13,-23,12,29,-22,17,-26,-4,-31,-22,-4,-22,31,-27,23,14,-20,1,-33,4,-38,-3,-16,-4,35,-28,24,-9,-9,-17,-33,13,-36,0,8,-16,34,-4,20,32,23,-24,19,29,-2,-24,33,19,1,29,-1,-24,28,4,25,3,5,38,18,34,-4,-34,15,-12,-24,-23,18,-25,17,25,10,-14,35,-37,-3,9,-4,-22,-31,30,-21,12,-18,-4,34,-33,-9,-19,18,-27,-20,18,-13,32,-32,-1,21,-22,-14,-30,-21,31,5,-20,18,-27,5,37,-7,-30,24,7,-27,-20,-18,-37,8,6,-25,-23,19,-16,-12,-33,34,-13,-13,7,-17,33,-35,-17,-1,5,-10,-37,32,-18,9,-17,-19,28,-28,-9,-25,25,-11,-27,16,-22,28,-34,-17,5,-11,21,31,14,-26,24,-6,8,38,32,13,16,15,10,-34,13,36,2,16,30,-18,27,21,17,2,36,-15,12,35,7,-28,25,9,-12,21,-30,-8,28,25,29,0,25,38,-4,-5,6,-16,35,-28,-26,-2,-6,-34,-16,-32,-19,-6,-7,-37,5,-30,-11,-21,-12,-35,11,-27,-23,-15,-25,-11,27,-29,-25,-2,-34,15,8,-35,-18,-2,-7,18,-33,34,-9,-17,36,13,1,5,35,15,31,22,0,13,18,32,28,26,3,24,4,29,21,32,5,38,-5,8,18,31,11,38,6,-3,13,19,30,27,27,-3,25,-25,15,-7,-24,-29,-22,-26,19,-34,-13,-13,-32,0,20,-32,-18,-9,-32,11,17,-10,-30,23,36,-13,6,15,10,33,37,3,-11,19,20,-27,21,-21,-25,33,7,-17,-12,-10,-35,-32,-7,-20,12,-36,-3,3,-4,39,-35,16,4,-15,-23,-27,17,-31,16,-17,10,34,-34,4,-19,6,-34,-17,8,-19,33,-24,18,24,-30,7,-23,-14,34,-8,-33,17,12,-14,23,-27,-33,19,7,-9,-28,26,8,-29,-24,28,-23,10,21,-10,-31,32,-20,-5,23,13,-28,5,-28,-26,16,15,-32,14,34,-13,-12,13,-34,34,13,-9,8,27,-26,68,-252,-437,14,-25,26,37,-5,7,20,-18,28,-13,-11,34,17,22,26,-14,-21,29,-29,-2,25,-15,24,24,-21,-13,30,-32,0,-22,14,8,-34,22,-11,-29,23,27,-13,10,3,-37,18,24,-21,-19,11,-31,-8,28,-26,-32,21,-4,-8,8,-36,-21,30,-10,-9,13,-35,-1,39,0,-6,17,-34,11,-31,-19,34,-3,19,7,-30,22,12,12,35,16,-26,23,4,4,38,19,-24,22,-22,-12,29,-2,-23,30,-29,-24,-1,-12,-9,35,-25,-28,-4,-24,-11,28,5,-37,8,-33,-18,-7,5,-19,34,-7,34,19,-32,11,-17,-14,11,34,27,27,1,-10,14,-35,-19,30,14,29,11,21,24,-5,-29,-23,23,-21,-1,25,30,38,2,-3,-3,7,-38,-27,27,8,23,17,26,30,0,-25,-22,15,-27,-8,31,21,37,8,8,28,16,-21,33,4,19,37,-4,-11,7,-27,27,-32,-21,-8,-2,-27,-27,-24,11,-28,-31,-21,-5,-8,0,-38,-33,-19,7,-16,-34,5,-6,-28,-25,-31,-20,10,3,-28,-27,5,-33,18,19,6,32,-2,37,12,34,16,-9,14,33,12,21,16,-27,27,20,18,32,18,-8,30,-23,-2,29,9,24,32,-17,-12,21,-5,32,-29,-15,20,-5,1,37,26,16,23,0,-30,24,14,-22,-28,25,28,-10,13,5,36,3,-38,4,23,-1,-31,18,33,4,-8,14,35,37,-2,11,7,27,-28,-29,22,10,10,30,22,-23,14,28,-6,32,-21,-15,-21,-28,-23,-18,25,-11,34,14,-9,12,-35,-21,-32,-7,-18,3,34,-6,38,-6,-15,-7,-34,-22,-27,15,-11,26,27,-9,24,-28,-22,-26,-18,-17,-8,33,-4,37,9,-18,5,-33,-23,-30,7,-6,13,36,-9,35,-15,-26,-18,-22,-13,-21,29,9,-33,-20,17,-27,22,24,-24,-18,-2,-27,27,30,-20,-14,32,21,6,31,-23,-3,34,0,-17,-15,-27,-23,-26,27,-12,27,27,-5,13,-3,-36,34,14,-11,-2,20,-33,35,15,2,31,-13,19,18,34,2,35,-15,-8,8,29,-25,-3,28,27,-38,3,-4,-21,-8,31,-18,-33,2,-36,0,-12,-29,-21,14,-36,-7,-8,-25,-15,25,-20,-29,-16,-37,-6,3,-15,-10,34,-14,-33,-14,-25,-20,21,-9,21,30,9,-13,36,-38,4,8,-9,-31,-21,29,-22,10,-4,-30,24,18,3,34,27,-25,-12,9,21,-31,1,32,22,23,-18,26,24,-7,-29,3,38,-8,13,7,35,17,24,6,-11,22,-30,-38,-4,8,-12,22,29,-12,-17,32,-35,16,-2,-5,-17,-35,-1,-33,20,-25,13,26,-24,21,-22,-25,6,-50,18,34,-1,33,6,-18,13,34,14,27,25,-10,17,-9,33,7,-35,-12,23,14,-28,21,18,26,6,-33,18,8,-18,-33,23,29,-8,19,-4,33,4,-38,-7,12,9,-36,26,25,14,13,-27,24,2,-25,-30,19,25,-23,26,10,27,6,-34,18,14,-19,-30,-11,-32,17,-31,-21,-6,-29,11,22,4,-21,32,-37,-3,6,-7,-15,-35,16,-33,10,-21,-5,32,-30,-23,2,-35,17,-3,-7,-3,38,33,18,9,-8,27,-26,-34,6,17,17,-2,34,25,27,-11,-30,24,-5,-19,-12,31,32,7,22,2,34,-18,37,-7,-10,20,23,-23,25,-7,-28,37,-1,10,11,36,2,25,11,-27,34,13,13,-10,34,-14,-20,14,29,-19,27,-20,-10,-25,-27,-10,-25,28,-22,27,16,-17,7,-34,-7,-37,-6,-13,-3,36,-24,30,-4,-13,-14,-34,-4,-35,18,-20,14,29,-26,-27,11,-26,28,5,-9,12,-36,-7,36,11,36,4,14,16,-5,-35,15,31,-17,-15,15,-33,21,-7,-31,8,37,0,15,-3,35,19,-32,-13,14,21,-30,11,27,25,18,-25,22,16,-17,-31,12,35,-11,18,4,34,17,-34,-5,10,10,-36,13,35,9,-170,-335,350,-17,-32,13,-38,1,7,-14,-36,2,6,-36,-11,-22,-8,-31,9,-37,-2,25,-26,10,6,-31,-23,26,-27,-4,20,21,-25,0,33,20,-19,28,17,-20,28,-16,-1,33,19,-20,32,-4,25,29,-1,0,37,-7,28,12,-22,7,33,17,33,18,-11,-12,34,15,-6,-17,34,-34,20,2,-23,-31,-5,-11,13,-35,16,-30,-18,-19,-26,-21,-12,-34,14,18,-30,-14,0,-38,5,35,-12,8,9,-37,-5,31,-15,18,15,-35,5,-1,-15,35,32,-21,-9,29,15,-19,18,-31,-14,18,5,-33,-26,-21,-20,-30,18,16,16,33,-9,5,-11,-36,-37,-11,-3,-12,33,15,22,20,-24,-16,-21,-29,-35,9,15,9,37,0,13,-2,-37,-32,-18,-11,-23,25,17,21,31,-11,-5,-12,-37,-38,-4,4,-23,29,-10,-37,-9,2,-31,15,18,-7,-36,12,34,-4,17,12,17,32,22,30,-8,37,-2,6,11,33,17,37,-8,8,25,-17,22,16,9,33,35,-10,11,11,-2,36,35,9,13,27,-14,-23,-27,-14,-24,-3,-30,24,-39,3,2,-21,2,-32,-36,10,2,-27,2,-28,-21,32,0,-35,-3,-15,-33,19,-1,-22,-3,31,-35,-14,-7,-21,6,32,-28,-26,-7,27,-28,3,-3,-34,-16,-31,-12,-20,-3,-31,22,-6,21,31,-20,26,-20,-25,-26,-13,-5,-16,35,-8,36,14,-23,12,-29,-18,-33,-10,-35,16,7,8,29,-24,19,-16,-29,-21,-18,-27,10,-24,-28,4,30,-24,28,14,23,17,-35,3,0,-1,-39,16,35,-1,28,-12,23,3,-32,-21,4,21,-32,26,24,17,21,-29,13,-2,-17,-35,13,32,-16,28,3,25,10,-37,-7,-3,6,-38,24,29,5,24,-22,20,-2,-26,-28,9,27,-26,31,8,22,8,-38,0,-4,1,39,-15,-30,19,-15,11,34,0,-35,17,-20,13,30,-32,13,-15,-26,-1,28,-27,24,16,24,8,29,25,15,-26,-26,22,-16,-2,35,15,-31,22,-1,5,37,-10,-37,7,-1,-33,-21,-4,5,6,-38,37,-9,-2,23,-29,11,37,-5,-5,23,-31,-1,28,1,27,28,-22,15,25,-10,-27,23,-19,25,-6,-33,-20,-2,16,-34,24,-10,-28,8,12,-36,-3,-27,-26,32,-7,-20,-1,15,-35,2,-35,-15,-26,-16,23,-37,3,9,5,-15,35,23,3,31,11,-30,21,5,7,38,32,-18,13,2,16,35,-21,-14,29,-24,25,15,-34,5,16,-26,-2,-28,-38,8,0,-7,-36,-12,-38,3,1,2,27,-28,25,-20,-22,-7,-18,-33,8,-38,-2,32,7,-21,12,25,27,-6,-26,28,15,-30,-19,28,15,-22,6,34,17,-10,15,-34,-15,36,-1,-14,17,-31,-26,25,-11,-24,-30,1,8,-9,37,-9,36,9,-33,-6,-20,-7,-29,24,8,23,30,-25,25,-15,-27,-27,0,7,-4,38,-3,38,3,-34,-1,-17,-10,-26,26,14,23,28,-20,30,-14,-34,-19,-3,5,-16,35,7,36,13,32,-15,14,-21,-18,27,24,-19,24,-24,-30,2,3,-7,-38,35,14,-7,19,-20,-27,23,-15,27,-30,-9,23,-19,-16,-30,29,-20,-13,9,-12,35,-37,-10,5,1,-20,-33,33,-17,10,-14,-11,34,18,-6,33,28,-25,-12,30,12,21,27,-21,-17,1,14,-36,16,34,-9,-28,25,-9,18,7,-34,-1,-37,-11,-37,-3,9,-9,33,-17,18,-12,-32,-20,-33,1,-33,18,5,8,24,-30,10,-31,-21,-34,-16,9,-16,31,-15,-12,15,33,-3,38,1,-13,28,23,-38,-1,0,-24,27,-14,-1,29,26,-35,7,15,-20,24,-23,28,0,-26,-13,5,-36,3,-33,-20,20,18,-27,26,11,26,3,-36,13,6,-11,-37,28,26,-2,15,-15,32,-1,-35,-15,17,13,-32,28,15,21,3,-34,18,4,-21,-32,26,-29,7,21,9,-31,16,35,2,-7,5,-38,-38,-6,4,-1,30,25,-12,34,-15,26,29,-1,-7,31,20,-6,18,-34,-28,-26,-6,-14,3,36],"seg":[431,260,269]},"tyk2":{"ca":[282,-270,447,-8,-11,-36,-26,24,-15,-24,-15,-26,-20,26,-20,-37,-4,-8,-22,15,-27,-30,-3,23,-1,-5,38,-33,-19,0,-36,9,12,13,14,34,25,25,-18,32,9,18,37,4,-11,6,-15,-36,28,-23,14,7,-29,23,32,-2,21,15,-34,9,26,-5,28,2,-39,0,37,-12,-4,-10,-20,-32,-31,-3,-21,-9,-16,-33,-15,23,-28,-31,-23,2,-5,6,38,3,38,-6,-26,-3,-28,-25,-21,21,3,24,30,-6,31,-23,-28,-18,-19,-19,-8,32,5,36,13,-13,14,-33,-30,-24,1,11,-22,-31,-14,-36,3,21,-32,-1,-12,-9,-36,16,33,-12,33,-1,20,19,-16,-29,-8,31,-23,24,21,21,38,3,3,28,24,12,16,24,-25,34,16,6,-4,35,-15,38,7,0,11,-33,-16,-31,-2,-23,-4,-37,10,-27,-21,17,9,-21,30,-8,-38,-2,-24,-11,28,28,-20,17,24,30,1,14,5,36,-1,36,12,24,6,29,-2,30,24,21,22,4,18,-11,-33,-30,8,-23,-14,29,20,9,25,-28,-20,-19,-28,-28,19,-17,-26,-28,-3,-35,3,-14,-29,-24,7,-16,-4,-35,-23,-21,-22,24,-18,-23,-21,-27,-16,-24,17,-23,-26,-12,-25,-11,27,-25,-38,4,-5,-8,-18,33,-29,26,2,-15,-12,-34,-4,36,-14,22,-5,-31,-21,-23,-24,32,-4,-22,19,-18,28,-10,-33,17,-18,2,33,19,-13,31,-15,-18,30,7,-26,28,-12,-36,-7,-36,-6,11,-14,-29,20,0,-35,-17,22,119,9,13,36,5,38,4,-5,3,29,26,-15,5,35,-11,36,9,33,8,18,21,-13,-29,-21,21,-24,5,32,21,37,-7,3,3,-5,-38,-18,33,-6,25,20,23,30,-19,-16,-14,8,-35,-4,37,8,37,-1,12,12,-17,-32,-21,23,-23,14,32,17,36,-16,-3,-2,-4,-38,-9,-38,-4,-13,16,-32,22,28,-12,-9,29,-23,35,-4,-16,-7,-35,-15,-28,14,-22,9,9,-36,-32,13,-17,-19,33,7,-32,-22,3,16,-23,27,14,30,19,-34,18,-1,-19,-32,10,24,-7,29,-3,36,12,-39,-1,1,-2,-35,16,26,12,26,-23,29,9,-29,-26,3,22,-21,23,8,32,21,-38,7,2,-8,-36,11,28,3,27,-16,32,14,-35,-16,-1,13,-29,21,15,24,26,-34,19,1,-20,-32,6,26,-15,25,1,32,22,-37,8,-4,8,36,-14,-11,19,-32,22,-5,-31,6,38,-2,16,-1,35,24,-29,-10,9,18,-32,11,31,21,23,-22,22,13,-24,-26,13,12,-34,-9,-21,-31,38,4,-7,8,-23,29,-24,-27,-14,16,-2,-36,33,-16,-12,32,19,9,10,0,-37,-33,18,-8,3,23,30,35,10,-13,-14,6,-35,-28,23,14,28,20,19,20,4,-32,-29,11,-24,-15,35,-5,-22,18,26,-29,-3,-24,4,-39,-3,0,-1,39,-32,22,2,-17,-23,-27,8,-32,20,-13,16,33,-32,10,-18,-5,-35,-15,5,-16,35,-26,25,15,-24,-12,-26,4,-36,12,-7,11,36,-33,18,-11,-12,-31,-19,2,-21,33,-34,-11,14,1,-6,38,-14,-35,10,4,-16,-35,32,-20,7,11,-22,30,36,0,13,4,-35,-15,-12,11,-35,24,29,0,29,-23,10,-9,-28,-26,-3,27,-27,33,16,10,19,-34,-1,-17,-11,-33,11,34,-15,35,-4,14,3,-35,-17,-9,17,-34,24,29,4,29,-20,15,7,-33,-19,29,-4,26,-24,1,29,0,-35,17,29,-12,-22,37,-7,8,26,6,-27,33,-17,10,33,10,-17,23,-29,-8,37,1,-9,-3,-33,-20,-29,-22,-13,1,-35,-15,-27,-25,-12,13,-36,5,96,162,94,-2,16,-35,-27,24,-13,-36,-13,-3,-4,-18,-34,-36,-10,5,-30,6,22,-23,-26,14,-37,10,6,-20,-19,26,-38,5,4,-27,-19,19,-21,-2,-32,27,-3,-27,26,-23,16,37,4,-8,10,19,-32,34,16,-12,14,25,-25,35,10,-12,12,36,10,16,19,-29,-105,-19,-5,-11,-35,-8,2,-18,34,10,-36,-6,-21,-24,21,19,-26,20,-26,-18,23,-29,3,24,7,-7,38,-18,-34,-3,25,-12,-25,29,4,24,13,-31,18,28,16,22,23,31,1,38,-3,6,18,30,15,39,-1,1,15,33,12,-15,27,-24,-9,-27,-27,-36,-11,-3,-13,-31,-19,-37,-5,-7,-8,-36,-9,-33,-9,-19,-19,-33,-3,13,-4,-36,37,2,13,5,35,-16,20,23,23,3,38,2,34,9,14,4,36,13,30,19,16,-13,28,23,19,31,11,3,-14,36,-10,-28,24,-27,23,15,-15,6,-35,1,-38,-6,-18,-7,33,-25,28,-8,-7,-15,-34,-3,-37,12,-24,11,28,-22,17,-26,-2,-32,-22,-6,-22,31,-28,23,14,-19,1,-33,4,-38,-3,-16,-4,35,-29,22,-11,-7,-16,-34,13,-36,1,5,-15,35,-7,17,34,19,-28,19,32,-1,-20,31,22,-7,24,1,-30,33,9,19,13,-4,36,21,32,-1,-34,20,1,-24,-25,15,-25,16,25,8,-14,35,-37,-5,9,-5,-20,-33,31,-22,7,-15,-8,35,-35,-5,-15,13,-26,-26,21,-18,26,-29,-2,26,-29,-7,-25,-17,34,5,-23,16,-26,-2,38,-7,-30,21,10,-27,-21,-17,-36,11,-2,-26,-24,15,-12,-16,-33,35,-12,-9,4,-15,35,-34,-18,-5,11,-14,-34,31,-15,17,-19,-15,30,-30,-14,-20,16,-33,-14,4,-19,33,-10,1,37,28,8,25,18,23,-25,15,32,15,22,28,-12,21,28,14,-1,35,-17,10,36,7,-28,22,14,-18,22,-27,-1,29,26,28,-5,26,37,3,-10,14,-23,27,-28,-26,4,-3,-35,-16,-34,-19,-3,-5,-37,4,-32,-8,-20,-22,-32,2,-33,-9,-17,-32,-14,13,-27,-16,-22,-32,21,7,-35,1,-15,-9,33,-18,-35,14,6,-10,-16,-33,10,-35,12,31,1,-24,33,-13,16,21,31,10,35,4,14,3,21,32,36,13,7,15,3,35,31,23,4,25,-3,28,27,28,5,37,-9,3,20,29,16,37,7,-2,14,8,35,38,5,7,12,-22,-29,-26,-28,8,-34,-9,-15,-30,-7,22,-34,-13,-11,-27,20,21,-15,-24,26,30,-25,-2,26,4,29,29,-11,-23,26,22,-18,20,-10,-31,32,15,-16,-17,-4,-35,-34,-4,-16,13,-32,-15,6,-15,35,-34,13,11,-16,-16,-31,18,-33,6,-12,0,37,-36,7,-13,0,-29,-25,-22,-28,14,-14,21,29,-36,8,7,-9,37,0,-30,10,23,-19,33,-4,-31,0,22,-19,-32,-6,16,-5,-34,29,-24,-5,23,0,-31,25,-27,-10,33,16,-12,9,-27,-26,19,19,-27,13,36,-7,-9,13,-35,32,16,-14,4,29,-26,70,-266,-414,12,-21,30,38,-7,2,23,-13,28,-12,-10,35,15,25,25,-14,-16,32,-30,-4,23,-20,24,22,-28,-10,25,-24,-19,-23,15,16,-31,26,-10,-27,22,29,-13,12,-1,-36,19,23,-23,-22,12,-29,-5,24,-29,-29,25,-5,-8,11,-36,-6,37,-2,-24,9,-29,74,-7,5,2,-30,25,4,9,38,18,-25,23,-24,-7,30,-6,-24,29,-31,-23,-1,-13,-9,35,-23,-30,-6,-25,-8,28,-2,-38,6,-34,-13,-15,-5,-21,31,-6,33,20,-28,16,-20,-17,9,34,27,26,7,0,15,-36,-18,31,15,29,7,24,24,-3,-30,-21,25,-20,-1,23,30,38,1,0,0,7,-38,-26,28,7,21,15,28,32,0,-22,-19,14,-30,-12,31,21,36,10,10,28,17,-19,33,5,18,36,-4,-13,9,-27,26,-33,-21,-6,2,-27,-27,-25,7,-28,-31,-23,-6,-9,-1,-37,-33,-17,7,-16,-35,5,-4,-27,-27,-24,-30,3,14,-30,-20,-26,-28,3,-2,-9,38,33,20,7,-1,35,16,32,18,-11,13,33,14,23,17,-25,27,20,19,32,19,-8,32,-20,-6,28,13,22,36,-8,-11,16,-16,31,-32,-14,15,-6,-6,38,22,19,24,2,-28,26,13,-25,-26,25,27,-14,14,9,35,6,-37,9,21,-3,-33,19,33,7,5,-8,37,29,20,15,3,22,-31,-29,25,7,10,31,21,-23,13,28,-2,32,-21,-18,-18,-28,-24,-16,24,-10,34,14,-9,13,-36,-22,-32,-4,-16,6,34,-8,37,-10,-15,-10,-35,-22,-27,18,-11,24,28,-9,26,-28,-22,-26,-19,-17,-9,34,-4,37,9,-19,5,-33,-23,-30,9,-5,13,37,-11,34,-14,-24,-17,-24,-13,-21,30,10,-32,-20,16,-31,17,25,-21,-19,-2,-28,26,30,-21,-13,32,21,4,31,-24,-3,33,-2,-19,-17,-25,-25,-26,27,-10,28,27,-4,14,-1,-35,35,14,-9,-1,21,-33,35,17,3,29,-17,18,16,33,13,34,-16,7,19,21,-27,17,32,10,-24,30,-5,-31,-23,3,-28,-9,26,-22,-31,2,-35,3,-14,-29,-23,14,-36,-5,-9,-25,-16,26,-19,-27,-19,-37,-11,5,-8,-18,34,-15,-30,-19,-31,-15,16,-15,24,27,6,-10,37,-37,-5,8,-2,-30,-25,31,-18,16,-3,-30,22,12,3,36,29,-23,-8,12,21,-30,-2,31,24,22,-17,26,25,-9,-29,3,38,-8,14,7,36,19,23,5,-13,23,-28,-36,-6,11,-12,26,26,-10,-18,33,-35,16,0,-8,-17,-34,6,-36,14,-37,-4,13,-13,5,-36,16,89,-28,15,32,13,27,22,-16,20,-9,31,6,-36,-13,23,14,-28,21,18,26,6,-34,17,7,-17,-35,24,29,-7,19,-5,33,3,-38,-7,12,7,-35,27,24,14,13,-29,20,-1,-23,-31,20,27,-20,24,4,30,5,-38,0,9,-2,-37,-35,-15,-9,0,-25,29,-35,-1,15,-2,8,38,-11,-33,18,6,-21,-32,12,-31,22,-33,-2,20,-30,-22,-7,-35,16,-5,-9,-10,36,31,17,14,-6,32,-21,-36,1,14,14,-5,36,24,29,-6,-29,24,-7,-21,-14,29,29,7,24,6,35,-16,37,-7,-4,20,28,-17,16,-7,-35,38,3,-4,15,36,-3,21,10,-31,37,9,6,-6,37,-9,-12,16,34,-20,28,-17,-17,-25,-24,-6,-23,31,-20,28,17,-22,5,-31,-4,-38,-6,-9,-5,37,-27,27,-2,-14,-16,-32,0,-35,16,-21,11,30,-28,-25,8,-25,29,7,-10,13,-35,-8,35,12,37,5,12,14,-7,-35,14,33,-16,-16,15,-31,19,-5,-34,6,38,2,18,-5,33,19,-30,-15,10,20,-31,11,31,21,20,-23,23,16,-21,-29,11,32,-18,19,12,31,18,-34,3,18,4,-33,-176,-308,370,-19,-33,5,-38,2,2,-12,-37,1,6,-34,-15,-19,-7,-32,7,-37,-5,27,-27,-7,11,-11,-35,23,-27,-12,34,17,9,-13,20,31,-21,26,17,-18,29,-17,-5,31,22,-16,34,-5,25,29,4,-2,38,-2,31,11,-21,8,35,14,34,14,-14,-7,35,14,-11,-14,34,-28,27,0,-29,-25,-1,-6,5,-38,13,-35,-9,-18,-25,-23,-15,-34,8,20,-30,-14,-1,-38,3,35,-14,10,8,-37,-5,30,-12,21,18,-34,-1,-4,-23,31,31,2,23,9,-38,-4,31,-22,-53,20,12,-32,-26,-16,-24,-28,22,14,21,31,-6,3,-8,-38,-38,-7,-2,-7,33,19,22,20,-24,-18,-17,-29,-35,10,15,12,37,0,16,-3,-35,-33,-15,-14,-24,25,17,22,30,-12,-7,-10,-36,-38,-5,4,-23,30,-9,-37,-10,1,-33,13,15,-7,-34,16,36,-6,14,14,15,32,23,30,-9,37,0,8,11,33,17,36,-6,10,24,-18,23,12,8,36,36,-10,9,11,-1,37,-10,-64,-23,-16,20,-28,-37,8,9,-26,3,-28,-22,32,1,-34,-2,-18,-33,19,-2,-23,-4,30,-33,-17,-11,-27,13,24,-25,-30,1,27,-27,4,-4,-36,-13,-32,-15,-15,5,-29,25,-5,24,29,-25,23,-17,-25,-25,-15,-11,-18,33,-9,35,14,-18,14,-31,-32,-14,-16,13,4,-36,-24,-8,-29,10,-25,-28,5,28,-25,27,16,21,17,-34,7,1,-6,-38,14,35,-5,29,-9,24,4,-33,-19,2,18,-34,26,26,14,21,-28,14,1,-16,-35,9,34,-15,29,4,24,12,-36,-5,-2,2,-38,23,31,2,23,-19,24,2,-30,-24,6,24,-30,30,13,21,13,-37,-1,-6,-5,38,-19,-28,18,-14,11,34,-1,-34,18,-21,15,29,-33,12,-14,-25,-2,30,-27,23,16,26,8,28,23,15,-27,-28,20,-17,-4,35,15,-28,25,-3,6,38,-5,-37,9,-1,-33,-20,-3,7,-4,-39,38,-3,-5,21,-31,10,39,-1,1,20,-32,-2,29,-1,25,27,-24,15,25,-8,-28,22,-20,24,-6,-33,-20,0,17,-34,25,-12,-27,10,12,-35,-7,-27,-26,30,2,-24,-10,6,-36,-5,-34,-19,-7,-19,33,-35,-15,5,3,-2,38,23,9,29,11,-27,25,1,10,37,17,-25,24,4,26,28,-9,-10,36,-25,27,11,-36,5,12,-20,-5,-32,-39,5,-3,-4,-37,-9,-39,2,0,3,26,-28,26,-20,-20,-8,-20,-32,7,-38,-2,32,5,-21,13,25,26,-6,-24,29,13,-31,-19,27,12,-23,9,34,14,-9,15,-34,-16,35,-2,-16,10,-33,-19,32,-6,-30,-24,1,10,-9,36,-10,35,11,-34,-5,-18,-6,-29,24,9,22,30,-25,26,-15,-28,-27,0,8,-6,37,-1,38,7,-33,2,-19,-13,-27,24,11,21,30,-18,31,-15,-33,-20,-3,4,-15,35,6,36,13,32,-15,15,-21,-19,26,26,-19,21,-23,-31,2,-2,0,-39,36,9,-6,22,-21,-25,22,-15,28,-31,-10,21,-19,-15,-30,30,-19,-15,9,-14,35,-36,-13,4,5,-19,-33,36,-14,6,-4,-5,38,23,15,26,36,-1,-15,31,21,8,30,12,-21,10,-20,-32,-29,-25,6,-25,29,-5,16,8,-33,1,-37,-12,-37,-6,9,-10,34,-14,18,-9,-33,-18,-34,-2,-34,16,8,5,26,-28,13,-26,-24,-34,-19,6,-19,31,-11,-12,9,35,-3,38,7,-13,25,25,-38,-1,4,-23,26,-16,-4,29,25,-35,9,13,-18,24,-24,29,-3,-25,-16,0,-36,7,-32,-19,16,20,-28,26,15,24,7,-34,14,5,-14,-35,26,28,-5,17,-12,32,-1,-36,-13,16,12,-33,28,17,20,4,-33,19,6,-22,-30,26,-27,10,19,5,-33,17,35,1,-4,5,-38,-39,-3,3,-3,29,25,-12,34,-15,26,27,-1,-6,32,21,-4,19,-34,-29,-25,-8,-15,3,35,-4,38,-2,-27,2,-27,-18,-31,16,-1,16,34,-10,34,-15,-31,-17,-17,-8,-19,32,4,32,21,-22,21,-24,-27,-28,3,-1,5,38,2,39,1],"seg":[449,254,275]}},"stat":{"a":[-503,-49,129,-25,-24,16,7,-32,18,-38,-6,2,-1,-25,-29,25,-20,19,-20,-1,32,-29,-9,-21,19,-29,-14,10,-10,35,-36,3,12,-11,-22,-29,27,-25,11,-17,0,34,-34,-5,-16,13,-29,-21,15,-15,32,-33,1,19,-20,-14,-30,25,-28,-2,-4,-9,36,-37,3,-4,-1,-28,-26,20,-23,23,-31,-11,20,0,41,-122,1,32,-22,14,18,20,10,19,-32,16,27,22,34,-16,-5,0,8,-37,-10,36,8,26,5,27,27,-16,-22,-10,24,-28,3,30,23,33,-13,10,12,-2,-37,-13,36,-4,20,11,30,30,-18,-14,-3,18,-34,-1,33,18,30,-7,21,20,-10,-31,-10,32,-17,12,20,30,32,-20,-2,6,10,-36,-9,35,11,29,-2,25,22,-12,-29,-9,30,-21,6,24,29,34,-16,5,6,3,-38,-6,38,1,20,2,33,31,-13,-18,-5,29,-23,-8,27,27,-35,-2,14,-20,-1,33,5,-32,21,-22,-23,20,24,-19,7,-7,-29,24,-15,-34,-9,-12,-7,36,-37,10,-8,-1,-22,-31,16,-28,20,-27,3,26,-27,-1,-27,15,-31,-15,4,-17,34,-37,6,9,-10,-12,-35,19,-33,3,-15,-3,35,-35,2,-16,12,-25,-26,12,-24,27,-32,1,20,-21,-5,-31,21,-29,-11,-1,-16,34,-38,5,0,-4,-18,-33,9,-33,17,-36,-4,11,-23,-27,-15,-33,14,-14,26,-5,-68,17,32,-9,37,-7,5,10,22,-30,-6,26,26,34,-9,13,13,4,-35,-9,37,0,13,5,36,35,-13,-6,2,20,-32,-9,30,21,30,-8,21,29,-5,-25,-9,30,-22,2,20,32,32,-18,10,17,5,-34,-11,36,1,14,5,36,36,-3,-13,12,35,-6,32,19,-6,0,23,30,34,16,-5,7,4,-37,36,-3,-14,15,31,-17,-19,6,-33,34,11,-14,25,-27,7,38,0,-6,18,-33,-4,25,-11,26,-15,24,25,-18,-12,31,-37,6,4,-29,-12,22,-35,-15,-4,-29,-9,22,-28,-25,-4,-30,-5,23,-27,-27,7,-31,14,16,-16,-33,10,33,-12,15,-10,4,37,-32,-19,-9,18,-32,-7,36,4,13,-4,2,37,32,-19,5,27,12,-23,11,-36,-6,0,-7,-27,5,32,-20,-3,-1,-38,28,14,-21,-6,28,-25,21,3,-32,7,32,-19,7,-3,-37,5,26,-28,-25,-1,-28,-4,19,-33,-32,18,-11,-7,-30,-22,3,-26,28,-23,22,22,-28,-8,-24,-6,-36,11,150,32,4,30,2,24,2,-13,35,-1,15,35,20,-9,31,-15,-10,34,-35,-7,-15,-11,-23,28,-15,15,32,-23,-18,24,-35,14,2,-5,5,37,-27,10,24,7,26,26,-23,0,30,9,36,7,-10,22,-29,-27,-24,-9,16,-8,-34,10,-30,-21,29,13,-21,31,-9,-19,27,27,-4,28,-2,-26,28,21,14,29,-10,-22,-10,-2,-36,24,5,-29,-3,-3,-38,31,-15,-16,-9,4,-36,-30,12,-20,-11,-13,-35,-20,23,-22,-31,-11,-18,5,-1,-38,-14,28,-21,15,26,-23,-23,14,10,1,32,-7,4,-7,37,23,14,26,13,-26,25,-11,23,28,-34,-4,-15,-2,-36,9,-21,-10,31,10,-28,22,-13,-13,33,8,-21,31,-21,-31,4,-7,-13,35,-9,-37,1,-10,-22,30,-25,-27,10,-19,2,33,-6,-31,22,-37,-7,2,-6,-36,-8,-26,-23,18,39,44,-78,4,38,1,26,18,-21,6,36,8,9,25,-27,7,37,2,12,24,-27,18,32,8,-4,34,-18,19,3,-33,36,9,4,27,10,-25,34,-15,4,30,22,-7,38,-5,1,12,36,4,-11,34,12,-5,15,-35,-30,-22,-5,-17,10,33,-15,33,-12,-16,-19,-29,-12,-29,21,-18,23,23,-21,13,-29,-11,-34,-9,-10,-8,35,-16,34,2,-21,-8,-30,-8,-35,13,-8,8,36,-27,23,-12,-21,-5,-31,-4,-37,8,-33,-17,3,-8,-18,33,-1,-34,-15,22,-4,-31,21,-23,-21,36,5,12,11,25,-7,-21,18,-25,-5,38,3,-15,27,-22,23,15,-26,-20,32,1,-18,16,29,-22,30,7,21,31,6,-15,9,34,9,-34,12,36,8,-9,-5,33,17,-11,-15,33,27,-27,-2,27,27,-7,-13,21,28,-1,-29,25,35,-11,-10,13,35,3,-15,5,35,11,-35,12,36,2,-14,7,36,10,-18,-5,33,-26,28,0,-37,4,1,4,30,-23,-10,-15,-33,-1,13,-36,-22,28,-12,-21,2,-32,26,22,-17,27,-26,7,-22,-27,-15,-5,23,-30,36,6,-8,8,-36,7,-27,-9,-25,15,24,-25,34,-16,6,-10,-36,-4,-25,5,-29,20,26,-19,-33,20,-5,7,34,15,-37,7,5,-6,27,26,-34,-14,10,-3,-27,27,-33,-13,-12,13,-14,-33,24,-23,19,-27,-13,24,-14,-26,-24,33,-10,-15,18,-33,4,38,-5,6,18,-31,-11,30,-19,14,21,9,-30,-6,37,6,7,-6,37,34,-17,0,7,-13,-35,0,32,-20,28,26,1,-11,35,8,3,25,-29,32,20,-1,13,-20,29,17,-34,7,-23,-16,26,-35,-13,5,-27,17,19,3,-23,30,38,3,2,-5,38,3,-28,-3,25,20,-24,22,29,23,-3,-22,27,15,-12,-24,27,35,-8,10,12,36,1,-31,11,20,3,-30,23,37,6,9,0,38,5,-32,18,-9,-25,-16,23,-2,28,26,1,26,-28,-28,-18,-18,-22,-3,31,3,38,6,-15,5,-35,31,19,-11,3,-21,-31,-23,1,-30,20,-31,-10,-18,-6,-33,-3,28,-25,9,10,-35,25,29,-4,-25,16,-24,-26,3,27,30,11,21,5,29,-24,-37,8,1,-1,1,38,33,18,5,0,26,-27,-26,22,18,16,-5,34,25,23,18,38,-2,-3,14,-29,20,-31,-21,1,9,-37,-5,-14,-35,-1,13,-35,2,-6,-25,-28,13,-35,-8,24,-2,-30,-14,-17,-31,34,-4,-16,17,-18,29,-9,-29,23,-3,10,36,6,37,-2,-17,32,12,1,35,-14,-5,35,12,-19,22,-25,1,37,8,-6,34,-16,25,29,-3,-11,35,-6,16,35,-1,-14,34,7,-10,3,-37,-23,-29,6,9,-27,-25,-5,-35,16,19,-31,-11,0,-35,14,31,-17,11,1,-38,4,28,-12,22,18,-33,-6,-18,-29,19,12,-12,34,7,-38,2,-4,-19,33,38,1,3,-1,38,-5,-25,3,28,22,-23,21,28,25,-4,-22,30,9,-37,-3,9,-27,15,-22,-8,23,29,35,14,4,3,1,-38,-31,23,-2,13,20,29,33,7,-17,-14,20,-29,-6,36,10,-22,5,-31,-27,-25,8,-25,21,18,-34,-18,-1,-13,-35,-2,-30,-1,-23,-26,13,7,7,30,22,19,-21,26,33,14,16,30,-22,-6,13,5,36,-34,-11,13,-8,-31,-20,35,-15,4,10,11,34,-6,-35,15,20,-15,-29,29,23,4,31,-14,18,13,19,31,32,21,-6,31,-9,19,1,34,17,34,-6,17,30,1,-23,26,-15,23,-15,-31,17,32,-20,2,31,17,-14,-15,4,-34,-25,23,-18,-25,-21,-18,-1,3,-38,-36,-2,-13,-12,-4,-36,-26,22,-16,-19,-2,-32,3,28,-26,-13,7,-35,12,21,-29],"b":[498,-48,-130,27,-21,-17,-10,-33,-17,37,-3,-9,5,-25,28,-26,-22,-17,20,3,-32,28,-14,22,-22,-29,11,-11,-11,-35,36,2,-13,10,-22,30,-27,-24,-12,16,1,-34,34,-9,16,-16,-30,18,-17,-11,-33,32,2,-21,19,-16,28,-24,-29,1,3,-4,-38,38,-1,4,-3,-33,20,-19,-15,-30,29,-25,-5,4,12,131,9,36,-7,-8,35,12,-26,12,-12,2,18,33,-15,28,-21,-35,-13,8,4,7,37,14,35,-8,-28,9,-24,-27,-15,23,14,23,27,-4,30,-22,-35,-11,-7,-9,0,36,15,35,2,-22,12,-28,-31,-17,15,5,15,34,4,35,-16,-32,-3,-21,-18,-13,31,9,30,21,-10,23,-29,-33,-18,0,-3,8,37,8,36,-9,-29,0,-25,-22,-14,28,8,28,24,-5,26,-28,-34,-16,-5,-6,4,37,9,37,-1,-21,6,-31,-32,-6,20,7,31,21,7,22,-30,36,-5,-12,17,-7,-33,-1,-36,-14,18,-18,-29,-27,-14,-5,7,-27,-25,15,-35,6,10,-7,-36,37,7,7,1,-22,31,-17,-27,-21,26,3,-28,29,-3,25,-15,-30,17,-7,-16,-35,37,5,-10,12,-15,33,-23,-30,-5,14,-3,-35,36,-2,11,-12,-24,27,-16,-22,-27,31,-2,-21,21,-7,31,-22,-28,12,0,-14,-36,38,2,0,4,-17,34,-11,-34,-16,25,-8,-27,25,-13,24,36,-5,-10,5,14,35,-23,-17,24,4,-3,38,-9,46,1,-35,-13,-3,-34,2,18,11,31,19,3,15,-35,-35,-13,-5,-8,5,36,10,37,3,-14,9,-34,-34,-14,11,0,22,30,11,29,-22,-30,-7,-21,-24,-5,28,8,32,20,-1,18,-34,-34,-16,-7,-16,5,35,11,36,1,-14,7,-35,-35,-4,15,-12,36,6,-31,20,7,2,24,-29,-34,16,7,-6,4,37,-35,-4,15,-15,31,18,21,7,31,-33,12,16,-25,-28,-7,-38,0,7,-18,-33,5,-27,-10,-24,15,22,-28,18,-11,-31,36,7,-6,28,-13,-22,36,-13,4,27,-10,-25,28,-25,4,29,-3,-24,26,-27,-9,31,13,-17,14,-33,-11,-33,-10,-16,12,1,-36,32,-19,8,-21,-30,9,-12,1,-35,-26,-13,11,17,-34,-1,-28,-15,19,-23,25,-18,-24,-6,28,-8,29,23,5,-1,38,-28,14,22,5,28,24,-23,2,31,-4,32,20,-8,-3,38,-2,25,27,25,-2,29,6,18,33,33,16,10,8,-32,20,-5,-24,-29,22,24,-20,28,-9,24,13,-32,-16,-156,16,7,-26,18,-23,-10,-13,-34,3,13,-36,-20,-11,-31,11,-7,-35,35,-6,14,12,-24,-27,15,14,-32,23,-16,-26,35,14,-4,2,6,-37,27,8,-26,-7,28,-25,23,-2,-30,-11,34,-11,7,25,28,28,-24,10,-14,-8,35,-9,-28,23,-27,13,22,-32,-10,19,-25,28,6,-27,-4,26,-27,25,-11,-30,-12,19,11,-4,36,-23,4,30,4,-4,37,-30,-18,16,11,-1,36,30,11,21,11,-9,35,13,29,20,23,-19,23,6,14,34,13,66,43,4,37,-7,10,-14,-33,-27,6,-25,-15,-19,-29,17,25,-22,33,-11,13,-2,-36,-11,21,-9,-29,-11,-29,-22,12,-12,-34,-10,-20,-31,21,-31,-6,3,-13,-35,9,-37,-1,7,-22,-30,17,-33,-9,26,-4,-27,15,-33,-12,29,12,-22,37,-3,6,-54,-16,57,6,36,10,-27,17,21,-3,37,-10,-10,25,27,-4,37,-3,-12,25,26,-17,33,-8,7,33,16,-16,4,34,-37,10,-1,-26,10,25,-34,-16,-1,-30,23,7,-38,-4,0,-12,36,-6,12,33,-15,4,17,33,30,-23,9,18,10,-32,14,32,14,17,-20,27,10,-29,-21,20,22,-24,21,13,29,10,-36,9,9,-7,-36,17,34,-3,22,-9,30,8,-35,-13,7,9,-37,27,25,11,22,-6,31,4,-36,-9,33,-18,-5,5,-21,-31,4,-33,20,-23,-3,30,-22,-24,19,-36,5,-11,-10,25,8,23,18,24,5,38,-4,17,26,21,-22,15,28,20,32,0,16,19,-29,18,33,-8,-23,30,-6,14,9,-35,-6,-35,-12,-36,6,9,2,34,-17,12,-15,-33,-27,-27,3,-27,27,5,14,21,-29,0,-30,-24,-34,-12,10,-14,35,-2,14,6,-35,-10,-33,-14,-35,-2,15,-10,36,-7,17,-1,-34,24,29,0,37,5,-4,-1,29,24,8,-16,33,2,11,36,24,27,12,22,2,31,-23,24,19,-29,-24,-6,21,-28,15,7,23,30,-37,7,7,-7,-37,-5,28,-8,25,-14,22,27,-35,-15,-6,10,-36,4,24,7,29,-22,25,19,30,24,2,3,37,-10,36,6,-13,5,23,-30,34,-15,-8,0,-28,-26,32,-16,12,-9,-13,35,-29,-20,-14,22,-18,-26,18,-22,26,-33,-9,16,-15,-34,-6,-36,-9,-8,-17,-32,10,-30,-20,-13,-19,10,30,6,37,-5,-8,-5,-37,-34,-16,1,-7,-13,35,2,31,22,-27,28,-1,10,36,-7,-4,24,29,-33,19,1,-13,-22,-29,-17,-33,-6,22,-16,-27,35,-13,-6,27,18,-20,-3,-24,-29,-38,3,-2,2,38,-3,28,-3,-26,-19,-25,-21,-31,22,3,20,28,-15,12,-24,-27,-36,-8,-10,-11,36,0,30,12,-20,-3,-29,-25,-36,5,-8,-4,38,1,34,17,3,25,-14,-25,1,29,-24,-1,25,29,29,-18,16,22,-4,-31,-5,38,-6,15,4,35,-31,20,11,-2,-20,32,24,6,28,-18,-28,18,22,-12,29,2,29,24,-9,6,36,-24,29,2,25,18,22,25,3,-28,-30,10,-20,-5,29,25,36,10,-3,-1,1,-38,-34,16,-4,1,27,27,25,21,-20,-21,-3,-32,-25,24,-16,-37,-3,3,-14,-30,-20,32,-21,-2,-8,-37,6,15,-35,0,-13,-36,-1,7,-24,29,-11,-36,7,-23,-2,30,15,-16,31,-33,-5,18,-18,-21,-26,11,-27,-24,3,9,-37,-8,36,2,15,33,-12,-5,35,14,4,35,-13,21,23,23,-2,38,-8,7,33,16,-25,29,5,9,82,46,18,-31,13,1,-29,-24,-12,-34,13,2,-34,-16,-30,-22,-9,0,-38,-3,-28,-13,-22,-17,-34,6,19,-28,-16,-12,-14,-34,-7,-37,-2,3,-20,-32,-38,1,-1,0,38,3,25,4,-28,-20,-25,-21,-30,23,4,21,30,-10,37,-2,-8,26,18,21,9,24,-28,-34,15,-7,-6,-1,37,30,23,4,-13,21,-29,-33,5,18,18,17,29,8,36,-12,15,8,34,29,-23,-10,23,22,-21,35,-16,0,15,-35,3,30,0,23,24,14,-7,-12,31,-21,-15,-21,-28,-33,10,-17,-27,-26,4,-16,7,-34,32,-11,-18,10,-31,19,-36,-13,0,-12,9,-35,3,-36,-12,-19,-15,29,-29,24,-4,-28,-13,-23,-15,23,-27,-36,12,7,-28,-16,-21,-25,29,1,-31,-3,-22,-29,-43,-11,-19,-18,-10,-21,14,11,11,6,36,24,26,15,26,-19,19,3,4,38,35,-2,15,11,-5,36,25,23,17,19,-1,32,-1,29,24,13,7,35,-2,29,25],"pocket":[387,388],"py":[466,461],"dna":[[-10,28,331,31,25,-33,34,-11,-29,35,-22,-30,12,-44,-27,-11,-34,-34,-32,-23,-29,-43,-18,-27,-39,25,-25,-21,29,-32,-4,31,-37,0,31,-43,20,7,-40,40,3,-35,21,-27,-33,2,-33,-32,-11,-48,-20,-40,-27,-22,-42,1,-26,-24,4,-35,-21,26,-41,-75,11,-29],[10,-45,-339,-32,22,28,-32,20,35,-26,-2,38,-16,-34,32,14,-30,35,30,-19,30,41,-11,28,40,18,24,16,27,35,7,33,37,5,43,35,-24,10,39,-41,12,33,-30,-32,39,8,-28,37,8,-49,30,46,-19,27,33,4,31,33,20,28,19,27,33,71,10,34]]}};
+function unpack(a){ var o = [], x = 0, y = 0, z = 0; for(var i=0;i<a.length;i+=3){ x += a[i]; y += a[i+1]; z += a[i+2]; o.push([x/10, y/10, z/10]); } return o; }
 
 function getPDB(id){
   var key = 'pdb_cache_v1_' + id, c = store(key);
@@ -791,9 +1033,9 @@ function fit(Pm, Qr){
 }
 function ap(T, p){ return [0,1,2].map(function(k){ return T.R[k][0]*p[0]+T.R[k][1]*p[1]+T.R[k][2]*p[2]+T.t[k]; }); }
 function dist(a,b){ return Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[2])*(a[2]-b[2])); }
-function alignChain(mobAtoms, mobCh, refAtoms, refCh){
+function alignChain(mobAtoms, mobCh, refAtoms, refCh, maxNum){
   var m = caMap(mobAtoms, mobCh), r = caMap(refAtoms, refCh), pairs = [];
-  Object.keys(m).forEach(function(k){ if(r[k] && r[k].res === m[k].res) pairs.push([[m[k].x,m[k].y,m[k].z],[r[k].x,r[k].y,r[k].z]]); });
+  Object.keys(m).forEach(function(k){ if(r[k] && r[k].res === m[k].res && (!maxNum || +k <= maxNum)) pairs.push([[m[k].x,m[k].y,m[k].z],[r[k].x,r[k].y,r[k].z]]); });
   var use = pairs, T = null;
   for(var it=0; it<6; it++){
     T = fit(use.map(function(p){return p[0];}), use.map(function(p){return p[1];}));
@@ -802,7 +1044,8 @@ function alignChain(mobAtoms, mobCh, refAtoms, refCh){
     use = keep;
   }
   var s = 0; use.forEach(function(p){ var d = dist(ap(T,p[0]),p[1]); s += d*d; });
-  return {T:T, n:use.length, total:pairs.length, rmsd:Math.sqrt(s/use.length)};
+  var sa = 0; pairs.forEach(function(p){ var d = dist(ap(T,p[0]),p[1]); sa += d*d; });
+  return {T:T, n:use.length, total:pairs.length, rmsd:Math.sqrt(s/use.length), rmsdAll:Math.sqrt(sa/pairs.length)};
 }
 function moved(atoms, T){
   return atoms.map(function(a){ var p = ap(T,[a.x,a.y,a.z]); var o = Object.assign({}, a); o.x=p[0]; o.y=p[1]; o.z=p[2]; return o; });
@@ -833,11 +1076,37 @@ function clashFrac(A, B, cut){
 }
 function lab(r){ return (ONE[r.res]||'X') + r.num; }
 function cdrOf(chain, num){
-  if(chain === 'A'){ if(num>=26&&num<=35) return 'CDR-H1'; if(num>=50&&num<=65) return 'CDR-H2'; if(num>=97&&num<=114) return 'CDR-H3'; return 'FR-H'; }
+  if(chain === 'A'){ if(num>=26&&num<=35) return 'CDR-H1'; if(num>=50&&num<=66) return 'CDR-H2'; if(num>=99&&num<=114) return 'CDR-H3'; return 'FR-H'; }
   if(chain === 'B'){ if(num>=24&&num<=39) return 'CDR-L1'; if(num>=55&&num<=61) return 'CDR-L2'; if(num>=94&&num<=102) return 'CDR-L3'; return 'FR-L'; }
   return '';
 }
 function fmt(x, d){ var s = x.toFixed(d); return LANG === 'it' ? s.replace('.', ',') : s; }
+
+/* contatti polari: coppie N/O entro la soglia, una riga per coppia di residui */
+function polar(A, B, cut){
+  var no = function(a){ var e = a.name.charAt(0); return e === 'N' || e === 'O'; }, m = {}, out = [];
+  var b = B.filter(no);
+  A.filter(no).forEach(function(x){ b.forEach(function(y){
+    var d = dist([x.x,x.y,x.z],[y.x,y.y,y.z]); if(d > cut) return;
+    var k = x.num + '|' + y.chain + y.num; if(!m[k]){ m[k] = {a:x, b:y, d:d}; out.push(m[k]); } else if(d < m[k].d) m[k].d = d;
+  }); });
+  return out;
+}
+/* area sepolta nell'interfaccia, per lato (Shrake-Rupley, sonda 1,4 A): servono solo gli atomi vicini all'altro partner */
+function buried(A, B){
+  var RAD = {C:1.70, N:1.55, O:1.52, S:1.80}, N = 480, S = [], i;
+  for(i=0;i<N;i++){ var ph = Math.acos(1-2*(i+.5)/N), th = Math.PI*(1+Math.sqrt(5))*(i+.5); S.push([Math.cos(th)*Math.sin(ph), Math.sin(th)*Math.sin(ph), Math.cos(ph)]); }
+  var pre = function(L){ return L.map(function(a){ return {x:a.x, y:a.y, z:a.z, r:(RAD[a.name.charAt(0)]||1.7)+1.4}; }); };
+  var near = function(a, L){ return L.filter(function(b){ if(a === b) return false; var q = a.r+b.r, dx=a.x-b.x, dy=a.y-b.y, dz=a.z-b.z; return dx*dx+dy*dy+dz*dz < q*q; }); };
+  var lost = function(X, Y){ var t = 0; X.forEach(function(a){
+    var o = near(a, Y); if(!o.length) return; var own = near(a, X), n = 0;
+    S.forEach(function(u){ var px=a.x+a.r*u[0], py=a.y+a.r*u[1], pz=a.z+a.r*u[2];
+      var inn = function(b){ var dx=px-b.x, dy=py-b.y, dz=pz-b.z; return dx*dx+dy*dy+dz*dz < b.r*b.r; };
+      if(!own.some(inn) && o.some(inn)) n++; });
+    t += 4*Math.PI*a.r*a.r*n/N; }); return t; };
+  var a = pre(A), b = pre(B);
+  return (lost(a, b) + lost(b, a))/2;
+}
 
 function analyse(){
   P['6WGL'] = parsePDB(RAW['6WGL']); P['3BPL'] = parsePDB(RAW['3BPL']); P['3BPO'] = parsePDB(RAW['3BPO']);
@@ -854,9 +1123,16 @@ function analyse(){
   R.cgc = clashFrac(L('3BPL','C'), fab, 3.0);
   R.c13 = clashFrac(L('3BPO','A'), fab, 3.0);
   R.cr13 = clashFrac(L('3BPO','C'), fab, 3.0);
+  /* confronto: quanto sono vicini gli atomi in un legame vero (IL-4 sul suo recettore, 3BPL) */
+  R.cref = clashFrac(protein(P['3BPL'],['A']), protein(P['3BPL'],['B']), 3.0);
   var en = R.epi.map(function(r){return r.num;});
   R.ov4 = R.s4.filter(function(r){ return en.indexOf(r.num)>=0; });
   R.ov13 = R.s13.filter(function(r){ return en.indexOf(r.num)>=0; });
+  /* seconda sovrapposizione, sul solo dominio D1 (residui 1-97): quanto dipendono gli urti dalla scelta dell'allineamento */
+  R.d1L = alignChain(P['3BPL'],'B',P['6WGL'],'C',97); R.d1O = alignChain(P['3BPO'],'B',P['6WGL'],'C',97);
+  R.c4d = clashFrac(moved(protein(P['3BPL'],['A']), R.d1L.T), fab, 3.0);
+  R.c13d = clashFrac(moved(protein(P['3BPO'],['A']), R.d1O.T), fab, 3.0);
+  R.pol = polar(rec, fab, 3.5); R.bsa = buried(rec, fab);
   R.epiNums = en;
   R.paraA = R.para.filter(function(r){return r.chain==='A';}).map(function(r){return r.num;});
   R.paraB = R.para.filter(function(r){return r.chain==='B';}).map(function(r){return r.num;});
@@ -879,15 +1155,20 @@ function fillText(){
   if(!used.length) s = t('cdrNone');
   set('#t-cdr', s);
   set('#t-c4', pc(R.c4)); set('#t-c13', pc(R.c13)); set('#t-cr13', pc(R.cr13)); set('#t-cgc', pc(R.cgc));
-  set('#d-fit', t('fitTxt', {n1:R.fitL.n, t1:R.fitL.total, r1:fmt(R.fitL.rmsd,2), n2:R.fitO.n, t2:R.fitO.total, r2:fmt(R.fitO.rmsd,2)}));
+  set('#d-fit', t('fitTxt', {n1:R.fitL.n, t1:R.fitL.total, r1:fmt(R.fitL.rmsd,2), a1:fmt(R.fitL.rmsdAll,2), a2:fmt(R.fitO.rmsdAll,2), n2:R.fitO.n, t2:R.fitO.total, r2:fmt(R.fitO.rmsd,2)}));
   var allD1 = !R.epi.some(function(r){ return r.num >= 98; });
   set('#d-epi', list(R.epi) + '  (' + t(allD1 ? 'epiAllD1' : 'epiN', {n:R.epi.length}) + ')');
+  set('#d-d1', t('d1Txt', {n1:R.d1L.n, t1:R.d1L.total, r1:fmt(R.d1L.rmsd,2), c1:pc(R.c4d), n2:R.d1O.n, t2:R.d1O.total, r2:fmt(R.d1O.rmsd,2), c2:pc(R.c13d)}));
+  set('#d-pol', R.pol.map(function(q){ return lab(q.a) + '···' + lab(q.b) + (q.b.chain === 'A' ? ' (H) ' : ' (L) ') + fmt(q.d,1); }).join(' · '));
+  set('#d-bsa', t('bsaTxt', {a: String(Math.round(R.bsa))}));
+  set('#t-c4d', pc(R.c4d)); set('#t-c13d', pc(R.c13d));
   var fr = (groups['FR-H']||[]).concat(groups['FR-L']||[]);
   set('#d-para', order.map(function(g){ return g + ': ' + (groups[g] ? groups[g].join(', ') : t('noContact')); }).join('  ·  ') + (fr.length ? '  ·  ' + t('others') + ': ' + fr.join(', ') : ''));
   set('#d-s4', list(R.s4) + '  ·  ' + t('common') + ': ' + (R.ov4.length ? list(R.ov4) : t('none')));
   set('#d-s13', list(R.s13) + '  ·  ' + t('common') + ': ' + (R.ov13.length ? list(R.ov13) : t('none')));
   var bar = function(id, pid, c){ $(id).style.width = Math.min(100, c.pct).toFixed(1) + '%'; $(pid).textContent = pc(c); $(pid).title = c.n + ' / ' + c.total; };
   bar('#bar4','#p4',R.c4); bar('#bar13','#p13',R.c13); bar('#barr13','#pr13',R.cr13); bar('#bargc','#pgc',R.cgc);
+  bar('#barref','#pref',R.cref); $('#pref').textContent = fmt(R.cref.pct, 1) + '%';
 }
 
 /* =====================================================================
@@ -907,19 +1188,27 @@ scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x1a2238, 0.75));
 var dl1 = new THREE.DirectionalLight(0xffffff, 0.75); dl1.position.set(300, 500, 400); scene.add(dl1);
 var dl2 = new THREE.DirectionalLight(0x88aaff, 0.35); dl2.position.set(-400, 100, -300); scene.add(dl2);
 
+/* spazio occupato dai vetri (pannello a destra, comandi in basso): la scena si centra in quello che resta */
+var PAD = {r:0, b:0, aspect:1.4};
 function resize(){
   var w = wrap.clientWidth, h = wrap.clientHeight;
   if(!w || !h) return;
-  renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+  var ctrl = $('#ctrl'), over = getComputedStyle(ctrl).position === 'absolute';
+  PAD.b = over ? ctrl.offsetHeight + 14 : 0;
+  PAD.r = getComputedStyle($('#panel')).position === 'absolute' ? $('#panel').offsetWidth + 14 : 0;
+  PAD.aspect = (w - PAD.r)/h;
+  renderer.setSize(w, h); camera.aspect = w/h;
+  camera.setViewOffset(w, h, PAD.r/2, PAD.b/2, w, h);
 }
 window.addEventListener('resize', resize);
-if('ResizeObserver' in window) new ResizeObserver(resize).observe(wrap);
+if('ResizeObserver' in window) { var rsz = new ResizeObserver(resize); rsz.observe(wrap); rsz.observe($('#ctrl')); }
 resize();
 
 var COL = {fabH:'#3a86ff', fabL:'#7fc8f8', d1:'#2ec4b6', d2:'#15867b', gold:'#ffd166', il4:'#ff7f50', gc:'#a3e635', il13:'#ff4d8d', r13:'#c084fc',
-  jakOff:'#4b5563', jakOn:'#fb923c', tyrOff:'#6b7280', tyrOn:'#ef4444', stat:'#e2e8f0', ghost:'#ff3b3b', mem:'#64748b', tailOff:'#4b5563'};
+  jakOff:['#5d6b84','#4a566d','#6c7b96'], jakOn:['#fdba74','#f97316','#facc15'], fcH:'#2f5fb8', dna:'#e9d5ff', tyrOff:'#6b7280', tyrOn:'#ef4444', stat:'#e2e8f0', ghost:'#ff3b3b', mem:'#64748b', tailOff:'#4b5563'};
 var M = {}, OFF = {}, SCH = {};
 var BEAD = new THREE.SphereGeometry(3.1, SMALL ? 8 : 12, SMALL ? 6 : 9);
+var BEADC = new THREE.SphereGeometry(3.1, 8, 6);
 
 function V(a){ return new THREE.Vector3(a[0],a[1],a[2]); }
 function caList(atoms, chain, T){
@@ -933,7 +1222,7 @@ function makeMol(cas, colorFn, opts){
   opts = opts || {};
   var solid = new THREE.MeshPhongMaterial({color:0xffffff, shininess:38, transparent: !!opts.opacity, opacity: opts.opacity || 1, depthWrite: !opts.opacity});
   var ghostM = new THREE.MeshPhongMaterial({color:0xffffff, shininess:20, transparent:true, opacity:0.5, depthWrite:false, depthTest:false, emissive:0x440000});
-  var mesh = new THREE.InstancedMesh(BEAD, solid, cas.length);
+  var mesh = new THREE.InstancedMesh(opts.ctx ? BEADC : BEAD, solid, cas.length);
   var dmy = new THREE.Object3D(), col = new THREE.Color(), base = [];
   cas.forEach(function(a,i){ dmy.position.copy(a.p); dmy.updateMatrix(); mesh.setMatrixAt(i, dmy.matrix); base.push(colorFn(a)); col.set(base[i]); mesh.setColorAt(i, col); });
   mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
@@ -960,20 +1249,35 @@ function tube(points, r, material){
 }
 function blob(r, sy, material){ var m = new THREE.Mesh(new THREE.SphereGeometry(r, SMALL ? 16 : 24, SMALL ? 12 : 16), material); m.scale.set(1, sy, 1); return m; }
 
-/* Ancoraggio schematico di un recettore: linker, elica transmembrana, coda, chinasi */
-function anchor(mol, cterm, color, tailLen, jakSide){
-  var c = cterm, top = 2, bot = -42;
-  var link = tube([c.clone(), new THREE.Vector3(c.x, (c.y+top)/2, c.z), new THREE.Vector3(c.x, top+2, c.z)], 1.7, mat(color));
-  var tm = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, top-bot, 16), mat(color, {sh:60})); tm.position.set(c.x, (top+bot)/2, c.z);
-  var pts = [new THREE.Vector3(c.x, bot, c.z)];
-  var steps = Math.max(2, Math.round(tailLen/35));
-  for(var i=1;i<=steps;i++){ pts.push(new THREE.Vector3(c.x + (i%2 ? 6 : -5), bot - i*(tailLen/steps), c.z + (i%2 ? 4 : -3))); }
-  var mTail = mat(color, {sh:20});
-  var tail = tube(pts, 2.3, mTail);
-  var jak = blob(14, 1.35, mat(COL.jakOff, {sh:50}));
-  jak.position.set(c.x + jakSide*14, bot - 22, c.z);
-  [link, tm, tail, jak].forEach(function(o){ mol.group.add(o); mol.extra.push(o); });
-  return {tail:tail, tailMat:mTail, color:color, jak:jak};
+/* parte di contesto: catena di C-alfa aggiunta al gruppo di una molecola */
+function addChain(mol, pts, colorFn){
+  var m = makeMol(pts.map(function(v, i){ return {num:i, p:v}; }), colorFn, {ctx:true});
+  scene.remove(m.group); mol.group.add(m.mesh); mol.extra.push(m.mesh); return m;
+}
+/* Ancoraggio di un recettore.
+   - elica transmembrana: alfa-elica ideale (1,5 A e 100 gradi per residuo) con il numero di residui di UniProt
+   - chinasi e tratto Box1-Box2: geometria del dimero attivo 7T6F
+   - linker e coda: schematici, sono tratti disordinati o non risolti */
+var MEM = {top:0, bot:-38};
+function anchor(mol, cterm, color, nTM, jak, pep, seg, o, tailLen){
+  var c = cterm, mid = (MEM.top+MEM.bot)/2, i, hel = [];
+  for(i=0;i<nTM;i++){ var an = i*100*Math.PI/180; hel.push(new THREE.Vector3(c.x + 2.3*Math.cos(an), mid + 1.5*((nTM-1)/2 - i), c.z + 2.3*Math.sin(an))); }
+  var tmTop = hel[0], tmBot = hel[nTM-1];
+  var link = tube([c.clone(), new THREE.Vector3(c.x, (c.y+tmTop.y)/2, c.z), tmTop.clone()], 1.5, mat(color));
+  mol.group.add(link); mol.extra.push(link);
+  addChain(mol, hel, function(){ return color; });
+  /* riferimento 7T6F: y verso la membrana; ruotato di 90 gradi perche' le due chinasi si vedano affiancate */
+  var put = function(q){ return new THREE.Vector3(o.x + q[2], o.y + q[1], o.z - q[0]); };
+  var J = addChain(mol, unpack(jak.ca).map(put), function(a){ return COL.jakOff[a.num < jak.seg[0] ? 0 : (a.num < jak.seg[0]+jak.seg[1] ? 1 : 2)]; });
+  J.seg = jak.seg;
+  var mTail = mat(color, {sh:20}), pp = unpack(pep).map(put), path = [tmBot.clone()];
+  for(i=0;i<pp.length;i+=4) path.push(pp[i]);
+  path.push(pp[pp.length-1]);
+  var box = tube(path, 2.1, mTail); mol.group.add(box); mol.extra.push(box);
+  var e = pp[pp.length-1], pts = [e.clone()], steps = Math.max(2, Math.round(tailLen/26)), tail = null;
+  for(i=1;i<=steps;i++) pts.push(new THREE.Vector3(e.x + (i%2 ? 7 : -6), e.y - i*tailLen/steps, e.z*(1 - i/steps) + (i%2 ? 5 : -4)));
+  tail = tube(pts, 2.1, mTail); mol.group.add(tail); mol.extra.push(tail);
+  return {tail:tail, tailMat:mTail, color:color, jak:J};
 }
 
 function buildScene(){
@@ -981,6 +1285,10 @@ function buildScene(){
   var D = { fabH: caList(P6,'A'), fabL: caList(P6,'B'), r4a: caList(P6,'C'),
             il4: caList(PL,'A',TF['3BPL']), gc: caList(PL,'C',TF['3BPL']),
             il13: caList(PO,'A',TF['3BPO']), r13: caList(PO,'C',TF['3BPO']) };
+  /* IgG4 intera: Fc e secondo braccio con la geometria di 5DK3, gia' nel sistema di riferimento di 6WGL */
+  CTX.ig.fc.forEach(function(ch, i){ D['fc'+i] = unpack(ch).map(function(q, k){ return {num:k, p:V(q)}; }); });
+  var arm2 = function(L){ return L.map(function(a){ return {num:a.num, res:a.res, p:V(ap(CTX.ig.fab2, [a.p.x,a.p.y,a.p.z]))}; }); };
+  D.arm2H = arm2(D.fabH); D.arm2L = arm2(D.fabL);
   /* orientamento rispetto alla membrana: direzione citochina -> C-terminali dei recettori */
   var mid = function(a,b){ return a.clone().add(b).multiplyScalar(0.5); };
   var nI = mid(lastP(D.r4a), lastP(D.gc)).sub(centroid(D.il4)).normalize();
@@ -1004,55 +1312,54 @@ function buildScene(){
   M.il13 = makeMol(D.il13, function(){ return COL.il13; });
   M.r13 = makeMol(D.r13, function(){ return COL.r13; });
 
-  /* Dupilumab: Fab reale + secondo Fab ed Fc schematici */
+  /* Dupilumab: Fab dal cristallo 6WGL, secondo braccio ed Fc dalla geometria di 5DK3 */
   var fabCas = D.fabH.map(function(a){ a.ch='A'; return a; }).concat(D.fabL.map(function(a){ a.ch='B'; return a; }));
   M.dup = makeMol(fabCas, function(a){ return a.ch === 'A' ? COL.fabH : COL.fabL; });
   M.dup.paraFn = function(a){ return (a.ch==='A' && pA.indexOf(a.num)>=0) || (a.ch==='B' && pB.indexOf(a.num)>=0) ? COL.gold : null; };
-  var fc = centroid(fabCas), hinge = lastP(D.fabH);
-  var down = fc.clone().sub(hinge).normalize();
-  /* vista laterale sul Fab: la Y dell'anticorpo giace nel piano dello schermo */
-  var dView = new THREE.Vector3(down.z, 0, -down.x);
-  if(dView.length() < 0.1) dView.set(0, 0, 1);
+  var ctxMesh = function(L, col){ var m = makeMol(L, function(){ return col; }, {ctx:true}); scene.remove(m.group); M.dup.group.add(m.mesh); M.dup.extra.push(m.mesh); };
+  ctxMesh(D.arm2H, '#2b5aa8'); ctxMesh(D.arm2L, '#5b8fb5'); ctxMesh(D.fc0, '#2b5aa8'); ctxMesh(D.fc1, '#3f6db5');
+  /* vista laterale: la camera guarda dall'alto e di lato, cosi' i due bracci e il tronco della Y si vedono separati */
+  var c1 = centroid(fabCas), c2 = centroid(D.arm2H.concat(D.arm2L)), c3 = centroid(D.fc0.concat(D.fc1));
+  var dView = c2.clone().sub(c1).cross(c3.clone().sub(c1)); if(dView.y < 0) dView.negate();
+  dView.y = 0; if(dView.length() < 1) dView.set(0, 0, 1);
   dView.normalize();
-  if(dView.clone().negate().cross(new THREE.Vector3(0,1,0)).x < 0) dView.negate();
-  var axis = dView.clone();
   SCH.right = dView.clone().negate().cross(new THREE.Vector3(0,1,0)).normalize();
-  var c1 = down.clone().applyAxisAngle(axis, 2*Math.PI/3), c2 = down.clone().applyAxisAngle(axis, -2*Math.PI/3);
-  var fDir = c1.y > c2.y ? c1 : c2, angB = c1.y > c2.y ? -2*Math.PI/3 : 2*Math.PI/3;
-  var fab2 = fabCas.map(function(a){ return {num:a.num, res:a.res, ch:a.ch, p:a.p.clone().sub(hinge).applyAxisAngle(axis, angB).add(hinge)}; });
-  var m2 = makeMol(fab2, function(a){ return a.ch === 'A' ? COL.fabH : COL.fabL; }, {opacity:0.38});
-  scene.remove(m2.group); M.dup.group.add(m2.mesh); M.dup.extra.push(m2.mesh); m2.mesh.userData.trans = true; m2.mesh.userData.op = 0.38;
-  var fcMat = mat('#2a4a80', {op:0.45}), sideV = axis.clone().cross(fDir).normalize().multiplyScalar(11);
-  [24, 58].forEach(function(dd){ [-1,1].forEach(function(sg){
-    var e = blob(13, 1.25, fcMat.clone()); e.userData.trans = true; e.userData.op = 0.45;
-    e.position.copy(hinge).add(fDir.clone().multiplyScalar(dd)).add(sideV.clone().multiplyScalar(sg));
-    e.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), fDir);
-    M.dup.group.add(e); M.dup.extra.push(e);
-  }); });
-  [-1,1].forEach(function(sg){ var tb = tube([hinge.clone(), hinge.clone().add(fDir.clone().multiplyScalar(8)).add(sideV.clone().multiplyScalar(sg*0.6)), hinge.clone().add(fDir.clone().multiplyScalar(14)).add(sideV.clone().multiplyScalar(sg))], 1.6, mat('#2a4a80', {op:0.6})); tb.userData.trans = true; tb.userData.op = 0.6; M.dup.group.add(tb); M.dup.extra.push(tb); });
-  SCH.fcTop = hinge.clone().add(fDir.clone().multiplyScalar(76));
+  SCH.fcTop = centroid(D.fc0.concat(D.fc1));
 
   /* membrana e nucleo */
   var memTop = new THREE.Mesh(new THREE.BoxGeometry(600, 3, 380), mat(COL.mem, {op:0.5}));
-  memTop.position.set(40, 0.5, 0); scene.add(memTop);
-  var memBot = memTop.clone(); memBot.position.y = -42.5; scene.add(memBot);
-  var core = new THREE.Mesh(new THREE.BoxGeometry(600, 40, 380), mat('#334155', {op:0.16})); core.position.set(40, -21, 0); scene.add(core);
-  var nuc = new THREE.Mesh(new THREE.SphereGeometry(460, SMALL ? 32 : 48, SMALL ? 16 : 24), mat('#5b3f8c', {op:0.18})); nuc.position.set(40, -735, 0); scene.add(nuc);
+  memTop.position.set(40, MEM.top, 0); scene.add(memTop);
+  var memBot = memTop.clone(); memBot.position.y = MEM.bot; scene.add(memBot);
+  var core = new THREE.Mesh(new THREE.BoxGeometry(600, 35, 380), mat('#334155', {op:0.16})); core.position.set(40, -19, 0); scene.add(core);
+  var nuc = new THREE.Mesh(new THREE.SphereGeometry(460, SMALL ? 32 : 48, SMALL ? 16 : 24), mat('#5b3f8c', {op:0.18})); nuc.position.set(-20, -835, 0); scene.add(nuc);
 
-  /* ancoraggi schematici */
-  SCH.r4a = anchor(M.r4a, lastP(D.r4a), COL.d2, 150, -1);
-  SCH.gc = anchor(M.gc, lastP(D.gc), COL.gc, 70, 1);
-  SCH.r13 = anchor(M.r13, lastP(D.r13), COL.r13, 60, 1);
+  /* ancoraggi: il centro del dimero JAK sta sotto il punto medio tra IL-4Rα e γc */
+  var cA = lastP(D.r4a), cG = lastP(D.gc), jo = new THREE.Vector3((cA.x+cG.x)/2, MEM.bot - 13, (cA.z+cG.z)/2), K = CTX.jak;
+  SCH.r4a = anchor(M.r4a, cA, COL.d2, 24, K.jak1, K.pepA, null, jo, 200);
+  SCH.gc = anchor(M.gc, cG, COL.gc, 21, K.jak3, K.pepB, null, jo, 34);
+  SCH.r13 = anchor(M.r13, lastP(D.r13), COL.r13, 24, K.tyk2, K.pepB, null, jo, 30);
+  /* tirosine di IL-4Rα nella posizione proporzionale alla sequenza: la coda libera va da circa 296 a 825 */
   var cv = SCH.r4a.tail.userData.curve;
-  SCH.tyr = [0.30, 0.52, 0.66, 0.80].map(function(tt){
-    var s = new THREE.Mesh(new THREE.SphereGeometry(3.9, 14, 10), mat(COL.tyrOff, {sh:80}));
-    s.position.copy(cv.getPoint(tt)); s.position.x += 4.5; M.r4a.group.add(s); return s;
+  SCH.tyr = [497, 575, 603, 631].map(function(n){
+    var s = new THREE.Mesh(new THREE.SphereGeometry(4.2, 14, 10), mat(COL.tyrOff, {sh:80}));
+    s.position.copy(cv.getPointAt((n-296)/(825-296))); M.r4a.group.add(s); return s;
   });
-  SCH.stat = [0,1].map(function(){ var b = blob(11, 1.45, mat(COL.stat, {sh:60})); scene.add(b); return b; });
-  var y575 = SCH.tyr[1].position, y603 = SCH.tyr[2].position;
-  SCH.statStart = [new THREE.Vector3(-110,-150,60), new THREE.Vector3(120,-175,-50)];
-  SCH.statDock = [y575.clone().add(new THREE.Vector3(-16,0,8)), y603.clone().add(new THREE.Vector3(18,0,-8))];
-  SCH.statDimer = [new THREE.Vector3(-9,-240,0), new THREE.Vector3(9,-240,0)];
+  /* STAT6: due molecole del dimero 4Y5W; nella posizione finale ricompongono il dimero sul DNA */
+  SCH.stat = ['a','b'].map(function(k, i){
+    var L = unpack(CTX.stat[k]), m = makeMol(L.map(function(q, j){ return {num:j, p:V(q)}; }), function(){ return i ? '#cbd5e1' : '#f1f5f9'; }, {ctx:true});
+    var y = new THREE.Mesh(new THREE.SphereGeometry(4.2, 14, 10), mat(COL.tyrOff, {sh:80})); y.position.copy(V(L[CTX.stat.py[i]])); m.group.add(y);
+    m.group.userData = {tyr:y, pocket:V(L[CTX.stat.pocket[i]]), mats:[m.solid, y.material]};
+    return m.group;
+  });
+  SCH.dimerPos = new THREE.Vector3(-20, -418, 0);
+  SCH.dna = new THREE.Group(); SCH.dna.position.copy(SCH.dimerPos); scene.add(SCH.dna);
+  var st = CTX.stat.dna.map(unpack);
+  st.forEach(function(c){ SCH.dna.add(tube(c.map(V), 2.2, mat(COL.dna, {sh:60}))); });
+  st[0].forEach(function(q, i){ var z = st[1][st[1].length-1-i]; if(z) SCH.dna.add(tube([V(q), V(z)], 0.8, mat('#a78bfa'))); });
+  var y575 = SCH.tyr[1].position, y603 = SCH.tyr[2].position, pk = SCH.stat.map(function(b){ return b.userData.pocket; });
+  SCH.statStart = [new THREE.Vector3(-230,-300,40), new THREE.Vector3(150,-330,-30)];
+  SCH.statDock = [y575.clone().sub(pk[0]).add(new THREE.Vector3(-25,0,6)), y603.clone().sub(pk[1]).add(new THREE.Vector3(25,-6,-6))];
+  SCH.statDimer = [SCH.dimerPos, SCH.dimerPos];
 
   /* posizioni prima del legame */
   /* due serie di posizioni: vista frontale (fasi 2-3) e vista laterale (fasi 1, 4, 5) */
@@ -1061,35 +1368,38 @@ function buildScene(){
   OFF.side = {il4: Rv.clone().multiplyScalar(-150).add(new THREE.Vector3(0, 110, 0)), gc: Rv.clone().multiplyScalar(105), r13: Rv.clone().multiplyScalar(200)};
   OFF.il4 = OFF.side.il4; OFF.gc = OFF.side.gc; OFF.r13 = OFF.side.r13;
   OFF.il13drop = new THREE.Vector3(30, 125, -10);
-  OFF.dup = new THREE.Vector3(0, 210, 0);
+  OFF.dup = new THREE.Vector3(0, 165, 0);
   OFF.zero = new THREE.Vector3();
 
   /* etichette */
   var D1c = centroid(D.r4a.filter(function(a){return a.num<98;})), D2c = centroid(D.r4a.filter(function(a){return a.num>=98;}));
   var at = function(mol, x, y, z){ return function(){ return mol.center.clone().add(mol.group.position).add(new THREE.Vector3(x,y,z)); }; };
-  addLabel(null, 'IL-4Rα · D1', function(){ return D1c.clone().add(new THREE.Vector3(-52,4,0)); }, [1,2,3,4,5]);
-  addLabel(null, 'D2', function(){ return D2c.clone().add(new THREE.Vector3(-36,-4,0)); }, [1], 'small');
+  addLabel(null, 'IL-4Rα · D1', function(){ return D1c.clone().add((state.phase === 2 || state.phase === 3 ? new THREE.Vector3(1,0,0) : SCH.right).clone().multiplyScalar(-52)); }, [1,2,3,4,5]);
+  addLabel(null, 'D2', function(){ return D2c.clone().add(SCH.right.clone().multiplyScalar(-36)); }, [1], 'small');
   addLabel(null, 'IL-4', at(M.il4, 0, 26, 0), [1,2,5]);
   addLabel(null, 'γc', at(M.gc, 10, 30, 0), [1,2]);
   addLabel(null, 'IL-13Rα1', at(M.r13, 26, 40, 0), [1,3,5]);
   addLabel(null, 'IL-13', at(M.il13, 0, 24, 0), [1,3,5]);
-  addLabel(null, 'Dupilumab (Fab, 6WGL)', at(M.dup, -70, 34, 0), [1,4,5]);
+  addLabel(null, 'Dupilumab (Fab, 6WGL)', function(){ return M.dup.center.clone().add(M.dup.group.position).add(SCH.right.clone().multiplyScalar(-62)); }, [1,4,5]);
   addLabel('lSch', null, function(){ return SCH.fcTop.clone().add(M.dup.group.position); }, [4,5], 'small');
   addLabel('lMem', null, function(){ return new THREE.Vector3(-140,-20,100); }, [1,2,3,4,5], 'small');
-  addLabel(null, 'JAK1', function(){ return SCH.r4a.jak.position.clone().add(M.r4a.group.position).add(new THREE.Vector3(-30,-6,0)); }, [1,2,3,5], 'small');
-  addLabel(null, 'JAK3', function(){ return SCH.gc.jak.position.clone().add(M.gc.group.position).add(new THREE.Vector3(30,-10,0)); }, [1,2], 'small');
-  addLabel(null, 'TYK2', function(){ return SCH.r13.jak.position.clone().add(M.r13.group.position).add(new THREE.Vector3(30,-10,0)); }, [1,3], 'small');
-  addLabel(null, 'Y575 · Y603 · Y631', function(){ return SCH.tyr[2].position.clone().add(new THREE.Vector3(-58,0,0)); }, [1,2,3,5], 'small');
-  addLabel(null, 'STAT6', function(){ return SCH.stat[0].position.clone().add(new THREE.Vector3(-28,-6,0)); }, [1,2,3], 'small');
-  addLabel('lNuc', null, function(){ return new THREE.Vector3(40,-288,90); }, [2,3], 'small');
+  addLabel(null, 'JAK1', function(){ return SCH.r4a.jak.center.clone().add((state.phase === 2 || state.phase === 3 ? new THREE.Vector3(-50,22,0) : SCH.right.clone().multiplyScalar(-46))); }, [1,2,3,5], 'small');
+  addLabel(null, 'JAK3', function(){ return SCH.gc.jak.center.clone().add(M.gc.group.position).add(new THREE.Vector3(50,22,0)); }, [1,2], 'small');
+  addLabel(null, 'TYK2', function(){ return SCH.r13.jak.center.clone().add(M.r13.group.position).add(new THREE.Vector3(50,22,0)); }, [1,3], 'small');
+  addLabel(null, 'Y575 · Y603 · Y631', function(){ return SCH.tyr[2].position.clone().add(new THREE.Vector3(50,0,0)); }, [2,3], 'small');
+  addLabel(null, 'STAT6', function(){ return SCH.stat[0].position.clone().add(new THREE.Vector3(-62,0,0)); }, [2,3], 'small');
+  addLabel('lNuc', null, function(){ return new THREE.Vector3(150,-425,90); }, [2,3], 'small');
+  addLabel('lDna', null, function(){ return SCH.dimerPos.clone().add(new THREE.Vector3(0,-52,0)); }, [2,3], 'small');
+  addLabel(null, 'Y497', function(){ return SCH.tyr[0].position.clone().add(new THREE.Vector3(30,0,0)); }, [2,3], 'small');
 
   var sideView = function(tg, dst, up){ return {off: dView.clone().multiplyScalar(dst).add(new THREE.Vector3(0, up, 0)), tgt: tg}; };
   SCH.views = {
-    1: sideView(new THREE.Vector3(40, 50, 0), 900, 60),
-    2: {off:new THREE.Vector3(20, 40, 770), tgt:new THREE.Vector3(40,-30,0)},
-    3: {off:new THREE.Vector3(20, 40, 790), tgt:new THREE.Vector3(70,-30,0)},
-    4: sideView(new THREE.Vector3(10, 80, 0), 720, 40),
-    5: sideView(new THREE.Vector3(30, 50, 0), 820, 50)
+    1: sideView(SCH.right.clone().multiplyScalar(55).add(new THREE.Vector3(0, 75, 0)), 1040, 130),
+    2: {off:new THREE.Vector3(20, 40, 800), tgt:new THREE.Vector3(40,-30,0)},
+    3: {off:new THREE.Vector3(20, 40, 820), tgt:new THREE.Vector3(70,-30,0)},
+    4: sideView(new THREE.Vector3(0, 95, 0), 640, 330),
+    5: sideView(new THREE.Vector3(0, 80, 0), 800, 240),
+    inner: {off:new THREE.Vector3(0, 20, 860), tgt:new THREE.Vector3(-10,-225,0)}
   };
 }
 
@@ -1100,14 +1410,22 @@ function addLabel(key, text, fn, phases, cls){
   $('#labels').appendChild(el); LBL.push({el:el, fn:fn, phases:phases, key:key});
 }
 var tmpV = new THREE.Vector3();
+/* le etichette che si coprirebbero vengono scostate in verticale, la prima dell'elenco resta ferma */
 function updateLabels(){
-  var w = wrap.clientWidth, h = wrap.clientHeight;
+  var w = wrap.clientWidth, h = wrap.clientHeight, placed = [];
   LBL.forEach(function(L){
-    if(L.phases.indexOf(state.phase) < 0){ L.el.style.opacity = 0; return; }
-    tmpV.copy(L.fn()).project(camera);
-    if(tmpV.z > 1 || Math.abs(tmpV.x) > 1.05 || Math.abs(tmpV.y) > 1.05){ L.el.style.opacity = 0; return; }
+    var hide = state.phase && L.phases.indexOf(state.phase) < 0;
+    if(!hide){ tmpV.copy(L.fn()).project(camera); hide = tmpV.z > 1; }
+    var x = (tmpV.x*0.5+0.5)*w, y = (-tmpV.y*0.5+0.5)*h;
+    if(hide || x < 0 || x > w - PAD.r || y < 0 || y > h - PAD.b){ L.el.style.opacity = 0; L.dy = 0; return; }
+    if(L.txt !== L.el.textContent || L.vw !== window.innerWidth){ L.txt = L.el.textContent; L.vw = window.innerWidth; L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
+    var hits = function(yy){ return placed.filter(function(q){ return Math.abs(q.x-x) < (q.w+L.w)/2 + 3 && Math.abs(q.y-yy) < (q.h+L.h)/2 + 2; }); };
+    var go = function(dir){ var yy = y, c, n = 0; while((c = hits(yy)).length && n++ < 8) yy = c[0].y + dir*((c[0].h+L.h)/2 + 3); return yy; };
+    var up = go(-1), dn = go(1), ty = (y - up <= dn - y) ? up : dn;
+    placed.push({x:x, y:ty, w:L.w, h:L.h});
+    L.dy = (L.dy || 0) + ((ty - y) - (L.dy || 0))*0.25;
     L.el.style.opacity = 1;
-    L.el.style.transform = 'translate(' + ((tmpV.x*0.5+0.5)*w).toFixed(1) + 'px,' + ((-tmpV.y*0.5+0.5)*h).toFixed(1) + 'px) translate(-50%,-50%)';
+    L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y + L.dy).toFixed(1) + 'px) translate(-50%,-50%)';
   });
 }
 
@@ -1128,10 +1446,14 @@ function say(key, color, vars){
 }
 function setBadge(){ $('#badge').textContent = t('phase', {p:state.phase}) + ' · ' + t('names')[state.phase]; }
 
-function setJak(s, on, pulse){ s.jak.material.color.set(on ? COL.jakOn : COL.jakOff); s.jak.material.emissive.set(on ? 0x6a2a00 : 0x000000); s.jak.material.emissiveIntensity = on ? (0.6 + 0.4*(pulse||0)) : 1; }
+function setJak(s, on, pulse){
+  var J = s.jak;
+  if(J.on !== on){ J.on = on; var C = on ? COL.jakOn : COL.jakOff; paint(J, function(a){ return C[a.num < J.seg[0] ? 0 : (a.num < J.seg[0]+J.seg[1] ? 1 : 2)]; }); }
+  J.solid.emissive.set(on ? 0x4a1c00 : 0x000000); J.solid.emissiveIntensity = on ? (0.35 + 0.5*(pulse||0)) : 1;
+}
 function setTyr(on){ SCH.tyr.forEach(function(s, i){ var act = on && i > 0; s.material.color.set(act ? COL.tyrOn : COL.tyrOff); s.material.emissive.set(act ? 0x550000 : 0x000000); }); }
 function setTails(active){ [SCH.r4a, SCH.gc, SCH.r13].forEach(function(s){ s.tailMat.color.set(active ? s.color : COL.tailOff); }); }
-function setStat(phos){ SCH.stat.forEach(function(b){ b.material.color.set(phos ? '#ffffff' : COL.stat); b.material.emissive.set(phos ? 0x7a1010 : 0x000000); }); }
+function setStat(phos){ SCH.stat.forEach(function(b){ var y = b.userData.tyr.material; y.color.set(phos ? COL.tyrOn : COL.tyrOff); y.emissive.set(phos ? 0x550000 : 0x000000); }); }
 
 function baseline(){
   ['r4a','il4','gc','il13','r13','dup'].forEach(function(k){ ghost(M[k], false); M[k].group.visible = true; });
@@ -1140,13 +1462,15 @@ function baseline(){
   M.il13.group.position.copy(OFF.r13).add(OFF.il13drop); M.dup.group.position.copy(OFF.dup);
   [SCH.r4a, SCH.gc, SCH.r13].forEach(function(s){ setJak(s, false); });
   setTyr(false); setTails(true); setStat(false);
-  SCH.stat.forEach(function(b, i){ b.visible = true; b.position.copy(SCH.statStart[i]); b.material.transparent = false; b.material.opacity = 1; });
+  SCH.stat.forEach(function(b, i){ b.visible = false; b.position.copy(SCH.statStart[i]); }); SCH.dna.visible = false;
 }
 
 function goPhase(p, keepCam){
   var set = (p === 2 || p === 3) ? OFF.front : OFF.side;
   OFF.il4 = set.il4; OFF.gc = set.gc; OFF.r13 = set.r13;
   state.phase = p; state.t = 0; baseline(); M.r4a.epiOn = false; lastMsg = null;
+  state.moved = false; state.inner = false;
+  if(p === 2 || p === 3){ SCH.stat.forEach(function(b){ b.visible = true; }); SCH.dna.visible = true; }
   if(p >= 4) M.gc.group.visible = false;
   if(p === 2){ M.dup.group.visible = false; M.il13.group.visible = false; }
   if(p === 3){ M.dup.group.visible = false; M.il4.group.visible = false; M.il13.group.position.copy(OFF.r13).add(OFF.il13drop); }
@@ -1162,7 +1486,7 @@ function goPhase(p, keepCam){
 
 /* distanza della camera adattata a schermi stretti (telefono in verticale) */
 function camPos(v){
-  var a = camera.aspect || 1.4, k = a < 1.3 ? Math.min(1.75, 1.3 / a) : 1;
+  var a = PAD.aspect || 1.4, k = a < 1.3 ? Math.min(1.75, 1.3 / a) : 1;
   return v.tgt.clone().add(v.off.clone().multiplyScalar(k));
 }
 function flyTo(v){ state.cam = {fromP:camera.position.clone(), fromT:controls.target.clone(), toP:camPos(v), toT:v.tgt.clone(), t:0}; }
@@ -1172,10 +1496,10 @@ function statSequence(tm, t0){
   SCH.stat.forEach(function(b, i){
     if(tm < t0+3.2) lerpPos(b, SCH.statStart[i], SCH.statDock[i], f1);
     else lerpPos(b, SCH.statDock[i], SCH.statDimer[i], f3);
-    var fade = clamp((tm - (t0+5.6)) / 1.2);
-    b.material.transparent = fade > 0; b.material.opacity = 1 - 0.75*fade;
   });
   if(tm > t0+2.2) setStat(true);
+  /* la camera scende dentro la cellula, a meno che l'utente non stia gia' muovendo la scena */
+  if(!state.inner && tm > t0-1.6){ state.inner = true; if(!state.moved) flyTo(SCH.views.inner); }
 }
 
 function update(dt){
@@ -1257,10 +1581,53 @@ function loop(){
   var hint = $('#dragHint'), hinted = false;
   function hideHint(){ hint.classList.add('off'); hinted = true; }
   renderer.domElement.addEventListener('pointerdown', hideHint);
+  controls.addEventListener('start', function(){ state.moved = true; state.cam = null; });
   window.showDragHint = function(){ if(hinted) return; hint.classList.remove('off'); setTimeout(hideHint, 6000); };
   /* legenda aperta su schermi grandi */
   if(window.innerWidth > 1023) $('#legend').open = true;
 })();
+
+/* =====================================================================
+   Parole spiegate: la prima volta che un termine compare diventa cliccabile
+   ===================================================================== */
+var tipBox = null, tipOpen = null;
+function closeTip(){ if(!tipOpen) return; tipOpen.setAttribute('aria-expanded','false'); tipOpen = null; if(tipBox) tipBox.classList.remove('on'); }
+function openTip(el){
+  if(tipOpen === el){ closeTip(); return; }
+  closeTip();
+  if(!tipBox){ tipBox = document.createElement('div'); tipBox.id = 'tipBox'; tipBox.setAttribute('role','tooltip'); document.body.appendChild(tipBox); }
+  tipBox.innerHTML = '<b></b>'; tipBox.firstChild.textContent = el.textContent;
+  tipBox.appendChild(document.createTextNode(el.getAttribute('data-tip')));
+  tipBox.classList.add('on'); el.setAttribute('aria-expanded','true'); tipOpen = el;
+  var r = el.getBoundingClientRect(), w = tipBox.offsetWidth, h = tipBox.offsetHeight;
+  tipBox.style.left = Math.min(Math.max(10, r.left + r.width/2 - w/2), window.innerWidth - w - 10) + 'px';
+  tipBox.style.top = (r.bottom + 10 + h < window.innerHeight ? r.bottom + 10 : Math.max(10, r.top - h - 10)) + 'px';
+}
+document.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.tip') : null; if(b) openTip(b); else if(!e.target.closest || !e.target.closest('#tipBox')) closeTip(); });
+window.addEventListener('scroll', closeTip, true);
+window.addEventListener('resize', closeTip);
+function tipify(){
+  var dict = t('tips'), done = {}, esc = function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var words = [];
+  dict.forEach(function(d, i){ d[0].split('|').forEach(function(w){ words.push({w:w, i:i}); }); });
+  words.sort(function(a, b){ return b.w.length - a.w.length; });
+  $$('#panel .ph, .basi .card, #dati .explain, section.blk > .wrap > .sub').forEach(function(root){
+    words.forEach(function(q){
+      if(done[q.i]) return;
+      var re = new RegExp('(^|[^\\wàèéìòùÀÈÉÌÒÙ-])(' + esc(q.w) + ')(?![\\wàèéìòù-])'),
+          walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+      while((n = walk.nextNode())){
+        if(n.parentElement.closest('a, sup, .mono, .tip, h2, h3, .tag')) continue;
+        var m = re.exec(n.nodeValue); if(!m) continue;
+        var at = m.index + m[1].length, rest = n.splitText(at), b = document.createElement('button');
+        rest.nodeValue = rest.nodeValue.slice(q.w.length);
+        b.type = 'button'; b.className = 'tip'; b.textContent = m[2];
+        b.setAttribute('data-tip', ' ' + dict[q.i][1]); b.setAttribute('aria-expanded','false');
+        n.parentNode.insertBefore(b, rest); done[q.i] = 1; break;
+      }
+    });
+  });
+}
 
 /* guida rapida */
 function openGuide(){ $('#guide').classList.add('on'); setTimeout(function(){ $('#gClose').focus(); }, 50); }
@@ -1337,7 +1704,7 @@ function start(){
   Promise.all(IDS.map(function(id){ return getPDB(id).then(function(txt){ RAW[id] = txt; done++; var el = $('#loadTxt'); if(el) el.textContent = t('load2', {n:done, t:IDS.length}); }); }))
   .then(function(){ var el = $('#loadTxt'); if(el) el.textContent = t('load3'); return new Promise(function(r){ setTimeout(r, 30); }); })
   .then(function(){
-    analyse(); fillText(); buildScene();
+    analyse(); fillText(); tipify(); buildScene();
     state.ready = true;
     camera.position.copy(camPos(SCH.views[1])).add(new THREE.Vector3(0, 120, 300)); controls.target.copy(SCH.views[1].tgt);
     goPhase(1);
