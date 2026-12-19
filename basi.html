@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le basi: capire il modello del Dupilumab</title>
+<meta name="description" content="Le basi di biologia per capire come agisce il dupilumab: cellule, proteine, recettori, anticorpi e come si vedono le molecole. Senza dare nulla per scontato.">
+<meta name="author" content="Dott. Francesco D'Aniello">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://studiotecnicodaniello.com/dupilumab/basi.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M32 36V56M32 36L15 15M32 36L49 15' stroke='%234cc9f0' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='15' cy='15' r='5.5' fill='%23ffd166'/%3E%3Ccircle cx='49' cy='15' r='5.5' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://studiotecnicodaniello.com/dupilumab/apple-touch-icon.png">
+<meta property="og:site_name" content="Studio Tecnico D'Aniello">
+<meta property="og:title" content="Le basi: capire il modello del Dupilumab">
+<meta property="og:description" content="Cellule, proteine, recettori e anticorpi spiegati da zero, per seguire il modello 3D del dupilumab.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studiotecnicodaniello.com/dupilumab/basi.html">
+<meta property="og:image" content="https://studiotecnicodaniello.com/dupilumab/og-image.jpg">
+<link rel="alternate" hreflang="it" href="https://studiotecnicodaniello.com/dupilumab/basi.html?lang=it">
+<link rel="alternate" hreflang="en" href="https://studiotecnicodaniello.com/dupilumab/basi.html?lang=en">
+<style>
+:root{--bg:#0b1020;--panel:#131c33;--line:#22304f;--text:#e6edf7;--muted:#aab6cb;--accent:#4cc9f0;
+  --g-fill:linear-gradient(140deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 42%,rgba(255,255,255,.10) 100%);
+  --g-edge:rgba(255,255,255,.20);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.14),0 10px 30px rgba(2,6,18,.38)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 620px at 88% 400px,rgba(46,196,182,.20),transparent 70%),radial-gradient(1000px 760px at 4% 1200px,rgba(58,134,255,.22),transparent 70%),radial-gradient(900px 700px at 96% 2000px,rgba(192,132,252,.17),transparent 70%),var(--bg);
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;font-size:16px;min-height:100vh}
+a{color:var(--accent)}
+b,strong{color:#fff}
+button{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{background:radial-gradient(620px 300px at 82% 0,rgba(58,134,255,.30),transparent 72%),radial-gradient(520px 280px at 18% 100%,rgba(46,196,182,.18),transparent 72%),linear-gradient(180deg,#121b33,var(--bg));border-bottom:1px solid var(--line);padding:22px 0 24px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lang{display:flex;border:1px solid var(--g-edge);border-radius:999px;overflow:hidden;flex-shrink:0;padding:3px;gap:2px;background:var(--g-fill);box-shadow:var(--g-shadow)}
+.lang button{background:transparent;color:var(--muted);border:0;padding:5px 12px;font-size:.8rem;cursor:pointer;min-height:32px;border-radius:999px}
+.lang button.on{background:linear-gradient(180deg,#8be0fa,#3fbfe8);color:#06121f;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.top h1{font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:1.2;margin:10px 0 10px}
+.lead{color:var(--muted);max-width:760px}
+.toplinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--text);text-decoration:none;border:1px solid var(--g-edge);border-radius:999px;padding:8px 15px;background:var(--g-fill);box-shadow:var(--g-shadow);cursor:pointer;transition:transform .22s cubic-bezier(.3,1.5,.6,1),border-color .2s}
+.chip:hover{border-color:rgba(255,255,255,.45)}
+.chip:active{transform:scale(.95)}
+main{padding:34px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--g-fill);border:1px solid var(--g-edge);box-shadow:var(--g-shadow);border-radius:20px;padding:18px 20px}
+.card h2{font-size:1.05rem;color:var(--accent);display:flex;align-items:center;gap:9px;margin-bottom:10px;line-height:1.3}
+.card h2 span{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:none}
+.card p{font-size:.94rem;color:#d5ddea;margin-bottom:9px}
+.card p:last-child{margin-bottom:0}
+.hint{color:var(--muted);font-size:.9rem;margin-top:20px;max-width:760px}
+.back{margin:26px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.8rem}
+footer p{margin-bottom:6px}
+.tip{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:2px dotted var(--accent);line-height:inherit}
+.tip:hover,.tip[aria-expanded="true"]{color:#fff;border-bottom-color:#fff}
+#tipBox{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 20px));background:linear-gradient(140deg,rgba(48,68,114,.96),rgba(20,30,56,.97));border:1px solid var(--g-edge);border-radius:14px;padding:11px 14px;font-size:.88rem;line-height:1.45;color:#eaf1fb;box-shadow:0 14px 40px rgba(2,6,18,.55);opacity:0;transform:translateY(-4px);transition:opacity .16s,transform .16s;pointer-events:none}
+#tipBox.on{opacity:1;transform:none;pointer-events:auto}
+#tipBox b{display:block;color:var(--accent);margin-bottom:3px}
+@media (max-width:600px){body{font-size:15px}.grid{grid-template-columns:1fr}.chip{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-transparency:reduce){.card,.chip,#tipBox{background:#17223f}}
+@media (prefers-reduced-motion:reduce){.chip{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <p class="kicker" data-i18n="kicker"></p>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" id="lgIt">IT</button>
+        <button type="button" id="lgEn">EN</button>
+      </div>
+    </div>
+    <h1 data-i18n="baTitle"></h1>
+    <p class="lead" data-i18n="baSub"></p>
+    <div class="toplinks">
+      <a class="chip pagelink" data-page="" data-i18n="toModel"></a>
+      <a class="chip pagelink" data-page="#glossario" data-i18n="toGloss"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="cards"></div>
+    <p class="hint" data-i18n="baHint"></p>
+    <div class="back">
+      <a class="chip pagelink" data-page="" data-i18n="toModel2"></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot1"></p>
+    <p data-i18n="foot2"></p>
+    <p>&copy; <span id="yr"></span> Studio Tecnico D'Aniello &middot; <a href="https://studiotecnicodaniello.com/">studiotecnicodaniello.com</a> &middot; <a href="mailto:info@studiotecnicodaniello.com">info@studiotecnicodaniello.com</a></p>
+  </div>
+</footer>
+
+<script src="basi.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+/* testi propri di questa pagina; le schede e il dizionario stanno in basi.js, condivisi con il modello */
+var PAGE = {
+  it: { kicker: "Divulgazione scientifica &middot; Le basi",
+        toModel: "&#8592; Torna al modello 3D", toModel2: "&#8592; Torna al modello 3D",
+        toGloss: "&#128214; Glossario completo",
+        foot1: "Contenuto a scopo divulgativo e didattico. Non sostituisce il Riassunto delle Caratteristiche del Prodotto n\u00e9 il parere del medico o del farmacista.",
+        foot2: "A cura del Dott. Francesco D'Aniello, laureato in Biotecnologie." },
+  en: { kicker: "Science communication &middot; The basics",
+        toModel: "&#8592; Back to the 3D model", toModel2: "&#8592; Back to the 3D model",
+        toGloss: "&#128214; Full glossary",
+        foot1: "Educational content for popular-science purposes. It does not replace the Summary of Product Characteristics or the advice of a doctor or pharmacist.",
+        foot2: "By Dott. Francesco D'Aniello, degree in Biotechnology." }
+};
+function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+var LANG = (location.search.match(/[?&]lang=(it|en)/) || [])[1] || store('dup_lang') || 'it';
+function t(k){ var o = (window.BASI || {})[LANG] || {}, v = o[k]; if(v === undefined) v = PAGE[LANG][k]; if(v === undefined) v = PAGE.it[k]; return v; }
+function pageBase(){ return location.pathname.indexOf('/dupilumab') === 0 ? '/dupilumab/' : './'; }
+function apply(){
+  document.documentElement.lang = LANG;
+  document.title = LANG === 'en' ? 'The basics: understanding the dupilumab model' : "Le basi: capire il modello del Dupilumab";
+  $$('[data-i18n]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n')); });
+  $('#cards').innerHTML = t('baItems').map(function(c){
+    return '<section class="card"><h2><span aria-hidden="true">' + c[0] + '</span>' + c[1] + '</h2>' + c[2] + '</section>';
+  }).join('');
+  $$('.pagelink').forEach(function(a){
+    var d = a.getAttribute('data-page');
+    a.href = d.charAt(0) === '#' ? pageBase() + (LANG === 'en' ? '?lang=en' : '') + d : pageBase() + d + (LANG === 'en' ? '?lang=en' : '');
+  });
+  $('#lgIt').classList.toggle('on', LANG === 'it'); $('#lgEn').classList.toggle('on', LANG === 'en');
+  $('#yr').textContent = String(new Date().getFullYear());
+  closeTip(); if(tipBox){ tipBox.remove(); tipBox = null; }
+  tipify();
+}
+function setLang(l){ LANG = l; store('dup_lang', l); apply(); try{ var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); }catch(e){} }
+
+/* parole spiegate, come nel modello */
+var tipBox = null, tipOpen = null;
+function closeTip(){ if(!tipOpen) return; tipOpen.setAttribute('aria-expanded','false'); tipOpen = null; if(tipBox) tipBox.classList.remove('on'); }
+function openTip(el){
+  if(tipOpen === el){ closeTip(); return; }
+  closeTip();
+  if(!tipBox){ tipBox = document.createElement('div'); tipBox.id = 'tipBox'; tipBox.setAttribute('role','tooltip'); document.body.appendChild(tipBox); }
+  tipBox.innerHTML = '<b></b>'; tipBox.firstChild.textContent = el.textContent;
+  tipBox.appendChild(document.createTextNode(el.getAttribute('data-tip')));
+  tipBox.classList.add('on'); el.setAttribute('aria-expanded','true'); tipOpen = el;
+  var r = el.getBoundingClientRect(), w = tipBox.offsetWidth, h = tipBox.offsetHeight;
+  tipBox.style.left = Math.min(Math.max(10, r.left + r.width/2 - w/2), window.innerWidth - w - 10) + 'px';
+  tipBox.style.top = (r.bottom + 10 + h < window.innerHeight ? r.bottom + 10 : Math.max(10, r.top - h - 10)) + 'px';
+}
+document.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.tip') : null; if(b) openTip(b); else if(!e.target.closest || !e.target.closest('#tipBox')) closeTip(); });
+window.addEventListener('scroll', closeTip, true);
+window.addEventListener('resize', closeTip);
+function tipify(){
+  var dict = t('tips'), done = {}, esc = function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }, words = [];
+  dict.forEach(function(d, i){ d[0].split('|').forEach(function(w){ words.push({w:w, i:i}); }); });
+  words.sort(function(a, b){ return b.w.length - a.w.length; });
+  $$('#cards .card, .hint').forEach(function(root){
+    words.forEach(function(q){
+      if(done[q.i]) return;
+      var re = new RegExp('(^|[^\\wàèéìòùÀÈÉÌÒÙ-])(' + esc(q.w) + ')(?![\\wàèéìòù-])'),
+          walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+      while((n = walk.nextNode())){
+        if(n.parentElement.closest('a, h2, .tip')) continue;
+        var m = re.exec(n.nodeValue); if(!m) continue;
+        var at = m.index + m[1].length, rest = n.splitText(at), b = document.createElement('button');
+        rest.nodeValue = rest.nodeValue.slice(q.w.length);
+        b.type = 'button'; b.className = 'tip'; b.textContent = m[2];
+        b.setAttribute('data-tip', ' ' + dict[q.i][1]); b.setAttribute('aria-expanded','false');
+        n.parentNode.insertBefore(b, rest); done[q.i] = 1; break;
+      }
+    });
+  });
+}
+$('#lgIt').addEventListener('click', function(){ setLang('it'); });
+$('#lgEn').addEventListener('click', function(){ setLang('en'); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeTip(); });
+apply();
+})();
+</script>
+</body>
+</html>

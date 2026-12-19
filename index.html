@@ -332,7 +332,7 @@ section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
     <p class="byline"><span data-i18n="by"></span> <a href="#autore">Dott. Francesco D'Aniello</a></p>
     <div class="toplinks">
       <button type="button" class="chip" id="guideChip" data-i18n="guideChip"></button>
-      <a class="chip" href="#basi" data-i18n="basiChip"></a>
+      <a class="chip pagelink" data-page="basi.html" data-i18n="basiChip"></a>
       <a class="chip" href="#glossario" data-i18n="glossChip"></a>
       <a class="chip" href="https://www.linkedin.com/in/francesco-d-aniello-010b12154/" target="_blank" rel="noopener" data-i18n="liChip"></a>
     </div>
@@ -383,12 +383,23 @@ section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
   </aside>
 </section>
 
-<section class="blk basi" id="basi">
+
+
+
+<section class="blk" id="atomico">
   <div class="wrap">
-    <h2 data-i18n="baTitle"></h2>
-    <p class="sub" data-i18n="baSub"></p>
-    <div class="grid2" data-i18n="baItems"></div>
-    <p class="sub" style="margin-top:16px;font-size:.88rem" data-i18n="baHint"></p>
+    <h2 data-i18n="atTitle"></h2>
+    <p class="sub" data-i18n="atSub"></p>
+    <div class="molbar">
+      <button type="button" class="btn on" id="mEpi" data-i18n="mEpi"></button>
+      <button type="button" class="btn" id="mIL4" data-i18n="mIL4"></button>
+      <button type="button" class="btn" id="mIL13" data-i18n="mIL13"></button>
+      <button type="button" class="btn" id="mSurf" data-i18n="mSurf"></button>
+      <button type="button" class="btn" id="mSpin" data-i18n="mSpin"></button>
+      <button type="button" class="btn" id="mReset" data-i18n="mReset"></button>
+    </div>
+    <div id="mol"><div id="molMsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa7bd;font-size:.9rem;text-align:center;padding:16px" data-i18n="molWait"></div></div>
+    <p class="sub" style="margin-top:10px;font-size:.84rem" data-i18n="atColors"></p>
   </div>
 </section>
 
@@ -422,23 +433,6 @@ section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
   </div>
 </section>
 
-<section class="blk" id="atomico">
-  <div class="wrap">
-    <h2 data-i18n="atTitle"></h2>
-    <p class="sub" data-i18n="atSub"></p>
-    <div class="molbar">
-      <button type="button" class="btn on" id="mEpi" data-i18n="mEpi"></button>
-      <button type="button" class="btn" id="mIL4" data-i18n="mIL4"></button>
-      <button type="button" class="btn" id="mIL13" data-i18n="mIL13"></button>
-      <button type="button" class="btn" id="mSurf" data-i18n="mSurf"></button>
-      <button type="button" class="btn" id="mSpin" data-i18n="mSpin"></button>
-      <button type="button" class="btn" id="mReset" data-i18n="mReset"></button>
-    </div>
-    <div id="mol"><div id="molMsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa7bd;font-size:.9rem;text-align:center;padding:16px" data-i18n="molWait"></div></div>
-    <p class="sub" style="margin-top:10px;font-size:.84rem" data-i18n="atColors"></p>
-  </div>
-</section>
-
 <section class="blk" id="glossario">
   <div class="wrap">
     <h2 data-i18n="glTitle"></h2>
@@ -455,6 +449,14 @@ section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
       <div class="card" data-i18n="mdReal"></div>
       <div class="card" data-i18n="mdSch"></div>
     </div>
+  </div>
+</section>
+
+<section class="blk basi" id="basi">
+  <div class="wrap">
+    <h2 data-i18n="baTitle"></h2>
+    <p class="sub" data-i18n="baSub"></p>
+    <p style="margin:14px 0 4px"><a class="chip pagelink" data-page="basi.html" data-i18n="baOpen"></a></p>
   </div>
 </section>
 
@@ -529,6 +531,7 @@ section.blk,table.res th,table.res td{border-color:rgba(255,255,255,.10)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.3/build/3Dmol-min.js" defer></script>
+<script src="basi.js"></script>
 <script>
 (function(){
 'use strict';
@@ -646,55 +649,6 @@ it: {
   molWait: "Il visualizzatore si attiva quando arrivi qui.",
   molErr: "Libreria 3Dmol.js non disponibile: controlla la connessione e ricarica la pagina.",
   atColors: "Colori: anticorpo in blu (catena pesante) e azzurro (catena leggera), IL-4Rα verde acqua (D1 chiaro, D2 scuro), punti di contatto in oro, IL-4 corallo, IL-13 rosa, IL-13Rα1 viola. Struttura PDB 6WGL" + S('1') + ", visualizzatore 3Dmol.js" + S('16') + ".",
-  basiChip: "&#127793; Le basi",
-  baTitle: "Le basi, per chi parte da zero",
-  baSub: "Non serve avere studiato biologia. In cinque minuti qui sotto c'è tutto quello che serve per capire il modello.",
-  baItems: [
-    ["&#128161;", "Perché esiste questo farmaco", "<p>In chi soffre di allergie, asma o dermatite atopica il sistema immunitario reagisce a cose innocue, come il polline o la polvere. Parte un tipo di infiammazione che gli studiosi chiamano <b>di tipo 2</b>: la pelle si irrita, le vie respiratorie si chiudono.</p><p>A dare l'ordine sono due messaggeri, <b>IL-4</b> e <b>IL-13</b>. Il farmaco non li spegne uno per uno: impedisce alle cellule di sentirli.</p>"],
-    ["&#129504;", "Come le cellule si parlano", "<p>Il corpo è fatto di cellule. Per darsi ordini si scambiano messaggeri chimici, le <b>citochine</b>, che viaggiano fuori dalle cellule.</p><p>Ogni cellula ha sulla superficie delle antenne, i <b>recettori</b>. Quando l'antenna riconosce il suo messaggero, dentro la cellula parte un segnale che arriva fino al DNA, e la cellula inizia a produrre qualcosa di nuovo. È il passaggio che vedi nelle fasi 2 e 3 del modello.</p>"],
-    ["&#129513;", "Le proteine e la loro forma", "<p>Messaggeri, antenne e farmaco sono tutte <b>proteine</b>: collane di mattoncini chiamati <b>aminoacidi</b>, ripiegate in una forma precisa.</p><p>La forma è tutto. Due proteine si legano solo se le superfici combaciano, come una chiave nella serratura. E dove c'è già una cosa, un'altra non ci può stare: è il cuore di questo modello.</p>"],
-    ["&#128737;", "Che cos'è un anticorpo", "<p>Gli <b>anticorpi</b> sono le proteine che il corpo usa per riconoscere ciò che non gli piace. Hanno la forma di una Y e afferrano il bersaglio con la punta dei due bracci.</p><p>Da decenni si producono anticorpi in laboratorio, tutti uguali tra loro (<b>monoclonali</b>) e diretti a un bersaglio scelto: diventano farmaci. Dupilumab è uno di questi, in commercio dal 2017.</p>"],
-    ["&#128248;", "Come si vedono le molecole", "<p>Una proteina è centomila volte più sottile di un capello: nessun microscopio normale la mostra. Si usano i raggi X su cristalli di proteina (<b>cristallografia</b>) e si ricava la posizione di ogni atomo.</p><p>I risultati finiscono in un archivio pubblico e gratuito, il <b>Protein Data Bank</b>. Da lì arrivano le forme che vedi: non sono disegnate a mano.</p>"],
-    ["&#128270;", "Come leggere il modello", "<p>Ogni pallina è un aminoacido. I colori distinguono le molecole: la legenda è sotto il riquadro 3D.</p><p>Le palline <b style=\'color:#ffd166\'>dorate</b> sono i punti dove farmaco e antenna si toccano. Le molecole <b style=\'color:#ff6b6b\'>rosse</b> della fase 5 mostrano dove dovrebbero stare i messaggeri: finiscono dentro il farmaco, cosa impossibile nella realtà. Ecco perché il segnale non parte.</p>"]
-  ],
-  baHint: "Nel resto della pagina le parole con i puntini sotto si possono toccare: si apre una nuvoletta con la spiegazione. Il glossario in fondo le raccoglie tutte.",
-  tips: [
-    ["recettore|recettori", "Proteina sulla superficie della cellula che funziona da antenna: riconosce un messaggero e trasmette il segnale all'interno."],
-    ["aminoacido|aminoacidi", "I mattoncini di cui sono fatte le proteine. Ogni pallina del modello è un aminoacido."],
-    ["citochina|citochine", "Piccola proteina messaggera del sistema immunitario. IL-4 e IL-13 sono citochine."],
-    ["interleuchina|interleuchine", "Citochina che fa parlare tra loro le cellule del sistema immunitario; il nome diventa la sigla IL."],
-    ["anticorpo monoclonale", "Anticorpo prodotto in laboratorio, tutte copie identiche, progettato per riconoscere un solo bersaglio."],
-    ["anticorpo|anticorpi", "Proteina a forma di Y che riconosce e afferra un bersaglio preciso."],
-    ["IgG4", "Una delle quattro sottoclassi degli anticorpi IgG umani. Attiva poco le difese: utile per un farmaco che deve solo bloccare, non distruggere."],
-    ["Fab", "La punta di un braccio dell'anticorpo, la parte che afferra il bersaglio."],
-    ["Fc", "Il tronco della Y dell'anticorpo: non afferra il bersaglio, ma lo fa durare a lungo nel sangue."],
-    ["CDR", "Le sei piccole anse sulla punta di ogni braccio dell'anticorpo: sono le dita che toccano il bersaglio."],
-    ["epitopo", "Il punto del bersaglio che l'anticorpo riconosce."],
-    ["paratopo", "La parte dell'anticorpo che tocca il bersaglio."],
-    ["domini extracellulari|dominio|domini", "Porzione di proteina ripiegata in modo autonomo, come un modulo. IL-4Rα ne ha due fuori dalla cellula."],
-    ["chinasi", "Enzima che attacca gruppi fosfato ad altre proteine, accendendo o spegnendo il loro segnale."],
-    ["fosforilano|fosforilato|fosforila|fosfato", "Aggiunta di un gruppo fosfato a una proteina: funziona come un interruttore che dice «segnale attivo»."],
-    ["STAT6", "Proteina che, una volta accesa dalle chinasi, porta il messaggio fino al DNA nel nucleo."],
-    ["linfociti", "Globuli bianchi del sangue, tra le cellule che guidano la risposta immunitaria."],
-    ["Th2", "Tipo di linfocita che dirige l'infiammazione allergica, detta appunto «di tipo 2»."],
-    ["IgE", "Gli anticorpi dell'allergia: una volta prodotti, scatenano la reazione al contatto con l'allergene."],
-    ["cristallo|cristalli|cristallografia|cristallografiche", "Tecnica che ricava la posizione degli atomi di una proteina facendo passare raggi X attraverso un suo cristallo."],
-    ["Protein Data Bank", "Archivio pubblico mondiale delle strutture delle proteine, da cui questa pagina scarica i dati."],
-    ["risoluzione", "Il livello di dettaglio di una struttura: più il numero in Å è basso, più l'immagine è nitida."],
-    ["Å", "Ångström: un decimilionesimo di millimetro, all'incirca la dimensione di un atomo."],
-    ["Cα", "L'atomo di carbonio centrale di ogni aminoacido: nel modello ogni pallina ne rappresenta uno."],
-    ["RMSD", "Misura quanto due strutture combaciano dopo essere state sovrapposte: più è basso, meglio è."],
-    ["affinità", "Quanto saldamente due molecole si legano. Più il numero è piccolo (pM, nM), più il legame è forte."],
-    ["pM|pm", "Picomolare: una concentrazione piccolissima. Se bastano poche pM, il legame è fortissimo."],
-    ["sterico", "Riguarda l'ingombro: due atomi non possono stare nello stesso punto dello spazio."],
-    ["competitivo", "Due molecole si contendono lo stesso posto: chi arriva prima esclude l'altra."],
-    ["glicosilazione|zuccheri", "Catene di zuccheri attaccate alle proteine; nel modello non sono mostrate."],
-    ["omologia", "Metodo che ricostruisce una proteina usando come stampo la struttura nota di una sua parente."],
-    ["AlphaFold", "Programma che prevede la forma di una proteina dalla sua sequenza, senza esperimenti."],
-    ["crio-EM", "Microscopia elettronica a bassissima temperatura: un altro modo di vedere le molecole, utile per quelle grandi."],
-    ["placebo", "Trattamento senza principio attivo, usato negli studi come termine di paragone."],
-    ["FeNO", "Ossido nitrico nell'aria espirata: si misura col respiro e indica infiammazione nei bronchi."]
-  ],
   glTitle: "Glossario in parole semplici",
   glSub: "I termini tecnici usati nella pagina, spiegati senza dare nulla per scontato.",
   glItems: [
@@ -833,55 +787,6 @@ en: {
   molWait: "The viewer starts when you scroll here.",
   molErr: "3Dmol.js library not available: check your connection and reload the page.",
   atColors: "Colours: antibody in blue (heavy chain) and light blue (light chain), IL-4Rα teal (D1 light, D2 dark), contact points gold, IL-4 coral, IL-13 pink, IL-13Rα1 purple. Structure PDB 6WGL" + S('1') + ", 3Dmol.js viewer" + S('16') + ".",
-  basiChip: "&#127793; The basics",
-  baTitle: "The basics, if you start from zero",
-  baSub: "No biology needed. The five minutes below are all it takes to follow the model.",
-  baItems: [
-    ["&#128161;", "Why this drug exists", "<p>In people with allergies, asthma or atopic dermatitis the immune system reacts to harmless things, such as pollen or dust. It starts the kind of inflammation researchers call <b>type 2</b>: skin flares, airways tighten.</p><p>The orders come from two messengers, <b>IL-4</b> and <b>IL-13</b>. The drug does not switch them off one by one: it stops cells from hearing them.</p>"],
-    ["&#129504;", "How cells talk to each other", "<p>The body is made of cells. To give each other orders they exchange chemical messengers, the <b>cytokines</b>, which travel outside the cells.</p><p>Every cell carries antennas on its surface, the <b>receptors</b>. When an antenna recognises its messenger, a signal starts inside the cell and reaches the DNA, and the cell begins making something new. That is what you see in steps 2 and 3.</p>"],
-    ["&#129513;", "Proteins and their shape", "<p>Messengers, antennas and the drug are all <b>proteins</b>: necklaces of building blocks called <b>amino acids</b>, folded into a precise shape.</p><p>Shape is everything. Two proteins bind only if their surfaces match, like a key in a lock. And where something already sits, nothing else fits: that is the heart of this model.</p>"],
-    ["&#128737;", "What an antibody is", "<p><b>Antibodies</b> are the proteins the body uses to recognise what it does not like. They are Y-shaped and grab the target with the tips of their two arms.</p><p>For decades antibodies have been made in the lab, all identical to each other (<b>monoclonal</b>) and aimed at a chosen target: they become drugs. Dupilumab is one of them, on the market since 2017.</p>"],
-    ["&#128248;", "How molecules are seen", "<p>A protein is a hundred thousand times thinner than a hair: no ordinary microscope shows it. X-rays are shone through protein crystals (<b>crystallography</b>) and the position of every atom is worked out.</p><p>The results go into a public, free archive, the <b>Protein Data Bank</b>. That is where the shapes you see come from: they are not hand-drawn.</p>"],
-    ["&#128270;", "How to read the model", "<p>Each bead is an amino acid. Colours tell the molecules apart: the key sits under the 3D panel.</p><p>The <b style=\'color:#ffd166\'>golden</b> beads are the points where drug and antenna touch. The <b style=\'color:#ff6b6b\'>red</b> molecules in step 5 show where the messengers should be: they end up inside the drug, which is impossible in reality. That is why the signal never starts.</p>"]
-  ],
-  baHint: "In the rest of the page, words with dots underneath can be tapped: a small bubble explains them. The glossary at the end collects them all.",
-  tips: [
-    ["receptor|receptors", "A protein on the cell surface that works like an antenna: it recognises a messenger and passes the signal inside."],
-    ["amino acid|amino acids", "The building blocks proteins are made of. Every bead in the model is one amino acid."],
-    ["cytokine|cytokines", "A small messenger protein of the immune system. IL-4 and IL-13 are cytokines."],
-    ["interleukin|interleukins", "A cytokine that lets immune cells talk to each other; the name becomes the prefix IL."],
-    ["monoclonal antibody", "An antibody made in the lab, all copies identical, designed to recognise a single target."],
-    ["antibody|antibodies", "A Y-shaped protein that recognises and grabs one precise target."],
-    ["IgG4", "One of the four subclasses of human IgG antibodies. It barely rouses the immune defences: useful for a drug meant only to block, not to destroy."],
-    ["Fab", "The tip of an antibody arm, the part that grabs the target."],
-    ["Fc", "The stem of the antibody Y: it does not grab the target, but keeps the drug in the blood for a long time."],
-    ["CDR", "The six small loops at the tip of each antibody arm: the fingers that touch the target."],
-    ["epitope", "The spot on the target that the antibody recognises."],
-    ["paratope", "The part of the antibody that touches the target."],
-    ["extracellular domains|domain|domains", "A portion of a protein that folds on its own, like a module. IL-4Rα has two outside the cell."],
-    ["kinases|kinase", "An enzyme that attaches phosphate groups to other proteins, switching their signal on or off."],
-    ["phosphorylate|phosphorylated|phosphate", "Adding a phosphate group to a protein: it works like a switch saying «signal on»."],
-    ["STAT6", "The protein that, once switched on by the kinases, carries the message to the DNA in the nucleus."],
-    ["lymphocytes", "White blood cells, among those that steer the immune response."],
-    ["Th2", "The type of lymphocyte that drives allergic inflammation, hence «type 2»."],
-    ["IgE", "The antibodies of allergy: once made, they set off the reaction on contact with the allergen."],
-    ["crystal|crystals|crystallography", "A technique that works out the position of every atom in a protein by shining X-rays through a crystal of it."],
-    ["Protein Data Bank", "The worldwide public archive of protein structures, which this page downloads its data from."],
-    ["resolution", "How detailed a structure is: the lower the number in Å, the sharper the picture."],
-    ["Å", "Ångström: a ten-millionth of a millimetre, roughly the size of an atom."],
-    ["Cα", "The central carbon atom of each amino acid: in the model every bead stands for one."],
-    ["RMSD", "A measure of how well two structures match once superimposed: the lower, the better."],
-    ["affinity", "How tightly two molecules bind. The smaller the number (pM, nM), the stronger the bond."],
-    ["pM", "Picomolar: a tiny concentration. If a few pM are enough, the binding is very strong."],
-    ["steric", "About bulk: two atoms cannot sit in the same point in space."],
-    ["competitive", "Two molecules compete for the same spot: whoever gets there first shuts the other out."],
-    ["glycosylation|sugars", "Sugar chains attached to proteins; they are not shown in the model."],
-    ["homology", "A method that builds a protein using the known structure of a relative as a template."],
-    ["AlphaFold", "A program that predicts the shape of a protein from its sequence, with no experiment."],
-    ["cryo-EM", "Electron microscopy at very low temperature: another way to see molecules, useful for large ones."],
-    ["placebo", "A treatment with no active ingredient, used in studies as a yardstick."],
-    ["FeNO", "Nitric oxide in exhaled air: measured by breathing out, it signals inflammation in the airways."]
-  ],
   glTitle: "Glossary in plain words",
   glSub: "The technical terms used on this page, explained without taking anything for granted.",
   glItems: [
@@ -933,7 +838,9 @@ var LANG = (function(){
   return q || store('dup_lang') || 'it';
 })();
 function t(key, vars){
-  var s = I18N[LANG][key]; if(s === undefined) s = I18N.it[key]; if(s === undefined) return key;
+  var B = window.BASI || {};
+  var s = I18N[LANG][key]; if(s === undefined) s = (B[LANG] || {})[key];
+  if(s === undefined) s = I18N.it[key]; if(s === undefined) s = (B.it || {})[key]; if(s === undefined) return key;
   if(vars && typeof s === 'string') Object.keys(vars).forEach(function(k){ s = s.split('{' + k + '}').join(vars[k]); });
   return s;
 }
@@ -953,7 +860,13 @@ function applyI18n(){
   closeTip(); if(tipBox){ tipBox.remove(); tipBox = null; }
   if(state.ready){ fillText(); tipify(); setBadge(); LBL.forEach(function(L){ if(L.key) L.el.textContent = t(L.key); }); lastMsg = null; }
   else { var lt = $('#loadTxt'); if(lt) lt.textContent = t('load1'); }
+  fixLinks();
   $('#yr').textContent = String(new Date().getFullYear());
+}
+/* la pagina e' servita sia come /dupilumab sia dalla radice del suo sito */
+function pageBase(){ return location.pathname.indexOf('/dupilumab') === 0 ? '/dupilumab/' : './'; }
+function fixLinks(){
+  $$('.pagelink').forEach(function(a){ a.href = pageBase() + a.getAttribute('data-page') + (LANG === 'en' ? '?lang=en' : ''); });
 }
 function setLang(l){ LANG = l; store('dup_lang', l); applyI18n(); try{ var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); }catch(e){} }
 
